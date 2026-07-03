@@ -1,0 +1,14 @@
+# IDEs (IntelliJ IDEA y NetBeans)
+.idea/
+nbactions.xml
+nb-configuration.xml
+
+# Carpetas de compilación y salida de Maven
+target/
+
+# Archivos del Sistema Operativo
+Thumbs.db
+.DS_Store
+
+# Archivos temporales de texto
+*.log
