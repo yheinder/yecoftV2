@@ -3,14 +3,10 @@ package yheinder.main;
 import com.formdev.flatlaf.FlatDarculaLaf;
 import com.formdev.flatlaf.FlatLaf;
 import java.awt.ComponentOrientation;
-
-
-
-
 import javax.swing.SwingUtilities;
 
 
-public class main {
+public class yecoft {
   public static void main(String[] args){
     FlatLaf.registerCustomDefaultsSource("themes");
     FlatDarculaLaf.setup();

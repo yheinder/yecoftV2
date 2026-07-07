@@ -26,7 +26,7 @@ import java.awt.LayoutManager;
 /**
  *
  * @author Raven
- * @modified yheinder
+ * modified yheinder
  */
 public class MainForm extends JLayeredPane {
   private final FormTarget formTarget;
@@ -44,14 +44,14 @@ public class MainForm extends JLayeredPane {
     setSelectedMenu(1,0);
     panelBody = new JPanel(new BorderLayout());
     initMenuArrowIcon();
-    menuButton.putClientProperty(FlatClientProperties.STYLE, ""
-      + "background:$Menu.button.background;"
+    menuButton.putClientProperty(FlatClientProperties.STYLE,
+      "background:$Menu.button.background;"
       + "arc:999;"
       + "focusWidth:0;"
       + "borderWidth:0");
 
     // ACCIÓN DEL BOTÓN RECTIFICADA
-    menuButton.addActionListener(e -> {
+    menuButton.addActionListener(_ -> {
       if (menuAnimator.isRunning()) {
         menuAnimator.stop(); // Detiene la animación en curso si el usuario hace clic rápido
       }
@@ -92,7 +92,7 @@ public class MainForm extends JLayeredPane {
     menuButton.setIcon(new FlatSVGIcon("icons/" + icon, 0.8f));
   }
 
-  //-----------METODO PARA CAMBIAR VENTANA EN EL PANELBODY
+  //-----------METODO PARA CAMBIAR VENTANA EN EL PANELBODY----
   private void initMenuEvent() {
     menu.addMenuEvent((int index, int subIndex, MenuAction action) -> {
       if (index == 0) {
@@ -217,7 +217,7 @@ public class MainForm extends JLayeredPane {
         int x = insets.left;
         int y = insets.top;
         int width = parent.getWidth() - (insets.left + insets.right);
-        int height = parent.getHeight() - (insets.top + insets.bottom);
+        int bodyHeight = parent.getHeight() - (insets.top + insets.bottom);
 
         int minW = UIScale.scale(menu.getMenuMinWidth());
         int maxW = UIScale.scale(menu.getMenuMaxWidth());
@@ -226,7 +226,7 @@ public class MainForm extends JLayeredPane {
         int menuWidth = minW + Math.round((maxW - minW) * animatedProgress);
 
         int menuX = ltr ? x : x + width - menuWidth;
-        menu.setBounds(menuX, y, menuWidth, height);
+        menu.setBounds(menuX, y, menuWidth, bodyHeight);
 
         int menuButtonWidth = menuButton.getPreferredSize().width;
         int menuButtonHeight = menuButton.getPreferredSize().height;
@@ -246,11 +246,9 @@ public class MainForm extends JLayeredPane {
 
         int gap = UIScale.scale(5);
         int bodyWidth = width - menuWidth - gap;
-        int bodyHeight = height;
         int bodyx = ltr ? (x + menuWidth + gap) : x;
-        int bodyy = y;
 
-        panelBody.setBounds(bodyx, bodyy, bodyWidth, bodyHeight);
+        panelBody.setBounds(bodyx, y, bodyWidth, bodyHeight);
       }
     }
   }

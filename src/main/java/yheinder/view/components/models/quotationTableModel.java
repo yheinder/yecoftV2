@@ -2,14 +2,24 @@ package yheinder.view.components.models;
 
 import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 public class quotationTableModel extends AbstractTableModel {
   private final String[] columnas={"Select","ID","Nombre", "Marca", "Medida",
     "Precio","Reserva", "Stock" };
 
+  private final List<FilaCotizacion> datos = new ArrayList<>();
+
+  public quotationTableModel(){
+    for (int i=0;i<10;i++){
+      datos.add(new FilaCotizacion(false, i + 1, "Producto " + i, "Marca X", "M", BigDecimal.ZERO, 0, 10));
+    }
+  }
+
   @Override
   public int getRowCount() {
-    return 10;
+    return datos.size();
   }
 
   @Override
@@ -29,12 +39,61 @@ public class quotationTableModel extends AbstractTableModel {
   }
 
   @Override
+  public boolean isCellEditable(int rowIndex, int columnIndex) {
+    return columnIndex == 0;
+  }
+
+  @Override
   public int getColumnCount() {
     return columnas.length;
   }
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    return null;
+    var object = datos.get(rowIndex);
+    return switch (columnIndex){
+      case 0 -> object.seleccionado;
+      case 1 -> object.id;
+      case 2 -> object.nombre;
+      case 3 -> object.marca;
+      case 4 -> object.medida;
+      case 5 -> object.precio;
+      case 6 -> object.reserva;
+      case 7 -> object.stock;
+      default -> null;
+    };
+  }
+
+  @Override
+  public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
+    if (columnIndex == 0 && aValue instanceof Boolean) {
+      FilaCotizacion fila = datos.get(rowIndex);
+      fila.seleccionado = (Boolean) aValue;
+
+      // Avisar a la tabla que este dato cambió para que se repinte
+      fireTableCellUpdated(rowIndex, columnIndex);
+    }
+  }
+
+  private static class FilaCotizacion {
+    boolean seleccionado;
+    int id;
+    String nombre;
+    String marca;
+    String medida;
+    BigDecimal precio;
+    int reserva;
+    int stock;
+
+    public FilaCotizacion(boolean seleccionado, int id, String nombre, String marca, String medida, BigDecimal precio, int reserva, int stock) {
+      this.seleccionado = seleccionado;
+      this.id = id;
+      this.nombre = nombre;
+      this.marca = marca;
+      this.medida = medida;
+      this.precio = precio;
+      this.reserva = reserva;
+      this.stock = stock;
+    }
   }
 }
