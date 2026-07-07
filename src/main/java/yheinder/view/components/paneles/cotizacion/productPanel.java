@@ -9,7 +9,7 @@ public class productPanel extends JTabbedPane {
     setTabLayoutPolicy(JTabbedPane.WRAP_TAB_LAYOUT);
 
     mainPanel = new mainPanel();
-    productLinePanel = new JPanel();
+    productLinePanel = new scrollLinePanel();
 
     add("Cotización",mainPanel);
     add("Productos", productLinePanel);
@@ -17,5 +17,5 @@ public class productPanel extends JTabbedPane {
     setSelectedIndex(0);
   }
   private final mainPanel mainPanel;
-  private final JPanel productLinePanel;
+  private final scrollLinePanel productLinePanel;
 }
