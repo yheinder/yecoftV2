@@ -1,35 +1,53 @@
 package yheinder.view.components.paneles.cotizacion;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.extras.FlatSVGIcon;
 import net.miginfocom.swing.MigLayout;
-
+import yheinder.filters.tableFilters;
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  * panel where the search fields will be located to filter by brand and product name
  */
 public class filterPanel extends JPanel {
-  public filterPanel(){
-    setLayout(new MigLayout("fillx"));
-    filterName = new JLabel("Filtrar Nombre");
-    filterBrand = new JLabel("Filtrar Marca");
-    tf_filterName = new JTextField(8);
-    tf_filterBrand = new JTextField(8);
-    eraseFilter = new JButton("Borrar Filtros");
-
-    add(filterName);
+  public filterPanel(JTable table){
+    setLayout(new MigLayout("fillx,insets n 0 n n"));
+    this.table = table;
+    init();
     add(tf_filterName);
-    add(filterBrand);
-    add(tf_filterBrand);
     add(eraseFilter,"pushx, align right");
   }
 
+  private void init(){
+    tf_filterName = new JTextField(10);
+    eraseFilter = new JButton("Borrar Filtros");
+
+    tf_filterName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Buscar");
+    tf_filterName.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON,new FlatSVGIcon("icons/search.svg",0.25f));
+
+    tf_filterName.getDocument().addDocumentListener(new DocumentListener() {
+      @Override
+      public void insertUpdate(DocumentEvent e) { agregarFiltro(); }
+
+      @Override
+      public void removeUpdate(DocumentEvent e) { agregarFiltro(); }
+
+      @Override
+      public void changedUpdate(DocumentEvent e) { agregarFiltro(); }
+
+      private void agregarFiltro(){
+        tableFilters.filterTwoColumns(table,tf_filterName.getText(),2,3);
+      }
+    });
+  }
+
   //-------VARIABLES-------//
-  private final JLabel filterName;
-  private final JLabel filterBrand;
-  private final JTextField tf_filterName;
-  private final JTextField tf_filterBrand;
-  private final JButton eraseFilter;
+  private final JTable table;
+  private JTextField tf_filterName;
+  private JButton eraseFilter;
 }

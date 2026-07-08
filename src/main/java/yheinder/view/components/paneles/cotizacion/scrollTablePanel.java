@@ -10,7 +10,6 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.components.FlatTriStateCheckBox;
 import yheinder.view.components.models.quotationTableModel;
 import yheinder.view.components.renders.customHeaderRenderer;
-
 import java.math.BigDecimal;
 
 
@@ -63,6 +62,10 @@ public class scrollTablePanel extends JScrollPane {
 
 
 
+  }
+
+  public JTable getProductTable(){
+    return productTable;
   }
 
   private JTable productTable;
