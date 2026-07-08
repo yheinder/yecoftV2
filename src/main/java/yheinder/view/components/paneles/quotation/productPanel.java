@@ -1,6 +1,5 @@
-package yheinder.view.components.paneles.cotizacion;
+package yheinder.view.components.paneles.quotation;
 
-import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
 
 public class productPanel extends JTabbedPane {

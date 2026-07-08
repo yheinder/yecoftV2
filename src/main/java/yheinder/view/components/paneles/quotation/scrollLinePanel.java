@@ -1,4 +1,4 @@
-package yheinder.view.components.paneles.cotizacion;
+package yheinder.view.components.paneles.quotation;
 
 import yheinder.editors.buttonCellEditor;
 import yheinder.view.components.models.LineTableModel;

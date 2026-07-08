@@ -1,4 +1,4 @@
-package yheinder.view.components.paneles.cotizacion;
+package yheinder.view.components.paneles.quotation;
 
 import net.miginfocom.swing.MigLayout;
 

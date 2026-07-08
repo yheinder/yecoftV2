@@ -12,9 +12,13 @@ public class quotationTableModel extends AbstractTableModel {
   private final List<FilaCotizacion> datos = new ArrayList<>();
 
   public quotationTableModel(){
-    for (int i=0;i<10;i++){
-      datos.add(new FilaCotizacion(false, i + 1, "Producto " + i, "Marca X", "M", BigDecimal.ZERO, 0, 10));
-    }
+      datos.add(new FilaCotizacion(false,  1, "Lápiz ", "Mongol", "M", BigDecimal.ZERO, 0, 10));
+    datos.add(new FilaCotizacion(false,  2, "marcador ", "sharpie", "M", BigDecimal.ZERO, 0, 10));
+    datos.add(new FilaCotizacion(false,  3, "Lapicero ", "bic", "M", BigDecimal.ZERO, 0, 10));
+    datos.add(new FilaCotizacion(false,  4, "colores ", "Mongol", "M", BigDecimal.ZERO, 0, 10));
+    datos.add(new FilaCotizacion(false,  5, "juego reglas ", "Mongol", "M", BigDecimal.ZERO, 0, 10));
+    datos.add(new FilaCotizacion(false,  6, "pinta dedos ", "Sharpie", "M", BigDecimal.ZERO, 0, 10));
+
   }
 
   @Override

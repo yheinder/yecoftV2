@@ -5,7 +5,7 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.util.Animator;
 import com.formdev.flatlaf.util.CubicBezierEasing;
 import com.formdev.flatlaf.util.UIScale;
-import yheinder.view.components.paneles.cotizacion.cotizar;
+import yheinder.view.components.paneles.quotation.cotizar;
 import yheinder.view.components.paneles.vendedores;
 import yheinder.view.components.raven.menu.FormTarget;
 import yheinder.view.components.raven.menu.Menu;
