@@ -4,6 +4,7 @@ import javax.swing.JTable;
 import javax.swing.RowFilter;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +22,10 @@ public class tableFilters {
     TableRowSorter<TableModel> sorter = new TableRowSorter<>(model);
     table.setRowSorter(sorter);
 
+    for (int i = 0; i < table.getColumnCount(); i++) {
+      sorter.setSortable(i, i != 0 && i != 5);
+    }
+
     if (text.trim().isEmpty()) {
       sorter.setRowFilter(null);
     } else {
@@ -36,4 +41,39 @@ public class tableFilters {
     }
   }
 
+  public static void filterStringTwoDate(JTable table, String text, LocalDate[] dates){
+    TableModel model = table.getModel();
+    TableRowSorter<TableModel> sorter = new TableRowSorter<>(model);
+    table.setRowSorter(sorter);
+    List<RowFilter<TableModel,Object>> Filtros = new ArrayList<>();
+
+    for (int i = 0; i < table.getColumnCount(); i++) {
+      sorter.setSortable(i, i != 2 && i != 3 && i != 4 && i != 7);
+    }
+
+    if (text != null && !text.trim().isEmpty()){
+      Filtros.add(RowFilter.regexFilter("(?i)^" + text, 1));
+    }
+
+    if(dates != null && dates.length >= 2 && dates[0] != null && dates[1]!= null){
+      RowFilter <TableModel,Object> filterDates = new RowFilter<>() {
+        @Override
+        public boolean include(Entry<? extends TableModel, ?> entry) {
+          Object value = entry.getValue(3);
+
+          if (!(value instanceof LocalDate date)) {
+            return false; // ignora filas con valores no válidos
+          }
+            return !date.isBefore(dates[0]) && !date.isAfter(dates[1]);
+        }
+      };
+      Filtros.add(filterDates);
+    }
+
+    if (Filtros.isEmpty()){
+      sorter.setRowFilter(null);
+    }else{
+      sorter.setRowFilter(RowFilter.andFilter(Filtros));
+    }
+  }
 }

@@ -1,4 +1,4 @@
-package yheinder.view.components.raven;
+package yheinder.main;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
@@ -6,6 +6,7 @@ import com.formdev.flatlaf.util.Animator;
 import com.formdev.flatlaf.util.CubicBezierEasing;
 import com.formdev.flatlaf.util.UIScale;
 import yheinder.view.components.paneles.quotation.cotizar;
+import yheinder.view.components.paneles.reports.report;
 import yheinder.view.components.paneles.vendedores;
 import yheinder.view.components.raven.menu.FormTarget;
 import yheinder.view.components.raven.menu.Menu;
@@ -100,7 +101,7 @@ public class MainForm extends JLayeredPane {
       } else if (index == 1) {
         formTarget.changeForm(new cotizar());
       } else if (index == 2) {
-        //formTarget.changeForm(new FormRead());
+        formTarget.changeForm(new report());
       } else if (index == 3) {
         if (subIndex == 1) {
           //formTarget.changeForm(new cotizar());
@@ -123,10 +124,6 @@ public class MainForm extends JLayeredPane {
     menuButton.setIcon(new FlatSVGIcon("icons/" + icon, 0.8f));
     menu.setMenuFull(full);
     revalidate();
-  }
-
-  public void hideMenu() {
-    menu.hideMenuItem();
   }
 
   public void showForm(Component component) {

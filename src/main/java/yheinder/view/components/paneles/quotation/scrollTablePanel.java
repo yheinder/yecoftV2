@@ -6,7 +6,6 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
-import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.components.FlatTriStateCheckBox;
 import yheinder.view.components.models.quotationTableModel;
 import yheinder.view.components.renders.customHeaderRenderer;
@@ -38,13 +37,10 @@ public class scrollTablePanel extends JScrollPane {
     column.setHeaderRenderer(headerRenderer);
     column.setHeaderValue(FlatTriStateCheckBox.State.UNSELECTED);
 
-    productTable.getTableHeader().putClientProperty(FlatClientProperties.STYLE,
-      "separatorColor: $TableHeader.background"
-    );
 
     TableColumnModel columnModel = productTable.getColumnModel();
     columnModel.getColumn(0).setMaxWidth(30);
-    columnModel.getColumn(1).setMaxWidth(30);
+    columnModel.getColumn(1).setMaxWidth(50);
     columnModel.getColumn(2).setMinWidth(120);
     columnModel.getColumn(5).setMaxWidth(40);
     columnModel.getColumn(6).setMaxWidth(60);

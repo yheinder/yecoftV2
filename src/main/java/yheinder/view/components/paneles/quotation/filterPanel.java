@@ -8,6 +8,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -28,7 +29,8 @@ public class filterPanel extends JPanel {
     eraseFilter = new JButton("Borrar Filtros");
 
     tf_filterName.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Buscar");
-    tf_filterName.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON,new FlatSVGIcon("icons/search.svg",0.25f));
+    tf_filterName.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON,new FlatSVGIcon("icons/search.svg",0.25f)
+      .setColorFilter(new FlatSVGIcon.ColorFilter(_-> UIManager.getColor("Component.accentColor").brighter())));
 
     tf_filterName.getDocument().addDocumentListener(new DocumentListener() {
       @Override

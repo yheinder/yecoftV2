@@ -1,6 +1,5 @@
 package yheinder.main;
 
-import yheinder.view.components.raven.MainForm;
 import yheinder.view.components.raven.menu.FormTarget;
 import javax.swing.JFrame;
 import javax.swing.WindowConstants;
