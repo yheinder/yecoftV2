@@ -1,13 +1,14 @@
 package yheinder.view.components.paneles.quotation;
 
 import net.miginfocom.swing.MigLayout;
+import yheinder.view.components.tables.productTablePanel;
 
 import javax.swing.JPanel;
 
 public class tableAndFilterPanel extends JPanel {
   public tableAndFilterPanel(){
     setLayout(new MigLayout("fill","","[][90%]"));
-    scrollPanel = new scrollTablePanel();
+    scrollPanel = new productTablePanel();
     filterPanel = new filterPanel(scrollPanel.getProductTable());
 
     add(filterPanel,"grow, wrap");
@@ -16,5 +17,5 @@ public class tableAndFilterPanel extends JPanel {
 
   }
   private final filterPanel filterPanel;
-  private final scrollTablePanel scrollPanel;
+  private final productTablePanel scrollPanel;
 }

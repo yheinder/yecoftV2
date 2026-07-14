@@ -5,13 +5,13 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-public class quotationTableModel extends AbstractTableModel {
+public class productTableModel extends AbstractTableModel {
   private final String[] columnas={"Select","ID","Nombre", "Marca", "Medida",
     "Precio","Reserva", "Stock" };
 
   private final List<FilaCotizacion> datos = new ArrayList<>();
 
-  public quotationTableModel(){
+  public productTableModel(){
       datos.add(new FilaCotizacion(false,  1, "Lápiz ", "Mongol", "M", BigDecimal.ZERO, 0, 10));
     datos.add(new FilaCotizacion(false,  2, "marcador ", "sharpie", "M", BigDecimal.ZERO, 0, 10));
     datos.add(new FilaCotizacion(false,  3, "Lapicero ", "bic", "M", BigDecimal.ZERO, 0, 10));

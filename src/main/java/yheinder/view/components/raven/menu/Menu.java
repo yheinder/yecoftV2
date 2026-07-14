@@ -32,7 +32,7 @@ public class Menu extends JPanel {
     {"Cotizar"},
     {"Reportes"},
     {"~Inventario~"},
-    {"Productos","Agregar Producto","Editar Producto", "Marcas"},
+    {"Productos"},
     {"Vendedores"},
     {"~Configuraciones~"},
     {"Configuración"}

@@ -8,7 +8,7 @@ import javax.swing.JTable;
 
 import javax.swing.table.TableCellEditor;
 import java.awt.Component;
-import java.awt.event.ActionEvent;
+
 
 public class buttonCellEditor extends AbstractCellEditor implements TableCellEditor {
   private final JPanel deleteButtonPanel;
@@ -21,7 +21,7 @@ public class buttonCellEditor extends AbstractCellEditor implements TableCellEdi
     this.deleteButtonPanel = new buttonCellRenderer();
 
     // Configurar la acción de eliminar al hacer clic real
-    ((buttonCellRenderer) this.deleteButtonPanel).getBoton().addActionListener((ActionEvent e) -> {
+    ((buttonCellRenderer) this.deleteButtonPanel).getBoton().addActionListener(_ -> {
 
       fireEditingStopped();
 
@@ -30,7 +30,7 @@ public class buttonCellEditor extends AbstractCellEditor implements TableCellEdi
   }
 
   private void eliminarFila(int filaModelo) {
-    // TODO: Conecta esto con tu quotationTableModel cuando manejes los datos reales.
+    // TODO: Conecta esto con tu productTableModel cuando manejes los datos reales.
 
 
     System.out.println("Fila eliminada exitosamente desde el modelo: " + filaModelo);

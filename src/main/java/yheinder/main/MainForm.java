@@ -5,6 +5,7 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.util.Animator;
 import com.formdev.flatlaf.util.CubicBezierEasing;
 import com.formdev.flatlaf.util.UIScale;
+import yheinder.view.components.paneles.products.products;
 import yheinder.view.components.paneles.quotation.cotizar;
 import yheinder.view.components.paneles.reports.report;
 import yheinder.view.components.paneles.vendedores;
@@ -103,9 +104,7 @@ public class MainForm extends JLayeredPane {
       } else if (index == 2) {
         formTarget.changeForm(new report());
       } else if (index == 3) {
-        if (subIndex == 1) {
-          //formTarget.changeForm(new cotizar());
-        }
+        formTarget.changeForm(new products());
       } else if (index == 4) {
         formTarget.changeForm(new vendedores());
       } else {
