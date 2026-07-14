@@ -61,9 +61,9 @@ public class productTablePanel extends JScrollPane {
     columnModel.getColumn(0).setMaxWidth(30);
     columnModel.getColumn(1).setMaxWidth(50);
     columnModel.getColumn(2).setMinWidth(120);
-    columnModel.getColumn(5).setMaxWidth(40);
+    columnModel.getColumn(5).setMaxWidth(70);
     columnModel.getColumn(6).setMaxWidth(60);
-    columnModel.getColumn(7).setMaxWidth(40);
+    columnModel.getColumn(7).setMaxWidth(60);
 
 
     DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
