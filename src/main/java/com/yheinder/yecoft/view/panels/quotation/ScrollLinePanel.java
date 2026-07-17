@@ -1,0 +1,51 @@
+package com.yheinder.yecoft.view.panels.quotation;
+
+import com.yheinder.yecoft.view.components.editors.ButtonCellEditor;
+import com.yheinder.yecoft.view.components.models.LineTableModel;
+import com.yheinder.yecoft.view.components.renders.ButtonCellRenderer;
+
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableColumnModel;
+import java.math.BigDecimal;
+
+public class ScrollLinePanel extends JScrollPane {
+  public ScrollLinePanel(){
+    setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
+    init();
+
+    setViewportView(lineTable);
+  }
+
+  private void init(){
+    lineTable = new JTable(new LineTableModel());
+    lineTable.setAutoCreateRowSorter(false);
+    lineTable.getTableHeader().setReorderingAllowed(false);
+    lineTable.setRowHeight(35);
+
+    TableColumnModel columnModel = lineTable.getColumnModel();
+    columnModel.getColumn(0).setMaxWidth(30);
+    columnModel.getColumn(1).setMinWidth(120);
+    columnModel.getColumn(2).setMaxWidth(80);
+    columnModel.getColumn(3).setMinWidth(100);
+    columnModel.getColumn(3).setMaxWidth(110);
+    columnModel.getColumn(4).setMaxWidth(120);
+    columnModel.getColumn(5).setMinWidth(120);
+    columnModel.getColumn(5).setMaxWidth(120);
+
+    DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
+    centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
+
+    lineTable.setDefaultRenderer(Integer.class, centerRenderer);
+    lineTable.setDefaultRenderer(String.class,centerRenderer);
+    lineTable.setDefaultRenderer(BigDecimal.class,centerRenderer);
+
+    lineTable.getColumnModel().getColumn(5).setCellRenderer(new ButtonCellRenderer());
+    lineTable.getColumnModel().getColumn(5).setCellEditor(new ButtonCellEditor());
+
+  }
+
+  private JTable lineTable;
+}
