@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class LineTableModel extends AbstractTableModel {
-  private String[] columnas = {"ID","Nombre","Cantidad",  "Precio Unitario", "Precio Total", "quitar"};
+  private final String[] columnas = {"ID","Nombre","Cantidad",  "Precio Unitario", "Precio Total", "quitar"};
 
   private List<linea> prueba = new ArrayList<>();
 

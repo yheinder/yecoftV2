@@ -15,7 +15,6 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.awt.RenderingHints;
 import java.awt.Shape;
-import java.awt.event.ActionEvent;
 import java.awt.geom.Path2D;
 import java.util.List;
 import javax.swing.Icon;
@@ -54,7 +53,7 @@ public class MenuItem extends JPanel {
 
     private final List<MenuEvent> events;
     private final Menu menu;
-    private final String menus[];
+    private final String[] menus;
     private final int menuIndex;
     private final int menuItemHeight = 38;
     private final int subMenuItemHeight = 35;
@@ -66,7 +65,7 @@ public class MenuItem extends JPanel {
 
     private PopupSubmenu popup;
 
-    public MenuItem(Menu menu, String menus[], int menuIndex, List<MenuEvent> events) {
+    public MenuItem(Menu menu, String[] menus, int menuIndex, List<MenuEvent> events) {
         this.menu = menu;
         this.menus = menus;
         this.menuIndex = menuIndex;
@@ -86,20 +85,20 @@ public class MenuItem extends JPanel {
 
     private void init() {
         setLayout(new MenuLayout());
-        putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background;"
+        putClientProperty(FlatClientProperties.STYLE,
+                 "background:$Menu.background;"
                 + "foreground:$Menu.lineColor");
         for (int i = 0; i < menus.length; i++) {
             JButton menuItem = createButtonItem(menus[i]);
             menuItem.setHorizontalAlignment(menuItem.getComponentOrientation().isLeftToRight() ? JButton.LEADING : JButton.TRAILING);
             if (i == 0) {
                 menuItem.setIcon(getIcon());
-                menuItem.addActionListener((ActionEvent e) -> {
+                menuItem.addActionListener(_ -> {
                     if (menus.length > 1) {
                         if (menu.isMenuFull()) {
                             MenuAnimation.animate(MenuItem.this, !menuShow);
                         } else {
-                            popup.show(MenuItem.this, (int) MenuItem.this.getWidth() + UIScale.scale(5), UIScale.scale(menuItemHeight) / 2);
+                            popup.show(MenuItem.this,  MenuItem.this.getWidth() + UIScale.scale(5), UIScale.scale(menuItemHeight) / 2);
                         }
                     } else {
                         menu.runEvent(menuIndex, 0);
@@ -107,9 +106,7 @@ public class MenuItem extends JPanel {
                 });
             } else {
                 final int subIndex = i;
-                menuItem.addActionListener((ActionEvent e) -> {
-                    menu.runEvent(menuIndex, subIndex);
-                });
+                menuItem.addActionListener(_ -> menu.runEvent(menuIndex, subIndex));
             }
             add(menuItem);
         }
@@ -134,8 +131,8 @@ public class MenuItem extends JPanel {
 
     private JButton createButtonItem(String text) {
         JButton button = new JButton(text);
-        button.putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background;"
+        button.putClientProperty(FlatClientProperties.STYLE,
+                 "background:$Menu.background;"
                 + "foreground:$Menu.foreground;"
                 + "selectedBackground:$Menu.button.selectedBackground;"
                 + "selectedForeground:$Menu.button.selectedForeground;"
@@ -158,17 +155,15 @@ public class MenuItem extends JPanel {
             int size = getComponentCount();
             for (int i = 0; i < size; i++) {
                 Component com = getComponent(i);
-                if (com instanceof JButton) {
-                    JButton button = (JButton) com;
-                    button.setText(menus[i]);
+                if (com instanceof JButton button) {
+                  button.setText(menus[i]);
                     button.setHorizontalAlignment(getComponentOrientation().isLeftToRight() ? JButton.LEFT : JButton.RIGHT);
                 }
             }
         } else {
             for (Component com : getComponents()) {
-                if (com instanceof JButton) {
-                    JButton button = (JButton) com;
-                    button.setText("");
+                if (com instanceof JButton button) {
+                  button.setText("");
                     button.setHorizontalAlignment(JButton.CENTER);
                 }
             }
@@ -224,7 +219,7 @@ public class MenuItem extends JPanel {
                 int ay = (smenuItemHeight - arrowHeight) / 2;
                 Path2D p = new Path2D.Double();
                 p.moveTo(0, animate * arrowHeight);
-                p.lineTo(arrowWidth / 2, (1f - animate) * arrowHeight);
+                p.lineTo((double) arrowWidth / 2, (1f - animate) * arrowHeight);
                 p.lineTo(arrowWidth, animate * arrowHeight);
                 g2.translate(ax, ay);
                 g2.draw(p);
@@ -236,11 +231,11 @@ public class MenuItem extends JPanel {
                 Path2D p = new Path2D.Double();
                 if (ltr) {
                     p.moveTo(0, 0);
-                    p.lineTo(arrowWidth, arrowHeight / 2);
+                    p.lineTo(arrowWidth, (double) arrowHeight / 2);
                     p.lineTo(0, arrowHeight);
                 } else {
                     p.moveTo(arrowWidth, 0);
-                    p.lineTo(0, arrowHeight / 2);
+                    p.lineTo(0, (double) arrowHeight / 2);
                     p.lineTo(arrowWidth, arrowHeight);
                 }
                 g2.translate(ax, ay);
@@ -284,7 +279,7 @@ public class MenuItem extends JPanel {
                             subMenuHeight += UIScale.scale(subMenuItemHeight);
                         }
                     }
-                    height += (subMenuHeight * animate);
+                    height += (int)(subMenuHeight * animate);
                 } else {
                     height = 0;
                 }

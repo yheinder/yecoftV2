@@ -78,30 +78,30 @@ public class Menu extends JPanel {
 
     private void init() {
         setLayout(new MenuLayout());
-        putClientProperty(FlatClientProperties.STYLE, ""
-                + "border:20,2,2,2;"
+        putClientProperty(FlatClientProperties.STYLE,
+                  "border:20,2,2,2;"
                 + "background:$Menu.background;"
                 + "arc:10");
         header = new JLabel(headerName);
-        header.setIcon(imagenRedimensionada("png/logoY.png"));
+        header.setIcon(imagenRedimensionada());
         header.putClientProperty(FlatClientProperties.STYLE,
-                "font:$Menu.header.font;"
+                 "font:$Menu.header.font;"
                 + "foreground:$Menu.foreground");
 
         //  Menu
         scroll = new JScrollPane();
         panelMenu = new JPanel(new MenuItemLayout(this));
-        panelMenu.putClientProperty(FlatClientProperties.STYLE, ""
-                + "border:5,5,5,5;"
+        panelMenu.putClientProperty(FlatClientProperties.STYLE,
+                  "border:5,5,5,5;"
                 + "background:$Menu.background");
 
         scroll.setViewportView(panelMenu);
-        scroll.putClientProperty(FlatClientProperties.STYLE, ""
-                + "border:null");
+        scroll.putClientProperty(FlatClientProperties.STYLE,
+                  "border:null");
         JScrollBar vscroll = scroll.getVerticalScrollBar();
         vscroll.setUnitIncrement(10);
-        vscroll.putClientProperty(FlatClientProperties.STYLE, ""
-                + "width:$Menu.scroll.width;"
+        vscroll.putClientProperty(FlatClientProperties.STYLE,
+                  "width:$Menu.scroll.width;"
                 + "trackInsets:$Menu.scroll.trackInsets;"
                 + "thumbInsets:$Menu.scroll.thumbInsets;"
                 + "background:$Menu.ScrollBar.background;"
@@ -116,13 +116,13 @@ public class Menu extends JPanel {
         add(toolBarAccentColor);
     }
 
-    private ImageIcon imagenRedimensionada(String ruta){
+    private ImageIcon imagenRedimensionada(){
       int maxWidth = 42;
       int maxHeight = 30;
       try{
-        URL rutaI = Thread.currentThread().getContextClassLoader().getResource(ruta);
+        URL rutaI = Thread.currentThread().getContextClassLoader().getResource("png/logoY.png");
         if (rutaI == null) {
-          System.err.println("No se encontró la imagen en la ruta: " + ruta);
+          System.err.println("No se encontró la imagen en la ruta: " + "png/logoY.png");
           return null;
         }
         BufferedImage originalImage = ImageIO.read(rutaI);
@@ -162,29 +162,29 @@ public class Menu extends JPanel {
         // 5. Retornar el icono sin haber guardado nada en disco
         return new ImageIcon(resizedImage);
       }catch (IOException e){
-        e.printStackTrace();
+        e.getCause();
         return null;
       }
     }
 
     private void createMenu() {
         int index = 0;
-        for (int i = 0; i < menuItems.length; i++) {
-            String menuName = menuItems[i][0];
-            if (menuName.startsWith("~") && menuName.endsWith("~")) {
-                panelMenu.add(createTitle(menuName));
-            } else {
-                MenuItem menuItem = new MenuItem(this, menuItems[i], index++, events);
-                panelMenu.add(menuItem);
-            }
+      for (String[] item : menuItems) {
+        String menuName = item[0];
+        if (menuName.startsWith("~") && menuName.endsWith("~")) {
+          panelMenu.add(createTitle(menuName));
+        } else {
+          MenuItem menuItem = new MenuItem(this, item, index++, events);
+          panelMenu.add(menuItem);
         }
+      }
     }
 
     private JLabel createTitle(String title) {
         String menuName = title.substring(1, title.length() - 1);
         JLabel lbTitle = new JLabel(menuName);
-        lbTitle.putClientProperty(FlatClientProperties.STYLE, ""
-                + "font:$Menu.label.font;"
+        lbTitle.putClientProperty(FlatClientProperties.STYLE,
+                  "font:$Menu.label.font;"
                 + "foreground:$Menu.title.foreground");
         return lbTitle;
     }
@@ -197,9 +197,8 @@ public class Menu extends JPanel {
         int size = panelMenu.getComponentCount();
         for (int i = 0; i < size; i++) {
             Component com = panelMenu.getComponent(i);
-            if (com instanceof MenuItem) {
-                MenuItem item = (MenuItem) com;
-                if (item.getMenuIndex() == index) {
+            if (com instanceof MenuItem item) {
+              if (item.getMenuIndex() == index) {
                     item.setSelectedIndex(subIndex);
                 } else {
                     item.setSelectedIndex(-1);
@@ -285,13 +284,12 @@ public class Menu extends JPanel {
         public void layoutContainer(Container parent) {
             synchronized (parent.getTreeLock()) {
                 Insets insets = parent.getInsets();
-                int x = insets.left;
+                int menux = insets.left;
                 int y = insets.top;
                 int gap = UIScale.scale(5);
                 int sheaderFullHgap = UIScale.scale(headerFullHgap);
-                int width = parent.getWidth() - (insets.left + insets.right);
+                int menuWidth = parent.getWidth() - (insets.left + insets.right);
                 int height = parent.getHeight() - (insets.top + insets.bottom);
-                int iconWidth = width;
                 int iconHeight = header.getPreferredSize().height;
                 int hgap = menuFull ? sheaderFullHgap : 0;
                 int accentColorHeight = 0;
@@ -299,16 +297,14 @@ public class Menu extends JPanel {
                     accentColorHeight = toolBarAccentColor.getPreferredSize().height+gap;
                 }
 
-                header.setBounds(x + (hgap*2), y, iconWidth - (hgap * 2), iconHeight);
+                header.setBounds(menux + (hgap*2), y, menuWidth - (hgap * 2), iconHeight);
                 int ldgap = UIScale.scale(10);
-                int ldWidth = width - ldgap * 2;
+                int ldWidth = menuWidth - ldgap * 2;
                 int ldHeight = lightDarkMode.getPreferredSize().height;
-                int ldx = x + ldgap;
+                int ldx = menux + ldgap;
                 int ldy = y + height - ldHeight - ldgap  - accentColorHeight;
 
-                int menux = x;
                 int menuy = y + iconHeight + gap;
-                int menuWidth = width;
                 int menuHeight = height - (iconHeight + gap) - (ldHeight + ldgap * 2) - (accentColorHeight);
                 scroll.setBounds(menux, menuy, menuWidth, menuHeight);
 

@@ -106,8 +106,8 @@ public class DataPanel extends JPanel {
     //cbPayMethod
     //cbPayMethod.setSelectedIndex(0);
 
-    rbMale.addActionListener(e -> getGenderSelect());
-    rbFemale.addActionListener(e-> getGenderSelect());
+    rbMale.addActionListener(_ -> getGenderSelect());
+    rbFemale.addActionListener(_-> getGenderSelect());
   }
 
   public String getTfDateText() {

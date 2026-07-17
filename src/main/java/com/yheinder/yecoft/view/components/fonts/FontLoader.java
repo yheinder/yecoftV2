@@ -16,7 +16,7 @@ public class FontLoader {
       GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
       ge.registerFont(montserrat);
     } catch (Exception e) {
-      e.printStackTrace();
+      e.getCause();
       System.err.println("No se pudo cargar la fuente Montserrat, se usará la por defecto.");
     }
   }

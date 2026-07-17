@@ -13,7 +13,6 @@ import java.awt.Insets;
 import java.awt.LayoutManager;
 import java.awt.RenderingHints;
 import java.awt.Shape;
-import java.awt.event.ActionEvent;
 import java.awt.geom.Path2D;
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -30,10 +29,10 @@ public class PopupSubmenu extends JPanel {
     private final int menuIndex;
     private final int subMenuLeftGap = 20;
     private final int subMenuItemHeight = 30;
-    private final String menus[];
+    private final String[] menus;
     private JPopupMenu popup;
 
-    public PopupSubmenu(ComponentOrientation orientation, Menu menu, int menuIndex, String menus[]) {
+    public PopupSubmenu(ComponentOrientation orientation, Menu menu, int menuIndex, String[] menus) {
         this.menu = menu;
         this.menuIndex = menuIndex;
         this.menus = menus;
@@ -44,17 +43,17 @@ public class PopupSubmenu extends JPanel {
     private void init() {
         setLayout(new MenuLayout());
         popup = new JPopupMenu();
-        popup.putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background;"
+        popup.putClientProperty(FlatClientProperties.STYLE,
+                  "background:$Menu.background;"
                 + "borderColor:$Menu.background;");
-        putClientProperty(FlatClientProperties.STYLE, ""
-                + "border:0,3,0,3;"
+        putClientProperty(FlatClientProperties.STYLE,
+                  "border:0,3,0,3;"
                 + "background:$Menu.background;"
                 + "foreground:$Menu.lineColor");
         for (int i = 1; i < menus.length; i++) {
             JButton button = createButtonItem(menus[i]);
             final int subIndex = i;
-            button.addActionListener((ActionEvent e) -> {
+            button.addActionListener(_ -> {
                 menu.runEvent(menuIndex, subIndex);
                 popup.setVisible(false);
             });
@@ -65,8 +64,8 @@ public class PopupSubmenu extends JPanel {
 
     private JButton createButtonItem(String text) {
         JButton button = new JButton(text);
-        button.putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background;"
+        button.putClientProperty(FlatClientProperties.STYLE,
+                  "background:$Menu.background;"
                 + "foreground:$Menu.foreground;"
                 + "selectedBackground:$Menu.button.selectedBackground;"
                 + "selectedForeground:$Menu.button.selectedForeground;"

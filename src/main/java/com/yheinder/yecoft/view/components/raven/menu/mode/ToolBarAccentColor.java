@@ -10,7 +10,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Graphics2D;
-import java.awt.event.ActionEvent;
+import java.lang.reflect.InvocationTargetException;
 import java.util.Collections;
 import javax.swing.ButtonGroup;
 import javax.swing.JPanel;
@@ -74,27 +74,29 @@ public class ToolBarAccentColor extends JPanel {
         setLayout(new BorderLayout());
         toolbar = new JToolBar();
         add(toolbar);
-        putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background");
-        toolbar.putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background");
+        putClientProperty(FlatClientProperties.STYLE, "background:$Menu.background");
 
-        popup.putClientProperty(FlatClientProperties.STYLE, ""
-                + "background:$Menu.background;"
+        toolbar.putClientProperty(FlatClientProperties.STYLE, "background:$Menu.background");
+
+        popup.putClientProperty(FlatClientProperties.STYLE,
+                  "background:$Menu.background;"
                 + "borderColor:$Menu.background;");
+
         ButtonGroup group = new ButtonGroup();
         selectedButton = new JToggleButton(new AccentColorIcon(accentColorKeys[0]));
-        selectedButton.addActionListener((ActionEvent e) -> {
+
+        selectedButton.addActionListener(_ -> {
             int y = (selectedButton.getPreferredSize().height - (toolbar.getPreferredSize().height + UIScale.scale(10))) / 2;
-            show(ToolBarAccentColor.this, (int) getWidth() + UIScale.scale(4), y);
+            show(ToolBarAccentColor.this, getWidth() + UIScale.scale(4), y);
         });
+
         for (int i = 0; i < accentColorNames.length; i++) {
             String key = accentColorKeys[i];
             JToggleButton tbutton = new JToggleButton(new AccentColorIcon(key));
             tbutton.setSelected(UIManager.getColor("Component.accentColor").equals(UIManager.getColor(key)));
-            tbutton.addActionListener((ActionEvent e) -> {
-                colorAccentChanged(key);
-            });
+            tbutton.addActionListener(_ ->
+                colorAccentChanged(key)
+            );
             group.add(tbutton);
             toolbar.add(tbutton);
         }
@@ -109,10 +111,12 @@ public class ToolBarAccentColor extends JPanel {
         Class<? extends LookAndFeel> lafClass = UIManager.getLookAndFeel().getClass();
         try {
             FlatLaf.setGlobalExtraDefaults(Collections.singletonMap("@accentColor", toHexCode(color)));
-            FlatLaf.setup(lafClass.newInstance());
+            FlatLaf.setup(lafClass.getDeclaredConstructor().newInstance());
             FlatLaf.updateUI();
-        } catch (InstantiationException | IllegalAccessException ex) {
+        } catch (InstantiationException | IllegalAccessException | NoSuchMethodException ex) {
             LoggingFacade.INSTANCE.logSevere(null, ex);
+        } catch (InvocationTargetException e) {
+          throw new RuntimeException(e);
         }
     }
 
@@ -123,7 +127,7 @@ public class ToolBarAccentColor extends JPanel {
     private JToolBar toolbar;
     private JToggleButton selectedButton;
 
-    private class AccentColorIcon extends FlatAbstractIcon {
+    private static class AccentColorIcon extends FlatAbstractIcon {
 
         private final String colorKey;
 

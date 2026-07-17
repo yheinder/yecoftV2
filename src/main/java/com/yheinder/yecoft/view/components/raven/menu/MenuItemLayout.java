@@ -38,7 +38,7 @@ public class MenuItemLayout implements LayoutManager {
                 Component com = parent.getComponent(i);
                 if (com.isVisible()) {
                     if (com instanceof JLabel) {
-                        if (menu.isMenuFull() || menu.isHideMenuTitleOnMinimum() == false) {
+                        if (menu.isMenuFull() || !menu.isHideMenuTitleOnMinimum()) {
                             height += com.getPreferredSize().height + (UIScale.scale(menu.getMenuTitleVgap()) * 2);
                         }
                     } else {
@@ -70,7 +70,7 @@ public class MenuItemLayout implements LayoutManager {
                 if (com.isVisible()) {
                     int comHeight = com.getPreferredSize().height;
                     if (com instanceof JLabel) {
-                        if (menu.isMenuFull() || menu.isHideMenuTitleOnMinimum() == false) {
+                        if (menu.isMenuFull() || !menu.isHideMenuTitleOnMinimum()) {
                             int menuTitleInset = UIScale.scale(menu.getMenuTitleLeftInset());
                             int menuTitleVgap = UIScale.scale(menu.getMenuTitleVgap());
                             int titleWidth = width - menuTitleInset;
