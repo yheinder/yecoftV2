@@ -30,7 +30,7 @@ public class ButtonCellEditor extends AbstractCellEditor implements TableCellEdi
   }
 
   private void eliminarFila(int filaModelo) {
-    // TODO: Conecta esto con tu ProductTableModel cuando manejes los datos reales.
+    // Conecta esto con tu ProductTableModel cuando manejes los datos reales.
 
 
     System.out.println("Fila eliminada exitosamente desde el modelo: " + filaModelo);

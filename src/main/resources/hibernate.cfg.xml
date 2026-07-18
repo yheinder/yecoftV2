@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+        <!-- 1. Configuración de la conexión JDBC -->
+        <property name="hibernate.connection.driver_class">org.sqlite.JDBC</property>
+
+        <!-- 2. Ruta Relativa Portable .db -->
+        <property name="hibernate.connection.url">jdbc:sqlite:data/YecoftV2.db</property>
+        
+        <!-- 3. Dialecto optimizado Hibernate 6 y SQLite -->
+        <property name="hibernate.dialect">org.hibernate.dialect.SQLiteDialect</property>
+
+        <!-- 4. Seguridad para Producción v1 -->
+        <!-- 'validate' para garantizar que Hibernate NO altere ni borre tablas existentes -->
+        <property name="hibernate.hbm2ddl.auto">validate</property>
+
+        <!-- 5. Depuración en consola -->
+        <property name="show_sql">true</property>
+        <property name="format_sql">true</property>
+
+        <!-- 6. Registro de Clases Modelo Mapeadas (Incluye el convertidor automático de BigDecimal) -->
+        <mapping class="com.yheinder.yecoft.model.QuoteCounter"/>
+        <mapping class="com.yheinder.yecoft.model.Seller"/>
+        <mapping class="com.yheinder.yecoft.model.Brand"/>
+        <mapping class="com.yheinder.yecoft.model.Product"/>
+        <mapping class="com.yheinder.yecoft.model.Quotation"/>
+        <mapping class="com.yheinder.yecoft.model.QuoteProduct"/>
+        <mapping class="com.yheinder.yecoft.model.Sale"/>
+
+    </session-factory>
+</hibernate-configuration>
