@@ -5,14 +5,10 @@ import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.util.Animator;
 import com.formdev.flatlaf.util.CubicBezierEasing;
 import com.formdev.flatlaf.util.UIScale;
-import com.yheinder.yecoft.view.panels.products.Products;
-import com.yheinder.yecoft.view.panels.quotation.Quotation;
-import com.yheinder.yecoft.view.panels.reports.Report;
-import com.yheinder.yecoft.view.panels.sellers.Seller;
-import com.yheinder.yecoft.view.components.raven.menu.FormTarget;
+import com.yheinder.yecoft.controller.MainController;
+import com.yheinder.yecoft.event.MenuSelectionListener;
 import com.yheinder.yecoft.view.components.raven.menu.Menu;
 import com.yheinder.yecoft.view.components.raven.menu.MenuAction;
-
 import javax.swing.JButton;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
@@ -31,10 +27,14 @@ import java.awt.LayoutManager;
  * modified yheinder
  */
 public class MainForm extends JLayeredPane {
-  private final FormTarget formTarget;
+  //private final FormTarget formTarget;
+  private final MainController controller;
 
-  public MainForm(FormTarget formTarget) {
-    this.formTarget = formTarget;
+  private MenuSelectionListener menuSelectionListener;
+
+  public MainForm(MainController controller) {
+    //this.formTarget = formTarget;
+    this.controller = controller;
     init();
     initMenuAnimation();
   }
@@ -76,8 +76,6 @@ public class MainForm extends JLayeredPane {
     add(menuButton);
     add(menu);
     add(panelBody);
-
-    showForm(new Quotation());
   }
 
   @Override
@@ -96,21 +94,20 @@ public class MainForm extends JLayeredPane {
 
   //-----------METODO PARA CAMBIAR VENTANA EN EL PANELBODY----
   private void initMenuEvent() {
-    menu.addMenuEvent((int index, int subIndex, MenuAction action) -> {
-      if (index == 0) {
-        //formTarget.changeForm(new FormDashboard());
-      } else if (index == 1) {
-        formTarget.changeForm(new Quotation());
-      } else if (index == 2) {
-        formTarget.changeForm(new Report());
-      } else if (index == 3) {
-        formTarget.changeForm(new Products());
-      } else if (index == 4) {
-        formTarget.changeForm(new Seller());
+    menu.addMenuEvent((int index,int subIndex, MenuAction action) -> {
+      if (index == 0 || index == 1 || index == 2 || index == 3 || index == 4 || index == 5) {
+        if (menuSelectionListener != null) {
+          menuSelectionListener.onMenuSelected(index);
+        }
+        // No llamamos a cancel(), dejamos que la librería continúe su flujo visual
       } else {
-        action.cancel();
+        action.cancel(); // Solo cancelamos si es un índice fuera de rango
       }
     });
+  }
+
+  public void setMenuSelectionListener(MenuSelectionListener listener) {
+    this.menuSelectionListener = listener;
   }
 
   private void setMenuFull(boolean full) {

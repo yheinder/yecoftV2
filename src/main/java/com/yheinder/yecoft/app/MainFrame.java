@@ -1,11 +1,11 @@
 package com.yheinder.yecoft.app;
 
-import com.yheinder.yecoft.view.components.raven.menu.FormTarget;
+import com.yheinder.yecoft.controller.MainController;
 import javax.swing.JFrame;
 import javax.swing.WindowConstants;
 import java.awt.*;
 
-public class MainFrame extends JFrame implements FormTarget {
+public class MainFrame extends JFrame{
   private final MainForm ventana;
 
   public MainFrame(){
@@ -16,16 +16,14 @@ public class MainFrame extends JFrame implements FormTarget {
     this.setLocationRelativeTo(null);
     this.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 
-    ventana = new MainForm(this);
+    MainController mainController = new MainController();
+
+    ventana = mainController.getMainForm();
 
     setContentPane(ventana);
+
+    mainController.loadInitialForm();
   }
 
-
-  @Override
-  public void changeForm(Component com) {
-    com.applyComponentOrientation(this.getComponentOrientation());
-    this.ventana.showForm(com);
-  }
 }
 
