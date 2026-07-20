@@ -5,7 +5,6 @@ import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
 import javax.swing.JFileChooser;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.io.File;
 
@@ -31,13 +30,8 @@ public class SettingsPanel extends JPanel {
 
           try {
             settingsController.importCSV(file);
-            JOptionPane.showMessageDialog(this,
-              "¡Inventario procesado e importado con éxito!",
-              "Éxito", JOptionPane.INFORMATION_MESSAGE);
           } catch (Exception e) {
-            JOptionPane.showMessageDialog(this,
-              "Error al importar el archivo. Verifica el formato.\n" + e.getMessage(),
-              "Error de Importación", JOptionPane.ERROR_MESSAGE);
+            throw new RuntimeException(e);
           }
         }
       });

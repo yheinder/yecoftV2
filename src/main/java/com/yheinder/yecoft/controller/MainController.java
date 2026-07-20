@@ -1,7 +1,9 @@
 package com.yheinder.yecoft.controller;
 
 import com.yheinder.yecoft.app.MainForm;
+import raven.toast.Notifications;
 
+import javax.swing.JFrame;
 import javax.swing.JPanel;
 
 public class MainController {
@@ -15,9 +17,18 @@ public class MainController {
       case 1 -> navigateToQuotation();
       case 2 -> navigateToReports();
       case 3 -> navigateToProducts();
+      case 4 -> navigateToSeller();
       case 5 -> navigateToSettings();
       default -> System.out.println("Opción no implementada o cancelada");
     }
+  }
+
+  public void setNotifications(JFrame frame){
+    Notifications.getInstance().setJFrame(frame);
+  }
+
+  public void showNotification(raven.toast.Notifications.Type type, String message ){
+    Notifications.getInstance().show(type, message);
   }
 
   public void loadInitialForm() {
@@ -59,7 +70,7 @@ public class MainController {
   }
 
   public void onInventoryChange(){
-    System.out.println("inventario actualizado");
+    productController.updateData();
   }
 
   public SettingsController getSettingsController() { return settingsController; }

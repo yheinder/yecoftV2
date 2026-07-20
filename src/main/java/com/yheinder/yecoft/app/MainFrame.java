@@ -23,6 +23,7 @@ public class MainFrame extends JFrame{
     setContentPane(ventana);
 
     mainController.loadInitialForm();
+    mainController.setNotifications(this);
   }
 
 }

@@ -1,8 +1,10 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
+import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JPanel;
+import java.util.List;
 
 public class MainPanel extends JPanel {
   public MainPanel(){
@@ -14,6 +16,10 @@ public class MainPanel extends JPanel {
     add(tableAndFilter,"grow");
     add(dataPanel,"grow");
 
+  }
+
+  public void setData(List<ProductDTO> list){
+    this.tableAndFilter.setData(list);
   }
 
   private final TableAndFilterPanel tableAndFilter;

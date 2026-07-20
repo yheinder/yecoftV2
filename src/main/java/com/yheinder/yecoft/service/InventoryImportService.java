@@ -3,6 +3,8 @@ package com.yheinder.yecoft.service;
 import com.opencsv.CSVParserBuilder;
 import com.opencsv.CSVReader;
 import com.opencsv.CSVReaderBuilder;
+import com.yheinder.yecoft.dao.BrandDAO;
+import com.yheinder.yecoft.dao.ProductDAO;
 import com.yheinder.yecoft.model.Brand;
 import com.yheinder.yecoft.model.Product;
 import com.yheinder.yecoft.util.HibernateConnection;
@@ -12,8 +14,11 @@ import org.hibernate.Transaction;
 import java.io.FileReader;
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class InventoryImportService {
+  private static final ProductDAO ProductDAO = new ProductDAO();
+  private static final BrandDAO BrandDAO = new BrandDAO();
 
   public static void importProductsFromCSV(String filePath) throws Exception {
     // 1. Open and read the CSV file with semicolon(;) separator, because it is in UTF-8 and data has comma
@@ -27,60 +32,52 @@ public class InventoryImportService {
 
       if (lines.isEmpty()) return;
 
+      Session session = null;
       Transaction transaction = null;
-      try (Session session = HibernateConnection.getSessionFactory().openSession()) {
+
+      try {
+        session = HibernateConnection.getSessionFactory().openSession();
         transaction = session.beginTransaction();
+
+        Map<String, Brand> brandCache = new java.util.TreeMap<>(String.CASE_INSENSITIVE_ORDER);
 
         for (int i = 5; i < lines.size(); i++) {
           String[] row = lines.get(i);
-          if (row.length < 6) continue; // Salta filas incompletas
+          if (row.length < 7) continue; // Salta filas incompletas
 
           // Mapeo de columnas
-          String productName = row[2].trim();
-          String brandName = row[3].trim();
+          String productName = row[2].replace('\u00A0',' ').replaceAll("\\s+"," ").trim();
+          String brandName = row[3].replace('\u00A0',' ').replaceAll("\\s+"," ").trim();
           String measurementUnit = row[4].trim();
           BigDecimal cost = new BigDecimal(row[5].trim().replace(',','.'));
           BigDecimal price = new BigDecimal(row[6].trim().replace(',','.'));
           int quantityFromCSV = Integer.parseInt(row[1].trim());
 
           // 2. Manage the brand
-          Brand brand = session.createQuery(
-              "from Brand where lower(brandName) = :name", Brand.class)
-            .setParameter("name", brandName.toLowerCase())
-            .uniqueResult();
+          Brand brand = brandCache.get(brandName);
 
           if (brand == null) {
-            brand = new Brand();
-            brand.setBrandName(brandName);
-
-            Long count = session.createQuery("select count(b) from Brand b", Long.class).uniqueResult();
-            brand.setIdBrand(count.intValue() + 1);
-
-            session.persist(brand);
+            brand = BrandDAO.findBrand(session, brandName);
+            if (brand == null) {
+              brand = new Brand();
+              brand.setBrandName(brandName);
+              BrandDAO.saveOrUpdate(session,brand);
+              session.flush();
+            }
+            brandCache.put(brandName, brand);
           }
 
           // 3. Check if the product already exists (based on its UNIQUE constraint)
-          Product existingProduct = session.createQuery(
-              "from Product where lower(productName) = :prodName " +
-                "and brand = :brand " +
-                "and lower(measurementUnit) = :unit", Product.class)
-            .setParameter("prodName", productName.toLowerCase())
-            .setParameter("brand", brand)
-            .setParameter("unit", measurementUnit.toLowerCase())
-            .uniqueResult();
+          Product existingProduct = ProductDAO.findDuplicate(session, productName, brand, measurementUnit);
 
           if (existingProduct != null) {
             // CASE A: The product already exists -> We update fields and accumulate stock.
             existingProduct.setCost(cost);
             existingProduct.setPrice(price);
-
-            // We add the current quantity in the database to the quantity coming from the CSV.
             int currentQuantity = existingProduct.getQuantity();
             existingProduct.setQuantity(currentQuantity + quantityFromCSV);
 
-            // Since the entity is in a "managed" state by Hibernate,
-            // The changes will be saved automatically upon committing.
-            session.merge(existingProduct);
+            ProductDAO.saveOrUpdate(session,existingProduct);
           } else {
             // CASE B: The product does NOT exist -> We create it from scratch.
             Product newProduct = new Product();
@@ -92,16 +89,25 @@ public class InventoryImportService {
             newProduct.setQuantity(quantityFromCSV);
             newProduct.setReservedQuantity(0);
 
-            session.persist(newProduct);
+            ProductDAO.saveOrUpdate(session,newProduct);
           }
         }
-
         // We confirm all the changes.
         transaction.commit();
 
       } catch (Exception e) {
-        if (transaction != null) transaction.rollback();
+        if (transaction != null && transaction.isActive()){
+          try{
+            transaction.rollback();
+          } catch (Exception ex) {
+            System.out.println("Fallo en la importación debido a " + ex.getMessage());
+          }
+        }
         throw e;
+      }finally {
+        if (session != null && session.isOpen()){
+          session.close();
+        }
       }
     }
   }

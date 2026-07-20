@@ -1,9 +1,11 @@
 package com.yheinder.yecoft.view.panels.products;
 
+import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.tables.ProductTablePanel;
 
 import javax.swing.JPanel;
+import java.util.List;
 
 public class Products extends JPanel {
   public Products() {
@@ -20,6 +22,10 @@ public class Products extends JPanel {
     add(filterAndAction,"grow, wrap");
     add(productsTable,"grow");
 
+  }
+
+  public void setDataTable(List<ProductDTO> list){
+    productsTable.getModel().setDatos(list);
   }
 
 

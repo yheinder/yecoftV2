@@ -27,13 +27,11 @@ import java.awt.LayoutManager;
  * modified yheinder
  */
 public class MainForm extends JLayeredPane {
-  //private final FormTarget formTarget;
   private final MainController controller;
 
   private MenuSelectionListener menuSelectionListener;
 
   public MainForm(MainController controller) {
-    //this.formTarget = formTarget;
     this.controller = controller;
     init();
     initMenuAnimation();

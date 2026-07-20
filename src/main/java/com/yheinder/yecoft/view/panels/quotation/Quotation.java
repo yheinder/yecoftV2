@@ -1,17 +1,22 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
+import com.yheinder.yecoft.controller.QuoteController;
+import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import java.util.List;
 
 
 
 public class Quotation extends JPanel {
-  public Quotation(){
+  public Quotation(QuoteController controller){
+    this.quoteController=controller;
+
     setLayout(new MigLayout("fill","[fill]","[95%][fill]"));
 
-    ProductPanel productPanel = new ProductPanel();
+    productPanel = new ProductPanel();
 
     JPanel panelBotones = new JPanel(new MigLayout("align right"));
 
@@ -21,4 +26,11 @@ public class Quotation extends JPanel {
     add(panelBotones, "grow");
 
   }
+
+  public void setProductsData(List<ProductDTO> list){
+    this.productPanel.setData(list);
+  }
+
+  private final QuoteController quoteController;
+  private final ProductPanel productPanel;
 }

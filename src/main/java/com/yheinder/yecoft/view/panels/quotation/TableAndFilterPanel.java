@@ -1,9 +1,11 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
+import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.tables.ProductTablePanel;
 
 import javax.swing.JPanel;
+import java.util.List;
 
 public class TableAndFilterPanel extends JPanel {
   public TableAndFilterPanel(){
@@ -16,6 +18,11 @@ public class TableAndFilterPanel extends JPanel {
 
 
   }
+
+  public void setData(List<ProductDTO> list){
+    this.scrollPanel.setData(list);
+  }
+
   private final FilterPanel filterPanel;
   private final ProductTablePanel scrollPanel;
 }

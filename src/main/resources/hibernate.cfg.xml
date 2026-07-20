@@ -12,7 +12,7 @@
         <property name="hibernate.connection.url">jdbc:sqlite:data/YecoftV2.db</property>
         
         <!-- 3. Dialecto optimizado Hibernate 6 y SQLite -->
-        <property name="hibernate.dialect">org.hibernate.dialect.SQLiteDialect</property>
+        <property name="hibernate.dialect">org.hibernate.community.dialect.SQLiteDialect</property>
 
         <!-- 4. Seguridad para Producción v1 -->
         <!-- 'validate' para garantizar que Hibernate NO altere ni borre tablas existentes -->

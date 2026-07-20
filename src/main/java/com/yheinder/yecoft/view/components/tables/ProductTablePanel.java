@@ -7,9 +7,11 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import com.formdev.flatlaf.extras.components.FlatTriStateCheckBox;
+import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.view.components.models.ProductTableModel;
 import com.yheinder.yecoft.view.components.renders.CustomHeaderRenderer;
 import java.math.BigDecimal;
+import java.util.List;
 
 
 /**
@@ -74,6 +76,14 @@ public class ProductTablePanel extends JScrollPane {
     productTable.setDefaultRenderer(Integer.class, centerRenderer);
     productTable.setDefaultRenderer(String.class, leadingRenderer);
     productTable.setDefaultRenderer(BigDecimal.class, centerRenderer);
+  }
+
+  public ProductTableModel getModel(){
+    return (ProductTableModel) productTable.getModel();
+  }
+
+  public void setData(List<ProductDTO> list){
+    getModel().setDatos(list);
   }
 
   public JTable getProductTable(){
