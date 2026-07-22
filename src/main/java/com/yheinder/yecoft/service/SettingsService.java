@@ -16,11 +16,11 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
-public class InventoryImportService {
+public class SettingsService {
   private static final ProductDAO ProductDAO = new ProductDAO();
   private static final BrandDAO BrandDAO = new BrandDAO();
 
-  public static void importProductsFromCSV(String filePath) throws Exception {
+  public static void importProductsFromCSV(String filePath, boolean overWrite) throws Exception {
     // 1. Open and read the CSV file with semicolon(;) separator, because it is in UTF-8 and data has comma
     try (CSVReader reader = new CSVReaderBuilder(new FileReader(filePath))
       .withCSVParser(new CSVParserBuilder()
@@ -75,7 +75,12 @@ public class InventoryImportService {
             existingProduct.setCost(cost);
             existingProduct.setPrice(price);
             int currentQuantity = existingProduct.getQuantity();
-            existingProduct.setQuantity(currentQuantity + quantityFromCSV);
+
+            if (overWrite){//The quantity value will reset or not
+              existingProduct.setQuantity(quantityFromCSV);
+            }else {
+              existingProduct.setQuantity(currentQuantity + quantityFromCSV);
+            }
 
             ProductDAO.saveOrUpdate(session,existingProduct);
           } else {

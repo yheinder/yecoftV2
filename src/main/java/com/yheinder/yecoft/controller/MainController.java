@@ -70,7 +70,9 @@ public class MainController {
   }
 
   public void onInventoryChange(){
-    productController.updateData();
+    if(productController != null) productController.updateData();
+    if (quoteController != null) quoteController.updateData();
+    showNotification(Notifications.Type.SUCCESS, "Actualización de inventario realizada exitosamente");
   }
 
   public SettingsController getSettingsController() { return settingsController; }

@@ -16,7 +16,9 @@ public class ProductService {
     List<ProductDTO> productsList = new ArrayList<>();
     List<Product> products = new ArrayList<>();
     try(Session session= HibernateConnection.getSessionFactory().openSession()){
-     products.addAll(productDAO.getAllProducts(session));
+      transaction = session.beginTransaction();
+        products.addAll(productDAO.getAllProducts(session));
+      transaction.commit();
     }catch (Exception ex){
       if (transaction != null) transaction.rollback();
       throw ex;
