@@ -1,5 +1,7 @@
 package com.yheinder.yecoft.view.panels.products;
 
+import com.yheinder.yecoft.util.ModalManager;
+import com.yheinder.yecoft.view.panels.modals.EditProduct;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.individuals.TxtFieldSearch;
 
@@ -21,6 +23,7 @@ public class FilterAndActionPanel extends JPanel {
 
     addProduct = new JButton("Nuevo");
     editProduct = new JButton("Editar");
+    editProduct.addActionListener(_-> ModalManager.showModal(this, "Editar Producto",new EditProduct()));
 
     add(tf_filter);
     add(addProduct,"pushx, align right");
