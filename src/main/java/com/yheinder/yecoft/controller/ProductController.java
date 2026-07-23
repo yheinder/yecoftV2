@@ -12,13 +12,9 @@ public class ProductController {
   }
 
   public JPanel createProductsPanel(){
-    productsPanel = new Products();
+    productsPanel = new Products(this);
     updateData();
     return productsPanel;
-  }
-
-  public void inventoryUpdate(){
-
   }
 
   public void updateData(){

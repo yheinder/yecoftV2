@@ -1,5 +1,6 @@
 package com.yheinder.yecoft.view.panels.products;
 
+import com.yheinder.yecoft.controller.ProductController;
 import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.tables.ProductTablePanel;
@@ -8,7 +9,8 @@ import javax.swing.JPanel;
 import java.util.List;
 
 public class Products extends JPanel {
-  public Products() {
+  public Products(ProductController productController) {
+    this.productController = productController;
     init();
   }
 
@@ -30,6 +32,7 @@ public class Products extends JPanel {
 
 
   //--------//
+  private final ProductController productController;
   private FilterAndActionPanel filterAndAction;
   private ProductTablePanel productsTable;
 }

@@ -22,21 +22,19 @@ public class SettingsPanel extends JPanel {
   private void init(){
     panelCsv = new JPanel();
 
-    JButton btnImport=new JButton("Actualizar y Agregar Productos");
-    btnImport.addActionListener(_ -> {
-      selectCSVFile().ifPresent(file -> {
-        try{
-          settingsController.importCSV(file);
-        }catch (Exception e){
-          System.out.println(e.getMessage());
-        }
-      });
-    });
+    btnImport=new JButton("Actualizar y Agregar Productos");
+    btnImport.addActionListener(_ -> selectCSVFile().ifPresent(file -> {
+      try{
+        settingsController.importCSV(file);
+      }catch (Exception e){
+        System.out.println(e.getMessage());
+      }
+    }));
     btnImport.setToolTipText("Modifica los costos,precios y agrega la cantidad de stock de los productos existentes.\n" +
       "Y agrega los productos nuevos");
     panelCsv.add(btnImport);
 
-    JButton resetBtn = new JButton("Restablecer y Agregar Productos");
+    resetBtn = new JButton("Restablecer y Agregar Productos");
     resetBtn.addActionListener(_->{
       int confirm = JOptionPane.showConfirmDialog(this,"Esta operación eliminará todos los costos,precios " +
         "y stock de los productos existentes y los reemplazará.\n ¿Está seguro?",
@@ -80,4 +78,5 @@ public class SettingsPanel extends JPanel {
   //--Variables--//
   private final SettingsController settingsController;
   private JPanel panelCsv;
+  private JButton resetBtn, btnImport;
 }

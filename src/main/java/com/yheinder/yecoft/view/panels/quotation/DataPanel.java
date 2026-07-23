@@ -14,7 +14,7 @@ public class DataPanel extends JPanel {
     setLayout(new MigLayout("fillx","[]5[grow]","[]10[]"));
     initVariables();
 
-    add(lbDate);
+    add(lbDate,"trailing");
     add(tfDate,"growx , wrap");
 
     add(lbName);

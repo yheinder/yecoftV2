@@ -57,16 +57,16 @@ public class ProductTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    var object = datos.get(rowIndex);
+    ProductDTO product = datos.get(rowIndex);
     return switch (columnIndex){
       case 0 -> seleccionado.get(rowIndex);
-      case 1 -> object.idProduct();
-      case 2 -> object.productName();
-      case 3 -> object.brandName();
-      case 4 -> object.measurementUnit();
-      case 5 -> object.price();
-      case 6 -> object.reservedQuantity();
-      case 7 -> object.quantity();
+      case 1 -> product.idProduct();
+      case 2 -> product.productName();
+      case 3 -> product.brandName();
+      case 4 -> product.measurementUnit();
+      case 5 -> product.price();
+      case 6 -> product.reservedQuantity();
+      case 7 -> product.quantity();
       default -> null;
     };
   }
@@ -77,28 +77,6 @@ public class ProductTableModel extends AbstractTableModel {
       seleccionado.set(rowIndex,check);
       // Avisar a la tabla que este dato cambió para que se repinte
       fireTableCellUpdated(rowIndex, columnIndex);
-    }
-  }
-
-  private static class FilaCotizacion {
-    boolean seleccionado;
-    int id;
-    String nombre;
-    String marca;
-    String medida;
-    BigDecimal precio;
-    int reserva;
-    int stock;
-
-    public FilaCotizacion(boolean seleccionado, int id, String nombre, String marca, String medida, BigDecimal precio, int reserva, int stock) {
-      this.seleccionado = seleccionado;
-      this.id = id;
-      this.nombre = nombre;
-      this.marca = marca;
-      this.medida = medida;
-      this.precio = precio;
-      this.reserva = reserva;
-      this.stock = stock;
     }
   }
 }

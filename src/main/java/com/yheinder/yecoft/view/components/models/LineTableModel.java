@@ -9,7 +9,7 @@ import java.util.List;
 public class LineTableModel extends AbstractTableModel {
   private final String[] columnas = {"ID","Nombre","Cantidad",  "Precio Unitario", "Precio Total", "quitar"};
 
-  private List<linea> prueba = new ArrayList<>();
+  private final List<linea> prueba = new ArrayList<>();
 
   public LineTableModel(){
     for (int i=0;i<4;i++){

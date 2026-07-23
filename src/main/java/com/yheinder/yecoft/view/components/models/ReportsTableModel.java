@@ -1,15 +1,16 @@
 package com.yheinder.yecoft.view.components.models;
 
+import com.yheinder.yecoft.dto.QuoteDTO;
+
 import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ReportsTableModel extends AbstractTableModel {
   @Override
   public int getRowCount() {
-    return a.size();
+    return reports.size();
   }
 
   @Override
@@ -44,47 +45,25 @@ public class ReportsTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    fila aa = a.get(rowIndex);
+    QuoteDTO aa = reports.get(rowIndex);
     return switch (columnIndex){
-      case 0 -> aa.id;
-      case 1 -> aa.cliente;
-      case 2 -> aa.precio;
-      case 3 -> aa.fechacreada;
-      case 4 -> aa.fechaventa;
-      case 5 -> aa.vendedor;
-      case 6 -> aa.vendida;
-      case 7 -> aa.detalle;
+      case 0 -> aa.idQuotation();
+      case 1 -> aa.client();
+      case 2 -> aa.totalPrice();
+      case 3 -> aa.date();
+      case 4 -> aa.date() + "fecha venta";
+      case 5 -> aa.sellerName();
+      case 6 -> aa.sold();
       default -> null;
     };
   }
 
   public ReportsTableModel() {
-    a= new ArrayList<>();
-    a.add(new fila(1,"yheinder Echeverria", new BigDecimal("12.36"),LocalDate.of(2026,7,1), LocalDate.of(2026,7,3),"Luis Echeverria", "Si", "Detalles"));
-    a.add(new fila(2,"jose Echeverria", new BigDecimal("12.36"),LocalDate.of(2026,5,1), LocalDate.of(2026,7,3),"Luis Echeverria", "Si", "Detalles"));
-    a.add(new fila(3,"yhetsa Echeverria", new BigDecimal("12.36"),LocalDate.of(2026,6,1), LocalDate.of(2026,7,7),"Flor Delgado", "Si", "Detalles"));
-    a.add(new fila(4,"emily delgado", new BigDecimal("12.36"),LocalDate.of(2026,7,6), LocalDate.of(2026,7,8),"Eduar Echeverria", "Si", "Detalles"));
-    a.add(new fila(5,"yheinder Echeverria", new BigDecimal("12.36"),LocalDate.of(2025,2,1), LocalDate.of(2026,7,3),"Luis Echeverria", "Si", "Detalles"));
+
   }
 
-  private class fila{
-    int id;
-    String cliente, vendedor,vendida,detalle;
-    BigDecimal precio;
-    private LocalDate fechacreada,fechaventa;
 
-    public fila(int id, String cliente,BigDecimal precio, LocalDate fechacreada, LocalDate fechaventa,String vendedor,String vendida,String detalle) {
-      this.id = id;
-      this.cliente = cliente;
-      this.vendedor = vendedor;
-      this.vendida = vendida;
-      this.detalle = detalle;
-      this.precio = precio;
-      this.fechacreada = fechacreada;
-      this.fechaventa = fechaventa;
-    }
-  }
 
-  List<fila> a;
+  List<QuoteDTO> reports = new ArrayList<>();
   private final String[] columns = {"ID","Cliente","Precio","Fecha Creación","Fecha Venta","Vendedor","Vendida","Detalles"};
 }
