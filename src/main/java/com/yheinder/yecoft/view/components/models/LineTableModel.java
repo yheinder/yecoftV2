@@ -1,5 +1,7 @@
 package com.yheinder.yecoft.view.components.models;
 
+import com.yheinder.yecoft.dto.LineProductDTO;
+
 import javax.swing.JButton;
 import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
@@ -9,17 +11,15 @@ import java.util.List;
 public class LineTableModel extends AbstractTableModel {
   private final String[] columnas = {"ID","Nombre","Cantidad",  "Precio Unitario", "Precio Total", "quitar"};
 
-  private final List<linea> prueba = new ArrayList<>();
+  private final List<LineProductDTO> lines = new ArrayList<>();
 
   public LineTableModel(){
-    for (int i=0;i<4;i++){
-      prueba.add(new linea(i, "producto " + i,10, BigDecimal.ONE, BigDecimal.TEN ));
-    }
+
   }
 
   @Override
   public int getRowCount() {
-    return prueba.size();
+    return lines.size();
   }
 
   @Override
@@ -29,13 +29,13 @@ public class LineTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    var linea=prueba.get(rowIndex);
+    LineProductDTO line=lines.get(rowIndex);
     return switch (columnIndex){
-      case 0 -> linea.id;
-      case 1 -> linea.nombre;
-      case 2 -> linea.cantidad;
-      case 3 -> linea.precioU;
-      case 4 -> linea.PrecioTotal;
+      case 0 -> line.idProduct();
+      case 1 -> line.productName();
+      case 2 -> line.quantity();
+      case 3 -> line.price();
+      case 4 -> (line.price().multiply(new BigDecimal(line.quantity())));
       default -> null;
     };
   }
@@ -47,7 +47,7 @@ public class LineTableModel extends AbstractTableModel {
 
   @Override
   public boolean isCellEditable(int rowIndex, int columnIndex) {
-    return columnIndex == 2 || columnIndex == 5;
+    return columnIndex == 2 || columnIndex ==3 ||columnIndex == 5;
   }
 
   @Override
@@ -66,20 +66,26 @@ public class LineTableModel extends AbstractTableModel {
       };
   }
 
-  private static class linea{
-    int id,cantidad;
-    String nombre;
-    BigDecimal precioU, PrecioTotal;
-    JButton quitar;
-
-    public linea(int id, String nombre,int cantidad, BigDecimal precioU, BigDecimal precioTotal) {
-      this.id = id;
-      this.cantidad = cantidad;
-      this.nombre = nombre;
-      this.precioU = precioU;
-      this.PrecioTotal = precioTotal;
-      quitar = new JButton("quitar");
-
+  public void addRow(LineProductDTO line){
+    for (LineProductDTO current : lines){
+      if(current.idProduct().equals(line.idProduct())){
+        int index = lines.indexOf(current);
+        LineProductDTO oldLine= lines.get(index);
+        LineProductDTO newLine =new LineProductDTO(
+          line.idProduct(),
+          line.productName(),
+          line.idBrand(),
+          line.brandName(),
+          oldLine.quantity() + line.quantity(),
+          line.price()
+        );
+        lines.set(index, newLine);
+        fireTableRowsUpdated(index,index);
+        return;
+      }
     }
+    lines.add(line);
+    int lastIndex = lines.size() - 1;
+    fireTableRowsInserted(lastIndex, lastIndex);
   }
 }

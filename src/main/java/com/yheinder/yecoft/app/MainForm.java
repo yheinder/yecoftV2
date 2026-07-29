@@ -6,7 +6,7 @@ import com.formdev.flatlaf.util.Animator;
 import com.formdev.flatlaf.util.CubicBezierEasing;
 import com.formdev.flatlaf.util.UIScale;
 import com.yheinder.yecoft.controller.MainController;
-import com.yheinder.yecoft.event.MenuSelectionListener;
+import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.raven.menu.Menu;
 import com.yheinder.yecoft.view.components.raven.menu.MenuAction;
 import javax.swing.JButton;
@@ -28,8 +28,6 @@ import java.awt.LayoutManager;
  */
 public class MainForm extends JLayeredPane {
   private final MainController controller;
-
-  private MenuSelectionListener menuSelectionListener;
 
   public MainForm(MainController controller) {
     this.controller = controller;
@@ -94,9 +92,7 @@ public class MainForm extends JLayeredPane {
   private void initMenuEvent() {
     menu.addMenuEvent((int index,int subIndex, MenuAction action) -> {
       if (index == 0 || index == 1 || index == 2 || index == 3 || index == 4 || index == 5) {
-        if (menuSelectionListener != null) {
-          menuSelectionListener.onMenuSelected(index);
-        }
+        EventBus.publish(index);
         // No llamamos a cancel(), dejamos que la librería continúe su flujo visual
       } else {
         action.cancel(); // Solo cancelamos si es un índice fuera de rango
@@ -104,9 +100,6 @@ public class MainForm extends JLayeredPane {
     });
   }
 
-  public void setMenuSelectionListener(MenuSelectionListener listener) {
-    this.menuSelectionListener = listener;
-  }
 
   private void setMenuFull(boolean full) {
     String icon;

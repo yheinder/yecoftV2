@@ -57,9 +57,12 @@ public class ProductTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
+    if (columnIndex == 0){
+      return seleccionado.get(rowIndex);
+    }
+
     ProductDTO product = datos.get(rowIndex);
     return switch (columnIndex){
-      case 0 -> seleccionado.get(rowIndex);
       case 1 -> product.idProduct();
       case 2 -> product.productName();
       case 3 -> product.brandName();
@@ -75,8 +78,11 @@ public class ProductTableModel extends AbstractTableModel {
   public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
     if (columnIndex == 0 && aValue instanceof Boolean check) {
       seleccionado.set(rowIndex,check);
-      // Avisar a la tabla que este dato cambió para que se repinte
       fireTableCellUpdated(rowIndex, columnIndex);
     }
+  }
+
+  public ProductDTO getRow(int row){
+    return datos.get(row);
   }
 }

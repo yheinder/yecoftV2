@@ -3,13 +3,22 @@ package com.yheinder.yecoft.view.components.tables;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.event.CellEditorListener;
+import javax.swing.event.ChangeEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import com.formdev.flatlaf.extras.components.FlatTriStateCheckBox;
+import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.dto.NotificationDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.util.ModalManager;
 import com.yheinder.yecoft.view.components.models.ProductTableModel;
 import com.yheinder.yecoft.view.components.renders.CustomHeaderRenderer;
+import com.yheinder.yecoft.view.panels.modals.SplPriceAndQuantity;
+import raven.toast.Notifications;
+
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -18,32 +27,16 @@ import java.util.List;
  *
  */
 public class ProductTablePanel extends JScrollPane {
-  public ProductTablePanel(){
+  public ProductTablePanel(boolean sender){
+    this.isSender = sender;
+    model = new ProductTableModel();
     setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
     setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     productTable = new JTable();
-    productTable.setModel(new ProductTableModel());
+    productTable.setModel(model);
     init();
 
-    setViewportView(productTable);
-  }
-
-  public ProductTablePanel(int col){
-    ProductTableModel modelo = new ProductTableModel(){
-      @Override
-      public void setValueAt(Object aValue, int rowIndex, int columnIndex) {
-        if(columnIndex == 0 && (Boolean)aValue){
-          for(int i=0;i<getRowCount();i++){
-            super.setValueAt(false,i,col);
-          }
-        }
-        super.setValueAt(aValue, rowIndex, columnIndex);
-      }
-    };
-    setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_AS_NEEDED);
-    setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
-    productTable = new JTable(modelo);
-    init();
+    if (isSender) initTableEvents();
 
     setViewportView(productTable);
   }
@@ -78,6 +71,55 @@ public class ProductTablePanel extends JScrollPane {
     productTable.setDefaultRenderer(BigDecimal.class, centerRenderer);
   }
 
+  private void initTableEvents(){
+    productTable.getDefaultEditor(Boolean.class).addCellEditorListener(new CellEditorListener() {
+      @Override
+      public void editingStopped(ChangeEvent e) {
+        int row = productTable.getSelectedRow();
+        int column = productTable.getSelectedColumn();
+
+        if (column == 0 && Boolean.TRUE.equals(model.getValueAt(row,0))){
+          SplPriceAndQuantity spcl = new SplPriceAndQuantity();
+          Object[] sp = getSpecialAndQuantity(spcl);
+
+          if (sp[0] != null && (((Number) sp[0]).intValue() != 0)){
+            LineProductDTO line = getLine(row, sp);
+            EventBus.publish(line);
+            EventBus.publish(new NotificationDTO("Producto agregado a la cotización", Notifications.Type.INFO));
+            model.setValueAt(false,row,0);
+          }else{
+            model.setValueAt(false,row,0);
+          }
+
+        }
+      }
+
+      @Override
+      public void editingCanceled(ChangeEvent e) {
+
+      }
+    });
+  }
+
+  private LineProductDTO getLine(int row, Object[] s){
+    BigDecimal inputPrice = BigDecimal.valueOf(((Number) s[1]).doubleValue());
+
+    ProductDTO product=model.getRow(row);
+    return new LineProductDTO(
+      product.idProduct(),
+      product.productName(),
+      product.brandId(),
+      product.brandName(),
+      Integer.valueOf(String.valueOf(s[0])),
+      (inputPrice.compareTo(BigDecimal.ZERO) == 0) ? product.price() : inputPrice
+    );
+  }
+
+  private Object[] getSpecialAndQuantity(SplPriceAndQuantity s){
+    ModalManager.showModal(this, "Cantidad y Precio Especial", s);
+    return s.getFields();
+  }
+
   public ProductTableModel getModel(){
     return (ProductTableModel) productTable.getModel();
   }
@@ -90,6 +132,7 @@ public class ProductTablePanel extends JScrollPane {
     return productTable;
   }
 
+  private final boolean isSender;
   private final JTable productTable;
-  //private ProductTableModel model;
+  private final ProductTableModel model;
 }

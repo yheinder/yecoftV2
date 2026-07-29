@@ -10,7 +10,7 @@ import java.util.List;
 public class TableAndFilterPanel extends JPanel {
   public TableAndFilterPanel(){
     setLayout(new MigLayout("fill","","[][90%]"));
-    scrollPanel = new ProductTablePanel();
+    scrollPanel = new ProductTablePanel(true);
     filterPanel = new FilterPanel(scrollPanel.getProductTable());
 
     add(filterPanel,"grow, wrap");

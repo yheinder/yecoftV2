@@ -17,7 +17,7 @@ public class Products extends JPanel {
   private void init(){
     setLayout(new MigLayout("fill, insets 0","","[][95%]"));
 
-    productsTable = new ProductTablePanel(0);
+    productsTable = new ProductTablePanel(false);
 
     filterAndAction = new FilterAndActionPanel(productsTable.getProductTable());
 

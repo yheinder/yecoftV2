@@ -1,8 +1,12 @@
 package com.yheinder.yecoft.util;
 
 import javax.swing.JFormattedTextField;
+import javax.swing.text.AbstractDocument;
 import javax.swing.text.NumberFormatter;
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.text.NumberFormat;
+import java.util.Locale;
 
 public class FieldFormatter {
   public static JFormattedTextField naturalFormat() {
@@ -24,19 +28,38 @@ public class FieldFormatter {
   }
 
   public static JFormattedTextField decimalFormat() {
-    NumberFormat decimalFormat = NumberFormat.getNumberInstance();
-    decimalFormat.setMinimumFractionDigits(0); // Permitir escribir sin forzar los decimales al inicio
-    decimalFormat.setMaximumFractionDigits(2); // Máximo 2 decimales
-    decimalFormat.setGroupingUsed(false);      // Desactiva separador de miles
+    // 1. Obtener el separador decimal real del sistema (punto o coma)
+    DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.getDefault());
+    char decimalChar = symbols.getDecimalSeparator();
 
-    NumberFormatter formatter = new NumberFormatter(decimalFormat);
+    // 2. Configurar el formato numérico base
+    DecimalFormat decimalFormat = new DecimalFormat("#0.00", symbols);
+    decimalFormat.setGroupingUsed(true);
+
+    // 3. Crear el formatter sin bloquear la edición en tiempo real
+    NumberFormatter formatter = new NumberFormatter(decimalFormat) {
+      @Override
+      public Object stringToValue(String text) throws java.text.ParseException {
+        if (text == null || text.trim().isEmpty()) {
+          return 0.0;
+        }
+        // Reemplazar coma/punto al equivalente del Locale por si el usuario tipea el alternativo
+        String normalized = text.replace('.', decimalChar).replace(',', decimalChar);
+        return super.stringToValue(normalized);
+      }
+    };
+
     formatter.setValueClass(Double.class);
-    formatter.setMinimum(0.0);                 // Si también debe ser solo positivo
-    formatter.setAllowsInvalid(false);        // Evita letras y más de un punto/coma
-    formatter.setCommitsOnValidEdit(true);
+    formatter.setMinimum(0.0);
+    formatter.setAllowsInvalid(true);       // Permite estados temporales como "12."
+    formatter.setCommitsOnValidEdit(false); // Espera al enter/focus lost para dar el formato final
 
     JFormattedTextField txtDecimal = new JFormattedTextField(formatter);
-    txtDecimal.setValue(0.00); // Valor inicial
+    txtDecimal.setValue(0.00);
+
+    // 4. Asignar el DocumentFilter que BLOQUEA en tiempo real letras y múltiples puntos/comas
+    AbstractDocument doc = (AbstractDocument) txtDecimal.getDocument();
+    doc.setDocumentFilter(new DecimalDocumentFilter(2));
 
     return txtDecimal;
   }
