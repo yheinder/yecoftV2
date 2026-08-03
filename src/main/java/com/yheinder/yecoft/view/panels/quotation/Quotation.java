@@ -1,7 +1,9 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
 import com.yheinder.yecoft.controller.QuoteController;
+import com.yheinder.yecoft.dto.CounterDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.dto.SellerDTO;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
@@ -29,6 +31,10 @@ public class Quotation extends JPanel {
 
   public void setProductsData(List<ProductDTO> list){
     this.productPanel.setData(list);
+  }
+
+  public void setPanelData(List<SellerDTO> list, CounterDTO counter){
+    this.productPanel.setPanelData(list, counter);
   }
 
   private final QuoteController quoteController;

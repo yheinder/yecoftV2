@@ -1,8 +1,10 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
 import com.formdev.flatlaf.extras.components.FlatComboBox;
+import com.yheinder.yecoft.dto.CounterDTO;
 import com.yheinder.yecoft.dto.DeleteLineDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.ButtonGroup;
@@ -15,6 +17,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 public class DataPanel extends JPanel {
   public DataPanel(){
@@ -179,6 +182,17 @@ public class DataPanel extends JPanel {
     System.out.println("newTotalPrice: " + newTotalPrice);
     newTotalPrice = newTotalPrice.setScale(2,RoundingMode.HALF_UP);
     tfTotalPrice.setText(newTotalPrice.toString());
+  }
+
+  public void setPanelData(List<SellerDTO> list, CounterDTO counter){
+    for (SellerDTO seller: list){
+      cbSeller.addItem(seller.sellerName());
+    }
+    if (counter.count() < 1) {
+      tfName.setText(counter.year() + "-"+ String.format("%03d",1));
+    }else{
+      tfName.setText(counter.year() + "-"+ String.format("%03d",counter.count()+1));
+    }
   }
 
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;
