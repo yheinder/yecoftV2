@@ -1,5 +1,6 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
+import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.editors.ButtonCellEditor;
@@ -17,8 +18,8 @@ public class ScrollLinePanel extends JScrollPane {
   public ScrollLinePanel(){
     setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     init();
-    EventBus.subscribe(LineProductDTO.class, this);
     EventBus.subscribe(LineProductDTO.class, this::addRow);
+    EventBus.subscribe(DeleteLineRowDTO.class, this::deleteRow);
     setViewportView(lineTable);
   }
 
@@ -54,7 +55,11 @@ public class ScrollLinePanel extends JScrollPane {
 
   public void addRow(LineProductDTO product){
     model.addRow(product);
-  };
+  }
+
+  public void deleteRow(DeleteLineRowDTO line){
+    model.deleteRow(line);
+  }
 
   //------//
   private LineTableModel model;

@@ -1,6 +1,10 @@
 package com.yheinder.yecoft.view.components.models;
 
+import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.EventBus;
+import raven.toast.Notifications;
 
 import javax.swing.JButton;
 import javax.swing.table.AbstractTableModel;
@@ -87,5 +91,13 @@ public class LineTableModel extends AbstractTableModel {
     lines.add(line);
     int lastIndex = lines.size() - 1;
     fireTableRowsInserted(lastIndex, lastIndex);
+  }
+
+  public void deleteRow(DeleteLineRowDTO line){
+    int index = line.row();
+    lines.remove(index);
+    fireTableRowsDeleted(index,index);
+
+    EventBus.publish(new NotificationDTO("Producto Eliminado de la Cotización",Notifications.Type.WARNING));
   }
 }
