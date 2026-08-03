@@ -1,5 +1,6 @@
 package com.yheinder.yecoft.view.components.models;
 
+import com.yheinder.yecoft.dto.DeleteLineDTO;
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.NotificationDTO;
@@ -95,6 +96,16 @@ public class LineTableModel extends AbstractTableModel {
 
   public void deleteRow(DeleteLineRowDTO line){
     int index = line.row();
+    LineProductDTO lineToDelete = lines.get(index);
+    int quantityToSubtract = lineToDelete.quantity();
+    BigDecimal priceToSubtract = lineToDelete.price().multiply(BigDecimal.valueOf(lineToDelete.quantity()));
+
+    DeleteLineDTO deleteLine = new DeleteLineDTO(
+      quantityToSubtract,
+      priceToSubtract
+    );
+    EventBus.publish(deleteLine);
+
     lines.remove(index);
     fireTableRowsDeleted(index,index);
 

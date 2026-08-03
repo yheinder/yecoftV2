@@ -1,6 +1,7 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
 import com.formdev.flatlaf.extras.components.FlatComboBox;
+import com.yheinder.yecoft.dto.DeleteLineDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
@@ -56,8 +57,8 @@ public class DataPanel extends JPanel {
     add(lbTotalPrice);
     add(tfTotalPrice,"growx");
 
-
     EventBus.subscribe(LineProductDTO.class, this::addProduct);
+    EventBus.subscribe(DeleteLineDTO.class, this::deleteLine);
   }
 
   private void initVariables(){
@@ -169,6 +170,17 @@ public class DataPanel extends JPanel {
     newTotalPrice = newTotalPrice.setScale(2, RoundingMode.HALF_UP);
     tfTotalPrice.setText(newTotalPrice.toString());
   }
+
+  public void deleteLine(DeleteLineDTO line){
+    int newTotalItems = Integer.parseInt(getTfProductQuantityText()) - line.quantityToSubtract();
+    tfProductQuantity.setText(String.valueOf(newTotalItems));
+
+    BigDecimal newTotalPrice =  new BigDecimal(getTfTotalPriceText()).subtract(line.priceToSubtract());
+    System.out.println("newTotalPrice: " + newTotalPrice);
+    newTotalPrice = newTotalPrice.setScale(2,RoundingMode.HALF_UP);
+    tfTotalPrice.setText(newTotalPrice.toString());
+  }
+
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;
   private JTextField tfDate,tfName,tfClient, tfReference, tfProductQuantity, tfTotalPrice;
   private JRadioButton rbFemale, rbMale;
