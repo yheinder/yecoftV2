@@ -1,6 +1,8 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
 import com.formdev.flatlaf.extras.components.FlatComboBox;
+import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
 import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
@@ -8,13 +10,17 @@ import javax.swing.JPanel;
 import javax.swing.JRadioButton;
 import javax.swing.JSeparator;
 import javax.swing.JTextField;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class DataPanel extends JPanel {
   public DataPanel(){
-    setLayout(new MigLayout("fillx","[]5[grow]","[]10[]"));
+    setLayout(new MigLayout("fillx,insets 20 10 n 10","[]5[grow]","[]10[]"));
     initVariables();
 
-    add(lbDate,"trailing");
+    add(lbDate);
     add(tfDate,"growx , wrap");
 
     add(lbName);
@@ -42,13 +48,16 @@ public class DataPanel extends JPanel {
 
 
     add(new JSeparator(),"span,pushy, growx,bottom,wrap");
+    tfProductQuantity.setText("0");
     add(lbProductQuantity);
     add(tfProductQuantity,"growx, wrap");
 
+    tfTotalPrice.setText("0");
     add(lbTotalPrice);
     add(tfTotalPrice,"growx");
 
 
+    EventBus.subscribe(LineProductDTO.class, this::addProduct);
   }
 
   private void initVariables(){
@@ -63,7 +72,8 @@ public class DataPanel extends JPanel {
     lbProductQuantity = new JLabel("Cantidad de Productos");
     lbTotalPrice = new JLabel("Precio total");
 
-    tfDate = new JTextField();
+    tfDate = new JTextField(15);
+    tfDate.setText(LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE));
     tfDate.setEnabled(false);
     tfDate.setEditable(false);
 
@@ -81,9 +91,9 @@ public class DataPanel extends JPanel {
     tfTotalPrice = new JTextField();
     tfTotalPrice.setEditable(false);
 
-    rbFemale = new JRadioButton("Femenino");
+    rbFemale = new JRadioButton("F");
     rbFemale.setSelected(true);
-    rbMale = new JRadioButton("Masculino");
+    rbMale = new JRadioButton("M");
 
     bgGender = new ButtonGroup();
     bgGender.add(rbFemale);
@@ -97,14 +107,24 @@ public class DataPanel extends JPanel {
     bgSold.add(rbNotSold);
     bgSold.add(rbSold);
 
-
     cbSeller = new FlatComboBox<>();
-    //cbSeller.init()
-    //cbSeller.setSelectedIndex(0);
 
     cbPayMethod = new FlatComboBox<>();
-    //cbPayMethod
-    //cbPayMethod.setSelectedIndex(0);
+    cbPayMethod.addItem("Bolivares");
+    cbPayMethod.addItem("Divisa");
+    cbPayMethod.setSelectedIndex(1);
+
+    cbPayMethod.addActionListener(_->{
+      if (cbPayMethod.getSelectedIndex() == 0){
+        tfReference.setEditable(true);
+        tfReference.setEnabled(true);
+        tfReference.setText("");
+      }else{
+        tfReference.setEditable(false);
+        tfReference.setEnabled(false);
+        tfReference.setText("N/A");
+      }
+    });
 
     rbMale.addActionListener(_ -> getGenderSelect());
     rbFemale.addActionListener(_-> getGenderSelect());
@@ -138,6 +158,17 @@ public class DataPanel extends JPanel {
     return rbFemale.isSelected() ? "Femenino" : "Masculino";
   }
 
+  public void addProduct(LineProductDTO line){
+    int newTotalItems = Integer.parseInt(getTfProductQuantityText()) + line.quantity();
+    tfProductQuantity.setText(String.valueOf(newTotalItems));
+
+    int quantity = line.quantity();
+    BigDecimal price = line.price();
+    BigDecimal priceToAdd = price.multiply(new BigDecimal(quantity));
+    BigDecimal newTotalPrice = new BigDecimal(getTfTotalPriceText()).add(priceToAdd);
+    newTotalPrice = newTotalPrice.setScale(2, RoundingMode.HALF_UP);
+    tfTotalPrice.setText(newTotalPrice.toString());
+  }
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;
   private JTextField tfDate,tfName,tfClient, tfReference, tfProductQuantity, tfTotalPrice;
   private JRadioButton rbFemale, rbMale;
