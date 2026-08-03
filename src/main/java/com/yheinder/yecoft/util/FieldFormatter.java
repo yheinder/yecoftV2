@@ -43,7 +43,7 @@ public class FieldFormatter {
         if (text == null || text.trim().isEmpty()) {
           return 0.0;
         }
-        // Reemplazar coma/punto al equivalente del Locale por si el usuario tipea el alternativo
+        // Reemplazar coma/punto al equivalente del Locale por si el usuario ingresa el alternativo
         String normalized = text.replace('.', decimalChar).replace(',', decimalChar);
         return super.stringToValue(normalized);
       }

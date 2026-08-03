@@ -14,7 +14,9 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 
 public class SplPriceAndQuantity extends JPanel {
-  public SplPriceAndQuantity() {
+  public SplPriceAndQuantity(int reserve, int stock) {
+    this.reserve = reserve;
+    this.stock= stock;
     setLayout(new MigLayout("fill", "[]","[95%]5[fill]"));
 
     dataPanel = new JPanel(new MigLayout("fillx, insets 5 10 n n","[]5[]"));
@@ -42,9 +44,13 @@ public class SplPriceAndQuantity extends JPanel {
     btnAdd = new JButton("Agregar Producto");
     btnAdd.addActionListener(_->{
       if (!checkFields()) {
-        fields[0] = ftfQuantity.getValue();
-        fields[1] = ftfSpecialPrice.getValue();
-        ModalManager.hideModal(this);
+        if (!invalidValues()) {
+          fields[0] = ftfQuantity.getValue();
+          fields[1] = ftfSpecialPrice.getValue();
+          ModalManager.hideModal(this);
+        }else{
+          EventBus.publish(new NotificationDTO("Cantidad ingresada no valida, supera la cantidad de reserva y stock", Notifications.Type.ERROR));
+        }
       }else{
         EventBus.publish(new NotificationDTO("Por favor ingrese cantidad de productos", Notifications.Type.ERROR));
       }
@@ -63,10 +69,16 @@ public class SplPriceAndQuantity extends JPanel {
     return ftfQuantity.getValue().equals(0);
   }
 
+  public boolean invalidValues(){
+    int availableRest = this.stock - this.reserve;
+    return (int)ftfQuantity.getValue() > availableRest;
+  }
+
   //------//
   private JLabel lbSpecialPrice, lbQuantity;
   private JFormattedTextField ftfSpecialPrice, ftfQuantity;
   private final JPanel dataPanel, buttonPanel;
   private JButton btnAdd, btnCancel;
   private final Object[] fields = new Object[2];
+  private final int reserve,stock;
 }

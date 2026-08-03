@@ -35,7 +35,7 @@ public class LineTableModel extends AbstractTableModel {
       case 1 -> line.productName();
       case 2 -> line.quantity();
       case 3 -> line.price();
-      case 4 -> (line.price().multiply(new BigDecimal(line.quantity())));
+      case 4 -> (line.price().multiply(BigDecimal.valueOf(line.quantity())));
       default -> null;
     };
   }

@@ -2,7 +2,6 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.event.EventListener;
 import com.yheinder.yecoft.view.components.editors.ButtonCellEditor;
 import com.yheinder.yecoft.view.components.models.LineTableModel;
 import com.yheinder.yecoft.view.components.renders.ButtonCellRenderer;
@@ -14,11 +13,12 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import java.math.BigDecimal;
 
-public class ScrollLinePanel extends JScrollPane implements EventListener<LineProductDTO> {
+public class ScrollLinePanel extends JScrollPane {
   public ScrollLinePanel(){
     setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     init();
     EventBus.subscribe(LineProductDTO.class, this);
+    EventBus.subscribe(LineProductDTO.class, this::addRow);
     setViewportView(lineTable);
   }
 
@@ -51,8 +51,8 @@ public class ScrollLinePanel extends JScrollPane implements EventListener<LinePr
 
   }
 
-  @Override
-  public void onEvent(LineProductDTO product){
+
+  public void addRow(LineProductDTO product){
     model.addRow(product);
   };
 

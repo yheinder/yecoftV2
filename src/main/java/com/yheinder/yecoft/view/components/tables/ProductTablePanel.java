@@ -79,7 +79,7 @@ public class ProductTablePanel extends JScrollPane {
         int column = productTable.getSelectedColumn();
 
         if (column == 0 && Boolean.TRUE.equals(model.getValueAt(row,0))){
-          SplPriceAndQuantity spcl = new SplPriceAndQuantity();
+          SplPriceAndQuantity spcl = new SplPriceAndQuantity((int)productTable.getValueAt(row,6), (int)productTable.getValueAt(row,7));
           Object[] sp = getSpecialAndQuantity(spcl);
 
           if (sp[0] != null && (((Number) sp[0]).intValue() != 0)){
