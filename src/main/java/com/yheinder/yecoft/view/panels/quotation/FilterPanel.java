@@ -1,7 +1,7 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
 import net.miginfocom.swing.MigLayout;
-import com.yheinder.yecoft.view.components.individuals.TxtFieldSearch;
+import com.yheinder.yecoft.view.components.common.TxtFieldSearch;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;

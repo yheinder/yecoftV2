@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.view.components.fonts;
+package com.yheinder.yecoft.util.ui;
 
 import java.awt.Font;
 import java.awt.GraphicsEnvironment;

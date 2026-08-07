@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.view.components.models;
+package com.yheinder.yecoft.view.components.table.models;
 
 import com.yheinder.yecoft.dto.DeleteLineDTO;
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;

@@ -1,9 +1,9 @@
 package com.yheinder.yecoft.view.panels.products;
 
-import com.yheinder.yecoft.util.ModalManager;
+import com.yheinder.yecoft.util.ui.ModalManager;
 import com.yheinder.yecoft.view.panels.modals.EditProduct;
 import net.miginfocom.swing.MigLayout;
-import com.yheinder.yecoft.view.components.individuals.TxtFieldSearch;
+import com.yheinder.yecoft.view.components.common.TxtFieldSearch;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;

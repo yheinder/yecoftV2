@@ -1,7 +1,7 @@
 package com.yheinder.yecoft.view.panels.modals;
 
-import com.yheinder.yecoft.util.FieldFormatter;
-import com.yheinder.yecoft.util.ModalManager;
+import com.yheinder.yecoft.util.ui.FieldFormatter;
+import com.yheinder.yecoft.util.ui.ModalManager;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;

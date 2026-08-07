@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.view.components.tables;
+package com.yheinder.yecoft.view.components.table.panel;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -13,9 +13,9 @@ import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.NotificationDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.util.ModalManager;
-import com.yheinder.yecoft.view.components.models.ProductTableModel;
-import com.yheinder.yecoft.view.components.renders.CustomHeaderRenderer;
+import com.yheinder.yecoft.util.ui.ModalManager;
+import com.yheinder.yecoft.view.components.table.models.ProductTableModel;
+import com.yheinder.yecoft.view.components.table.renders.CustomHeaderRenderer;
 import com.yheinder.yecoft.view.panels.modals.SplPriceAndQuantity;
 import raven.toast.Notifications;
 

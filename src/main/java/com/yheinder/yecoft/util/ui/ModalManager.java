@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.util;
+package com.yheinder.yecoft.util.ui;
 
 import com.yheinder.yecoft.app.MainFrame;
 

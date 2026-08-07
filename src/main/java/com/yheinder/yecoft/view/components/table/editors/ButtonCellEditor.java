@@ -1,8 +1,8 @@
-package com.yheinder.yecoft.view.components.editors;
+package com.yheinder.yecoft.view.components.table.editors;
 
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.view.components.renders.ButtonCellRenderer;
+import com.yheinder.yecoft.view.components.table.renders.ButtonCellRenderer;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.JPanel;

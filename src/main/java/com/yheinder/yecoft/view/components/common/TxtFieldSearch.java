@@ -1,8 +1,8 @@
-package com.yheinder.yecoft.view.components.individuals;
+package com.yheinder.yecoft.view.components.common;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
-import com.yheinder.yecoft.view.components.filters.TableFilters;
+import com.yheinder.yecoft.view.components.table.filters.TableFilters;
 
 import javax.swing.JTable;
 import javax.swing.JTextField;

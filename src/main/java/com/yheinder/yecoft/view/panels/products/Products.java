@@ -3,7 +3,7 @@ package com.yheinder.yecoft.view.panels.products;
 import com.yheinder.yecoft.controller.ProductController;
 import com.yheinder.yecoft.dto.ProductDTO;
 import net.miginfocom.swing.MigLayout;
-import com.yheinder.yecoft.view.components.tables.ProductTablePanel;
+import com.yheinder.yecoft.view.components.table.panel.ProductTablePanel;
 
 import javax.swing.JPanel;
 import java.util.List;

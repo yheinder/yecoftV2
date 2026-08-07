@@ -3,9 +3,9 @@ package com.yheinder.yecoft.view.panels.quotation;
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.view.components.editors.ButtonCellEditor;
-import com.yheinder.yecoft.view.components.models.LineTableModel;
-import com.yheinder.yecoft.view.components.renders.ButtonCellRenderer;
+import com.yheinder.yecoft.view.components.table.editors.ButtonCellEditor;
+import com.yheinder.yecoft.view.components.table.models.LineTableModel;
+import com.yheinder.yecoft.view.components.table.renders.ButtonCellRenderer;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTable;

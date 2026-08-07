@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.view.components.renders;
+package com.yheinder.yecoft.view.components.table.renders;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;

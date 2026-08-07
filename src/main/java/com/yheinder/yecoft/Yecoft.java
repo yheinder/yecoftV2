@@ -3,7 +3,7 @@ package com.yheinder.yecoft;
 import com.formdev.flatlaf.FlatDarculaLaf;
 import com.formdev.flatlaf.FlatLaf;
 import com.yheinder.yecoft.app.MainFrame;
-import com.yheinder.yecoft.view.components.fonts.FontLoader;
+import com.yheinder.yecoft.util.ui.FontLoader;
 
 import java.awt.ComponentOrientation;
 import java.awt.Font;

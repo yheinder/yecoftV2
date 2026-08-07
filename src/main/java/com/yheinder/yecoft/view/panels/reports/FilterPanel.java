@@ -4,7 +4,7 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import net.miginfocom.swing.MigLayout;
 import raven.datetime.DatePicker;
-import com.yheinder.yecoft.view.components.filters.TableFilters;
+import com.yheinder.yecoft.view.components.table.filters.TableFilters;
 
 import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;

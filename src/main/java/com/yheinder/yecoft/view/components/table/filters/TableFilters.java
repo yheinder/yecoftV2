@@ -1,4 +1,4 @@
-package com.yheinder.yecoft.view.components.filters;
+package com.yheinder.yecoft.view.components.table.filters;
 
 import javax.swing.JTable;
 import javax.swing.RowFilter;

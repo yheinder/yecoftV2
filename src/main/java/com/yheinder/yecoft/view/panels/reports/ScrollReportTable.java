@@ -6,7 +6,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 
-import com.yheinder.yecoft.view.components.models.ReportsTableModel;
+import com.yheinder.yecoft.view.components.table.models.ReportsTableModel;
 
 import java.math.BigDecimal;
 
