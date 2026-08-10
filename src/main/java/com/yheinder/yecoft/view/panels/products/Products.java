@@ -2,6 +2,7 @@ package com.yheinder.yecoft.view.panels.products;
 
 import com.yheinder.yecoft.controller.ProductController;
 import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.view.components.table.models.ProductCostTableModel;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.table.panel.ProductTablePanel;
 
@@ -17,7 +18,7 @@ public class Products extends JPanel {
   private void init(){
     setLayout(new MigLayout("fill, insets 0","","[][95%]"));
 
-    productsTable = new ProductTablePanel(false);
+    productsTable = new ProductTablePanel(false, new ProductCostTableModel());
 
     filterAndAction = new FilterAndActionPanel(productsTable.getProductTable());
 

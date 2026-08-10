@@ -9,14 +9,13 @@ import java.util.Collections;
 import java.util.List;
 
 public class ProductTableModel extends AbstractTableModel {
-  private final String[] columnas={"Select","ID","Nombre", "Marca", "Medida",
+  protected final String[] columnas={"Select","ID","Nombre", "Marca", "Medida",
     "Precio","Reserva", "Stock" };
+  protected final List<ProductDTO> datos = new ArrayList<>();
+  protected List<Boolean> seleccionado = new ArrayList<>();
 
-  private final List<ProductDTO> datos = new ArrayList<>();
-  private List<Boolean> seleccionado = new ArrayList<>();
+  public ProductTableModel(){}
 
-  public ProductTableModel(){
-  }
   public void setDatos(List<ProductDTO> list){
     datos.clear();
     datos.addAll(list);
