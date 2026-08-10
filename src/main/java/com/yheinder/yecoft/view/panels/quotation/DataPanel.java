@@ -4,6 +4,8 @@ import com.formdev.flatlaf.extras.components.FlatComboBox;
 import com.yheinder.yecoft.dto.CounterDTO;
 import com.yheinder.yecoft.dto.DeleteLineDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.dto.QuoteDataDTO;
+import com.yheinder.yecoft.dto.RefreshDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
@@ -18,6 +20,7 @@ import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Objects;
 
 public class DataPanel extends JPanel {
   public DataPanel(){
@@ -62,6 +65,7 @@ public class DataPanel extends JPanel {
 
     EventBus.subscribe(LineProductDTO.class, this::addProduct);
     EventBus.subscribe(DeleteLineDTO.class, this::deleteLine);
+    EventBus.subscribe(RefreshDTO.class, this::refreshData);
   }
 
   private void initVariables(){
@@ -114,12 +118,12 @@ public class DataPanel extends JPanel {
     cbSeller = new FlatComboBox<>();
 
     cbPayMethod = new FlatComboBox<>();
-    cbPayMethod.addItem("Bolivares");
     cbPayMethod.addItem("Divisa");
-    cbPayMethod.setSelectedIndex(1);
+    cbPayMethod.addItem("Bolivares");
+    cbPayMethod.setSelectedIndex(0);
 
     cbPayMethod.addActionListener(_->{
-      if (cbPayMethod.getSelectedIndex() == 0){
+      if (cbPayMethod.getSelectedIndex() == 1){
         tfReference.setEditable(true);
         tfReference.setEnabled(true);
         tfReference.setText("");
@@ -132,22 +136,6 @@ public class DataPanel extends JPanel {
 
     rbMale.addActionListener(_ -> getGenderSelect());
     rbFemale.addActionListener(_-> getGenderSelect());
-  }
-
-  public String getTfDateText() {
-    return tfDate.getText();
-  }
-
-  public String getTfNameText() {
-    return tfName.getText();
-  }
-
-  public String getTfClientText() {
-    return tfClient.getText();
-  }
-
-  public String getTfReferenceText() {
-    return tfReference.getText();
   }
 
   public String getTfProductQuantityText() {
@@ -188,11 +176,43 @@ public class DataPanel extends JPanel {
     for (SellerDTO seller: list){
       cbSeller.addItem(seller.sellerName());
     }
+    cbSeller.setSelectedIndex(0);
     if (counter.count() < 1) {
       tfName.setText(counter.year() + "-"+ String.format("%03d",1));
     }else{
       tfName.setText(counter.year() + "-"+ String.format("%03d",counter.count()+1));
     }
+  }
+
+  public void refreshData(RefreshDTO f){
+    tfClient.setText("");
+    rbFemale.setSelected(true);
+    rbNotSold.setSelected(true);
+    cbSeller.setSelectedIndex(0);
+    cbPayMethod.setSelectedIndex(0);
+    tfReference.setText("");
+    tfProductQuantity.setText("0");
+    tfTotalPrice.setText("0");
+  }
+
+  public QuoteDataDTO getQuoteData(){
+    boolean gender = rbFemale.isSelected();
+    boolean sold = rbSold.isSelected();
+    String seller = Objects.requireNonNull(cbSeller.getSelectedItem()).toString();
+    String payMethod = Objects.requireNonNull(cbPayMethod.getSelectedItem()).toString();
+    BigDecimal price = new BigDecimal(tfTotalPrice.getText());
+
+    return new QuoteDataDTO(
+      tfDate.getText(),
+      tfName.getText(),
+      tfClient.getText(),
+      gender, //true: F
+      sold, //true: Sold
+      seller,
+      payMethod,
+      tfReference.getText(),
+      price
+    );
   }
 
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;

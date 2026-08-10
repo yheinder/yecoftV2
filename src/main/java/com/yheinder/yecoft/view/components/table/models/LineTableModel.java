@@ -111,4 +111,12 @@ public class LineTableModel extends AbstractTableModel {
 
     EventBus.publish(new NotificationDTO("Producto Eliminado de la Cotización",Notifications.Type.WARNING));
   }
+
+  public List<LineProductDTO> getLines() {
+    return lines;
+  }
+
+  public void refreshData(){
+    lines.clear();
+  }
 }

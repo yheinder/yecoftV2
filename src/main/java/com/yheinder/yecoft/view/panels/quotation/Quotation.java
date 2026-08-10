@@ -20,9 +20,7 @@ public class Quotation extends JPanel {
 
     productPanel = new ProductPanel();
 
-    JPanel panelBotones = new JPanel(new MigLayout("align right"));
-
-    panelBotones.add(new JButton("Generar Cotización"));
+    initBotones();
 
     add(productPanel, "grow, wrap");
     add(panelBotones, "grow");
@@ -37,6 +35,19 @@ public class Quotation extends JPanel {
     this.productPanel.setPanelData(list, counter);
   }
 
+  public void initBotones(){
+    panelBotones = new JPanel(new MigLayout("align right"));
+
+    JButton generateButton = new JButton("Generar Cotización");
+
+    generateButton.addActionListener(_->
+      quoteController.generateQuote(productPanel.newQuote())
+    );
+
+    panelBotones.add(generateButton);
+  }
+
   private final QuoteController quoteController;
   private final ProductPanel productPanel;
+  private JPanel panelBotones;
 }

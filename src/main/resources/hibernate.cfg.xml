@@ -21,6 +21,10 @@
         <!-- 5. Depuración en consola -->
         <property name="show_sql">true</property>
         <property name="format_sql">true</property>
+        
+        <property name="hibernate.jdbc.batch_size">30</property>
+        <property name="hibernate.order_updates">true</property>
+        <property name="hibernate.order_inserts">true</property>
 
         <!-- 6. Registro de Clases Modelo Mapeadas (Incluye el convertidor automático de BigDecimal) -->
         <mapping class="com.yheinder.yecoft.model.QuoteCounter"/>

@@ -1,9 +1,14 @@
 package com.yheinder.yecoft.controller;
 
-import com.yheinder.yecoft.service.CounterService;
+import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
+import com.yheinder.yecoft.dto.RefreshDTO;
+import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.service.QuoteService;
 import com.yheinder.yecoft.service.ProductService;
 import com.yheinder.yecoft.service.SellerService;
 import com.yheinder.yecoft.view.panels.quotation.Quotation;
+import raven.toast.Notifications;
 
 public class QuoteController {
   public QuoteController(MainController controller) {
@@ -24,11 +29,20 @@ public class QuoteController {
 
   public void initDataPanelValues(){
     var sellerService = new SellerService();
-    var counterService = new CounterService();
+    var quoteService = new QuoteService();
     var sellers = sellerService.getSellersArray();
-    var count = counterService.getQuoteCounts();
+    var count = quoteService.getQuoteCounts();
 
     this.quotationPanel.setPanelData(sellers,count);
+  }
+
+  public void generateQuote(QuoteDataAndLinesDTO quote){
+    QuoteService qs = new QuoteService();
+
+    qs.createQuote(quote);
+    EventBus.publish(new NotificationDTO("Cotización generada exitosamente", Notifications.Type.SUCCESS));
+    EventBus.publish(new RefreshDTO(true));
+    updateData();
   }
 
   //--VARIABLES--//

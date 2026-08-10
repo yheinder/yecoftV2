@@ -35,6 +35,9 @@ public class SellerService {
     return sellers;
   }
 
+  public Seller getSeller(Session session,String name){
+    return sellerDAO.getSeller(session,name);
+  }
 
   //------//
   private final SellerDAO sellerDAO = new SellerDAO();

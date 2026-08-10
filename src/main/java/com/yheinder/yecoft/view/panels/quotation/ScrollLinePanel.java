@@ -2,6 +2,7 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
+import com.yheinder.yecoft.dto.RefreshDTO;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.table.editors.ButtonCellEditor;
 import com.yheinder.yecoft.view.components.table.models.LineTableModel;
@@ -13,6 +14,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableColumnModel;
 import java.math.BigDecimal;
+import java.util.List;
 
 public class ScrollLinePanel extends JScrollPane {
   public ScrollLinePanel(){
@@ -20,6 +22,7 @@ public class ScrollLinePanel extends JScrollPane {
     init();
     EventBus.subscribe(LineProductDTO.class, this::addRow);
     EventBus.subscribe(DeleteLineRowDTO.class, this::deleteRow);
+    EventBus.subscribe(RefreshDTO.class, this::refreshTable);
     setViewportView(lineTable);
   }
 
@@ -52,13 +55,20 @@ public class ScrollLinePanel extends JScrollPane {
 
   }
 
-
   public void addRow(LineProductDTO product){
     model.addRow(product);
   }
 
   public void deleteRow(DeleteLineRowDTO line){
     model.deleteRow(line);
+  }
+
+  public List<LineProductDTO> getSelectedProducts(){
+    return model.getLines();
+  }
+
+  public void  refreshTable(RefreshDTO f){
+    model.refreshData();
   }
 
   //------//

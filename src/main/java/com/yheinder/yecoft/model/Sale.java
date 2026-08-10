@@ -7,6 +7,7 @@ import jakarta.persistence.*;
 public class Sale {
 
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "idSale")
   private Integer idSale;
 

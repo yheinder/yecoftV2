@@ -42,6 +42,19 @@ public class ProductService {
     return productsList;
   }
 
+  public Product getProduct(Session s, int id){
+    return productDAO.getProduct(s,id);
+  }
+
+  public void updateStock(Session session, Product product, int quantity, boolean isSold) {
+    if (isSold) {
+      product.setQuantity(product.getQuantity() - quantity);
+    } else {
+      product.setReservedQuantity(product.getReservedQuantity() + quantity);
+    }
+    productDAO.saveOrUpdate(session, product);
+  }
+
   //--VARIABLES--//
   private final ProductDAO productDAO = new ProductDAO();
 }

@@ -23,6 +23,12 @@ public class ProductDAO {
     return session.createQuery("from Product", Product.class).getResultList();
   }
 
+  public Product getProduct(Session session, int idProduct){
+    return session.createQuery("FROM Product p WHERE p.idProduct = :idProduct", Product.class)
+      .setParameter("idProduct", idProduct)
+      .getSingleResultOrNull();
+  }
+
   public void saveOrUpdate(Session session, Product product) {
     session.merge(product); // O session.persist(product) dependiendo de tu flujo
   }
