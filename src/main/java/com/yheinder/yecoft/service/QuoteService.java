@@ -8,7 +8,7 @@ import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.model.Product;
 import com.yheinder.yecoft.model.Quotation;
-import com.yheinder.yecoft.model.QuoteCounter;
+import com.yheinder.yecoft.model.QuoteCounters;
 import com.yheinder.yecoft.model.QuoteProduct;
 import com.yheinder.yecoft.model.QuoteProductId;
 import com.yheinder.yecoft.model.Sale;
@@ -31,7 +31,7 @@ public class QuoteService {
       transaction = session.beginTransaction();
       int currentYear = LocalDate.now().getYear();
 
-      QuoteCounter counts = counterDAO.getQuoteCounts(session, currentYear);
+      QuoteCounters counts = counterDAO.getQuoteCounts(session, currentYear);
 
       if (counts != null){
         counter = new CounterDTO(counts.getYear(),counts.getCounter());
@@ -77,12 +77,18 @@ public class QuoteService {
       quote.setSold(data.sold());
 
       quoteDAO.saveQuote(session, quote);
+
+      int currentYear = LocalDate.now().getYear();
+      CounterDAO counter = new CounterDAO();
+      counter.addOrUpdateCount(session,currentYear);
+
       int idQ = quote.getIdQuotation();
 
       if (data.sold()){
         Sale sale = new Sale();
         sale.setQuotation(quote);
         sale.setPaymentMethod(data.payMethod());
+        sale.setDate(data.date());
         sale.setReference(data.reference());
         quoteDAO.saveSale(session, sale);
       }
@@ -92,16 +98,16 @@ public class QuoteService {
       for (int i = 0; i < lines.size(); i++){
         LineProductDTO line = lines.get(i);
 
-        Product p = productService.getProduct(session, line.idProduct());
-        productService.updateStock(session, p, line.quantity(), data.sold());
+        Product p = productService.getProduct(session, line.getIdProduct());
+        productService.updateStock(session, p, line.getQuantity(), data.sold());
 
         var quoteProductId = new QuoteProductId(p.getIdProduct(), idQ);
         var quoteProduct = new QuoteProduct();
         quoteProduct.setId(quoteProductId);
         quoteProduct.setQuotation(quote);
         quoteProduct.setProduct(p);
-        quoteProduct.setQuantity(line.quantity());
-        quoteProduct.setSpecialPrice(line.price());
+        quoteProduct.setQuantity(line.getQuantity());
+        quoteProduct.setSpecialPrice(line.getPrice());
 
         lDAO.saveLine(session, quoteProduct);
 

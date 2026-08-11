@@ -27,7 +27,7 @@
         <property name="hibernate.order_inserts">true</property>
 
         <!-- 6. Registro de Clases Modelo Mapeadas (Incluye el convertidor automático de BigDecimal) -->
-        <mapping class="com.yheinder.yecoft.model.QuoteCounter"/>
+        <mapping class="com.yheinder.yecoft.model.QuoteCounters"/>
         <mapping class="com.yheinder.yecoft.model.Seller"/>
         <mapping class="com.yheinder.yecoft.model.Brand"/>
         <mapping class="com.yheinder.yecoft.model.Product"/>

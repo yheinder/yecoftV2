@@ -61,12 +61,19 @@ public class TableFilters {
         public boolean include(Entry<? extends TableModel, ?> entry) {
           Object value = entry.getValue(3);
 
-          if (!(value instanceof LocalDate date)) {
-            return false; // ignora filas con valores no válidos
+          if (value == null) return false;
+
+          LocalDate date;
+          try {
+            date = LocalDate.parse(value.toString());
+          }catch (Exception e){
+            return false;
           }
-            return !date.isBefore(dates[0]) && !date.isAfter(dates[1]);
+
+          return !date.isBefore(dates[0]) && !date.isAfter(dates[1]);
         }
       };
+
       Filtros.add(filterDates);
     }
 

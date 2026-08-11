@@ -7,7 +7,7 @@ import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "QuoteCounters")
-public class QuoteCounter {
+public class QuoteCounters {
 
   @Id
   @Column(name = "year")
@@ -16,7 +16,7 @@ public class QuoteCounter {
   @Column(name = "counter")
   private Integer counter = 0;
 
-  public QuoteCounter() {}
+  public QuoteCounters() {}
 
   public Integer getYear() { return year; }
   public void setYear(Integer year) { this.year = year; }

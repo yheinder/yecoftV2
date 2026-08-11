@@ -5,6 +5,7 @@ import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.NotificationDTO;
 import com.yheinder.yecoft.event.EventBus;
+import lombok.Getter;
 import raven.toast.Notifications;
 
 import javax.swing.JButton;
@@ -16,6 +17,7 @@ import java.util.List;
 public class LineTableModel extends AbstractTableModel {
   private final String[] columnas = {"ID","Nombre","Cantidad",  "Precio Unitario", "Precio Total", "quitar"};
 
+  @Getter
   private final List<LineProductDTO> lines = new ArrayList<>();
 
   public LineTableModel(){}
@@ -34,11 +36,11 @@ public class LineTableModel extends AbstractTableModel {
   public Object getValueAt(int rowIndex, int columnIndex) {
     LineProductDTO line=lines.get(rowIndex);
     return switch (columnIndex){
-      case 0 -> line.idProduct();
-      case 1 -> line.productName();
-      case 2 -> line.quantity();
-      case 3 -> line.price();
-      case 4 -> (line.price().multiply(BigDecimal.valueOf(line.quantity())));
+      case 0 -> line.getIdProduct();
+      case 1 -> line.getProductName();
+      case 2 -> line.getQuantity();
+      case 3 -> line.getPrice();
+      case 4 -> (line.getPrice().multiply(BigDecimal.valueOf(line.getQuantity())));
       default -> null;
     };
   }
@@ -71,16 +73,16 @@ public class LineTableModel extends AbstractTableModel {
 
   public void addRow(LineProductDTO line){
     for (LineProductDTO current : lines){
-      if(current.idProduct().equals(line.idProduct())){
+      if(current.getIdProduct().equals(line.getIdProduct())){
         int index = lines.indexOf(current);
         LineProductDTO oldLine= lines.get(index);
         LineProductDTO newLine =new LineProductDTO(
-          line.idProduct(),
-          line.productName(),
-          line.idBrand(),
-          line.brandName(),
-          oldLine.quantity() + line.quantity(),
-          line.price()
+          line.getIdProduct(),
+          line.getProductName(),
+          line.getIdBrand(),
+          line.getBrandName(),
+          oldLine.getQuantity() + line.getQuantity(),
+          line.getPrice()
         );
         lines.set(index, newLine);
         fireTableRowsUpdated(index,index);
@@ -95,8 +97,8 @@ public class LineTableModel extends AbstractTableModel {
   public void deleteRow(DeleteLineRowDTO line){
     int index = line.row();
     LineProductDTO lineToDelete = lines.get(index);
-    int quantityToSubtract = lineToDelete.quantity();
-    BigDecimal priceToSubtract = lineToDelete.price().multiply(BigDecimal.valueOf(lineToDelete.quantity()));
+    int quantityToSubtract = lineToDelete.getQuantity();
+    BigDecimal priceToSubtract = lineToDelete.getPrice().multiply(BigDecimal.valueOf(lineToDelete.getQuantity()));
 
     DeleteLineDTO deleteLine = new DeleteLineDTO(
       quantityToSubtract,
@@ -110,11 +112,8 @@ public class LineTableModel extends AbstractTableModel {
     EventBus.publish(new NotificationDTO("Producto Eliminado de la Cotización",Notifications.Type.WARNING));
   }
 
-  public List<LineProductDTO> getLines() {
-    return lines;
-  }
-
   public void refreshData(){
     lines.clear();
+    fireTableDataChanged();
   }
 }

@@ -9,6 +9,7 @@ import com.yheinder.yecoft.dto.RefreshDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
+
 import javax.swing.ButtonGroup;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -151,11 +152,11 @@ public class DataPanel extends JPanel {
   }
 
   public void addProduct(LineProductDTO line){
-    int newTotalItems = Integer.parseInt(getTfProductQuantityText()) + line.quantity();
+    int newTotalItems = Integer.parseInt(getTfProductQuantityText()) + line.getQuantity();
     tfProductQuantity.setText(String.valueOf(newTotalItems));
 
-    int quantity = line.quantity();
-    BigDecimal price = line.price();
+    int quantity = line.getQuantity();
+    BigDecimal price = line.getPrice();
     BigDecimal priceToAdd = price.multiply(new BigDecimal(quantity));
     BigDecimal newTotalPrice = new BigDecimal(getTfTotalPriceText()).add(priceToAdd);
     newTotalPrice = newTotalPrice.setScale(2, RoundingMode.HALF_UP);
@@ -196,23 +197,30 @@ public class DataPanel extends JPanel {
   }
 
   public QuoteDataDTO getQuoteData(){
-    boolean gender = rbFemale.isSelected();
-    boolean sold = rbSold.isSelected();
-    String seller = Objects.requireNonNull(cbSeller.getSelectedItem()).toString();
-    String payMethod = Objects.requireNonNull(cbPayMethod.getSelectedItem()).toString();
-    BigDecimal price = new BigDecimal(tfTotalPrice.getText());
+    if (!(tfClient.getText().isBlank()
+      || (cbPayMethod.getSelectedIndex() == 1 && tfReference.getText().isBlank())
+      || tfProductQuantity.getText().equalsIgnoreCase("0")
+    )){
+      boolean gender = rbFemale.isSelected();
+      boolean sold = rbSold.isSelected();
+      String seller = Objects.requireNonNull(cbSeller.getSelectedItem()).toString();
+      String payMethod = Objects.requireNonNull(cbPayMethod.getSelectedItem()).toString();
+      BigDecimal price = new BigDecimal(tfTotalPrice.getText());
 
-    return new QuoteDataDTO(
-      tfDate.getText(),
-      tfName.getText(),
-      tfClient.getText(),
-      gender, //true: F
-      sold, //true: Sold
-      seller,
-      payMethod,
-      tfReference.getText(),
-      price
-    );
+      return new QuoteDataDTO(
+        tfDate.getText(),
+        tfName.getText(),
+        tfClient.getText(),
+        gender, //true: F
+        sold, //true: Sold
+        seller,
+        payMethod,
+        tfReference.getText(),
+        price
+      );
+    }else{
+      return null;
+    }
   }
 
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;

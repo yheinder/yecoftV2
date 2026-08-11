@@ -2,9 +2,13 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.yheinder.yecoft.controller.QuoteController;
 import com.yheinder.yecoft.dto.CounterDTO;
+import com.yheinder.yecoft.dto.NotificationDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
+import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
+import raven.toast.Notifications;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
@@ -40,9 +44,16 @@ public class Quotation extends JPanel {
 
     JButton generateButton = new JButton("Generar Cotización");
 
-    generateButton.addActionListener(_->
-      quoteController.generateQuote(productPanel.newQuote())
-    );
+    generateButton.addActionListener(_-> {
+      QuoteDataAndLinesDTO data = productPanel.newQuote();
+
+      if (data.data() != null && data.lines() != null) {
+        quoteController.generateQuote(data);
+      }else{
+        EventBus.publish(new NotificationDTO("No es posible generar la cotización, existen campos vacíos", Notifications.Type.WARNING));
+      }
+
+    });
 
     panelBotones.add(generateButton);
   }
