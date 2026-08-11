@@ -18,9 +18,7 @@ public class LineTableModel extends AbstractTableModel {
 
   private final List<LineProductDTO> lines = new ArrayList<>();
 
-  public LineTableModel(){
-
-  }
+  public LineTableModel(){}
 
   @Override
   public int getRowCount() {

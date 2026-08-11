@@ -1,13 +1,19 @@
 package com.yheinder.yecoft.view.components.table.models;
 
-import com.yheinder.yecoft.dto.QuoteDTO;
+import com.yheinder.yecoft.dto.ReportsDTO;
 
+import javax.swing.JPanel;
 import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ReportsTableModel extends AbstractTableModel {
+  private final String[] columns = {"ID","Cliente","Precio","Fecha Creación","Fecha Venta","Vendedor","Vendida","Detalles"};
+  private final List<ReportsDTO> reports = new ArrayList<>();
+
+  public ReportsTableModel() {}
+
   @Override
   public int getRowCount() {
     return reports.size();
@@ -23,7 +29,7 @@ public class ReportsTableModel extends AbstractTableModel {
     return switch (columnIndex){
       case 0 -> Integer.class;
       case 2-> BigDecimal.class;
-      //case 3,4 -> LocalDate.class;
+      case 7 -> JPanel.class;
       default -> String.class;
     };
   }
@@ -45,25 +51,20 @@ public class ReportsTableModel extends AbstractTableModel {
 
   @Override
   public Object getValueAt(int rowIndex, int columnIndex) {
-    QuoteDTO aa = reports.get(rowIndex);
+    ReportsDTO report = reports.get(rowIndex);
     return switch (columnIndex){
-      case 0 -> aa.idQuotation();
-      case 1 -> aa.client();
-      case 2 -> aa.totalPrice();
-      case 3 -> aa.date();
-      case 4 -> aa.date() + "fecha venta";
-      case 5 -> aa.sellerName();
-      case 6 -> aa.sold();
+      case 0 -> report.id();
+      case 1 -> report.client();
+      case 2 -> report.price();
+      case 3 -> report.createDate();
+      case 4 -> report.sellDate();
+      case 5 -> report.seller();
+      case 6 -> report.sold() ? "SI" : "NO";
       default -> null;
     };
   }
 
-  public ReportsTableModel() {
-
+  public void setReportsData(List<ReportsDTO> list){
+    reports.addAll(list);
   }
-
-
-
-  List<QuoteDTO> reports = new ArrayList<>();
-  private final String[] columns = {"ID","Cliente","Precio","Fecha Creación","Fecha Venta","Vendedor","Vendida","Detalles"};
 }

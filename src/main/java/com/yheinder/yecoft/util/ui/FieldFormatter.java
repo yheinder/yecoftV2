@@ -29,25 +29,7 @@ public class FieldFormatter {
 
   public static JFormattedTextField decimalFormat() {
     // 1. Obtener el separador decimal real del sistema (punto o coma)
-    DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.getDefault());
-    char decimalChar = symbols.getDecimalSeparator();
-
-    // 2. Configurar el formato numérico base
-    DecimalFormat decimalFormat = new DecimalFormat("#0.00", symbols);
-    decimalFormat.setGroupingUsed(true);
-
-    // 3. Crear el formatter sin bloquear la edición en tiempo real
-    NumberFormatter formatter = new NumberFormatter(decimalFormat) {
-      @Override
-      public Object stringToValue(String text) throws java.text.ParseException {
-        if (text == null || text.trim().isEmpty()) {
-          return 0.0;
-        }
-        // Reemplazar coma/punto al equivalente del Locale por si el usuario ingresa el alternativo
-        String normalized = text.replace('.', decimalChar).replace(',', decimalChar);
-        return super.stringToValue(normalized);
-      }
-    };
+    NumberFormatter formatter = getNumberFormatter();
 
     formatter.setValueClass(Double.class);
     formatter.setMinimum(0.0);
@@ -62,5 +44,27 @@ public class FieldFormatter {
     doc.setDocumentFilter(new DecimalDocumentFilter(2));
 
     return txtDecimal;
+  }
+
+  private static NumberFormatter getNumberFormatter() {
+    DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.getDefault());
+    char decimalChar = symbols.getDecimalSeparator();
+
+    // 2. Configurar el formato numérico base
+    DecimalFormat decimalFormat = new DecimalFormat("#0.00", symbols);
+    decimalFormat.setGroupingUsed(true);
+
+    // 3. Crear el formatter sin bloquear la edición en tiempo real
+    return new NumberFormatter(decimalFormat) {
+      @Override
+      public Object stringToValue(String text) throws java.text.ParseException {
+        if (text == null || text.trim().isEmpty()) {
+          return 0.0;
+        }
+        // Reemplazar coma/punto al equivalente del Locale por si el usuario ingresa el alternativo
+        String normalized = text.replace('.', decimalChar).replace(',', decimalChar);
+        return super.stringToValue(normalized);
+      }
+    };
   }
 }

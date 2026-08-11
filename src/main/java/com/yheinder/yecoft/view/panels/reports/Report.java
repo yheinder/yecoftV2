@@ -1,8 +1,10 @@
 package com.yheinder.yecoft.view.panels.reports;
 
+import com.yheinder.yecoft.dto.ReportsDTO;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JPanel;
+import java.util.List;
 
 public class Report extends JPanel {
   public Report(){
@@ -17,6 +19,10 @@ public class Report extends JPanel {
   private void init(){
     scrollReport = new ScrollReportTable();
     filterPane = new FilterPanel(scrollReport.getReportTable());
+  }
+
+  public void setReportsData(List<ReportsDTO> list){
+    scrollReport.setReportsData(list);
   }
 
   private FilterPanel filterPane;
