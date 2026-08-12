@@ -11,10 +11,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "Quotation")
 public class Quotation {
@@ -54,33 +58,4 @@ public class Quotation {
 
   public Quotation() {}
 
-  public Integer getIdQuotation() { return idQuotation; }
-  public void setIdQuotation(Integer idQuotation) { this.idQuotation = idQuotation; }
-
-  public String getQuotationName() { return quotationName; }
-  public void setQuotationName(String quotationName) { this.quotationName = quotationName; }
-
-  public String getClient() { return client; }
-  public void setClient(String client) { this.client = client; }
-
-  public Boolean getGender() { return gender; }
-  public void setGender(Boolean gender) { this.gender = gender; }
-
-  public Seller getSeller() { return seller; }
-  public void setSeller(Seller seller) { this.seller = seller; }
-
-  public BigDecimal getTotalPrice() { return totalPrice; }
-  public void setTotalPrice(BigDecimal totalPrice) { this.totalPrice = totalPrice; }
-
-  public String getDate() { return date; }
-  public void setDate(String date) { this.date = date; }
-
-  public Boolean getSold() { return sold; }
-  public void setSold(Boolean sold) { this.sold = sold; }
-
-  public List<QuoteProduct> getQuoteProducts() { return quoteProducts; }
-  public void setQuoteProducts(List<QuoteProduct> quoteProducts) { this.quoteProducts = quoteProducts; }
-
-  public Sale getSale() { return sale; }
-  public void setSale(Sale sale) { this.sale = sale; }
 }

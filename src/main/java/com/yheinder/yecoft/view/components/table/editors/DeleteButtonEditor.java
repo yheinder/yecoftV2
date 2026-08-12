@@ -2,7 +2,7 @@ package com.yheinder.yecoft.view.components.table.editors;
 
 import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.view.components.table.renders.ButtonCellRenderer;
+import com.yheinder.yecoft.view.components.table.renders.DeleteButtonRender;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.JPanel;
@@ -12,15 +12,15 @@ import javax.swing.table.TableCellEditor;
 import java.awt.Component;
 
 
-public class ButtonCellEditor extends AbstractCellEditor implements TableCellEditor {
+public class DeleteButtonEditor extends AbstractCellEditor implements TableCellEditor {
   private final JPanel deleteButtonPanel;
   private int filaModeloActual;
 
-  public ButtonCellEditor() {
+  public DeleteButtonEditor() {
 
-    this.deleteButtonPanel = new ButtonCellRenderer();
+    this.deleteButtonPanel = new DeleteButtonRender();
 
-    ((ButtonCellRenderer) this.deleteButtonPanel).getBoton().addActionListener(_ -> {
+    ((DeleteButtonRender) this.deleteButtonPanel).getBoton().addActionListener(_ -> {
       fireEditingStopped();
 
       eliminarFila(filaModeloActual);

@@ -7,9 +7,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "Brand")
 public class Brand {
@@ -27,12 +31,4 @@ public class Brand {
 
   public Brand() {}
 
-  public Integer getIdBrand() { return idBrand; }
-  public void setIdBrand(Integer idBrand) { this.idBrand = idBrand; }
-
-  public String getBrandName() { return brandName; }
-  public void setBrandName(String brandName) { this.brandName = brandName; }
-
-  public List<Product> getProducts() { return products; }
-  public void setProducts(List<Product> products) { this.products = products; }
 }

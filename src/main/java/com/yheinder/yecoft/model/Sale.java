@@ -1,7 +1,11 @@
 package com.yheinder.yecoft.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "Sale")
 public class Sale {
@@ -26,18 +30,4 @@ public class Sale {
 
   public Sale() {}
 
-  public Integer getIdSale() { return idSale; }
-  public void setIdSale(Integer idSale) { this.idSale = idSale; }
-
-  public Quotation getQuotation() { return quotation; }
-  public void setQuotation(Quotation quotation) { this.quotation = quotation; }
-
-  public String getPaymentMethod() { return paymentMethod; }
-  public void setPaymentMethod(String paymentMethod) { this.paymentMethod = paymentMethod; }
-
-  public String getDate() { return date; }
-  public void setDate(String date) { this.date = date; }
-
-  public String getReference() { return reference; }
-  public void setReference(String reference){ this.reference=reference; }
 }

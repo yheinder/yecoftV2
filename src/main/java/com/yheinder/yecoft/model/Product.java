@@ -10,10 +10,14 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Getter
+@Setter
 @Entity
 @Table(name = "Product", uniqueConstraints = {
   @UniqueConstraint(columnNames = {"productName", "idBrand", "measurementUnit"})
@@ -52,30 +56,4 @@ public class Product {
 
   public Product() {}
 
-  public Integer getIdProduct() { return idProduct; }
-  public void setIdProduct(Integer idProduct) { this.idProduct = idProduct; }
-
-  public String getProductName() { return productName; }
-  public void setProductName(String productName) { this.productName = productName; }
-
-  public Brand getBrand() { return brand; }
-  public void setBrand(Brand brand) { this.brand = brand; }
-
-  public String getMeasurementUnit() { return measurementUnit; }
-  public void setMeasurementUnit(String measurementUnit) { this.measurementUnit = measurementUnit; }
-
-  public BigDecimal getCost() { return cost; }
-  public void setCost(BigDecimal cost) { this.cost = cost; }
-
-  public BigDecimal getPrice() { return price; }
-  public void setPrice(BigDecimal price) { this.price = price; }
-
-  public Integer getQuantity() { return quantity; }
-  public void setQuantity(Integer quantity) { this.quantity = quantity; }
-
-  public Integer getReservedQuantity() { return reservedQuantity; }
-  public void setReservedQuantity(Integer reservedQuantity) { this.reservedQuantity = reservedQuantity; }
-
-  public List<QuoteProduct> getQuoteProducts() { return quoteProducts; }
-  public void setQuoteProducts(List<QuoteProduct> quoteProducts) { this.quoteProducts = quoteProducts; }
 }

@@ -7,9 +7,13 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.MapsId;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "QuoteProducts")
 public class QuoteProduct {
@@ -35,18 +39,4 @@ public class QuoteProduct {
 
   public QuoteProduct() {}
 
-  public QuoteProductId getId() { return id; }
-  public void setId(QuoteProductId id) { this.id = id; }
-
-  public Product getProduct() { return product; }
-  public void setProduct(Product product) { this.product = product; }
-
-  public Quotation getQuotation() { return quotation; }
-  public void setQuotation(Quotation quotation) { this.quotation = quotation; }
-
-  public Integer getQuantity() { return quantity; }
-  public void setQuantity(Integer quantity) { this.quantity = quantity; }
-
-  public BigDecimal getSpecialPrice() { return specialPrice; }
-  public void setSpecialPrice(BigDecimal specialPrice) { this.specialPrice = specialPrice; }
 }

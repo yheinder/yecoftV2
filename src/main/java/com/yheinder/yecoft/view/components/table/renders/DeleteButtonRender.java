@@ -2,6 +2,8 @@ package com.yheinder.yecoft.view.components.table.renders;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import lombok.Getter;
+
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTable;
@@ -10,10 +12,11 @@ import java.awt.Color;
 import java.awt.Component;
 import java.awt.GridBagLayout;
 
-public class ButtonCellRenderer extends JPanel implements TableCellRenderer {
+@Getter
+public class DeleteButtonRender extends JPanel implements TableCellRenderer {
   private final JButton boton;
 
-  public ButtonCellRenderer() {
+  public DeleteButtonRender() {
     setLayout(new GridBagLayout());
     setOpaque(true);
 
@@ -49,10 +52,6 @@ public class ButtonCellRenderer extends JPanel implements TableCellRenderer {
 
 
     add(boton);
-  }
-
-  public JButton getBoton() {
-    return boton;
   }
 
   @Override

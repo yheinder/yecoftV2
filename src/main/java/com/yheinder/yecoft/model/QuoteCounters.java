@@ -4,7 +4,11 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
 
+@Setter
+@Getter
 @Entity
 @Table(name = "QuoteCounters")
 public class QuoteCounters {
@@ -18,9 +22,4 @@ public class QuoteCounters {
 
   public QuoteCounters() {}
 
-  public Integer getYear() { return year; }
-  public void setYear(Integer year) { this.year = year; }
-
-  public Integer getCounter() { return counter; }
-  public void setCounter(Integer counter) { this.counter = counter; }
 }

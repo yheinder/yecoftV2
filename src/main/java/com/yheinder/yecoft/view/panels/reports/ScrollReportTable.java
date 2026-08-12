@@ -8,10 +8,13 @@ import javax.swing.table.TableColumnModel;
 
 import com.yheinder.yecoft.dto.ReportsDTO;
 import com.yheinder.yecoft.view.components.table.models.ReportsTableModel;
+import com.yheinder.yecoft.view.components.table.renders.ReportButtonsRender;
+import lombok.Getter;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+@Getter
 public class ScrollReportTable extends JScrollPane {
   public ScrollReportTable(){
     init();
@@ -20,10 +23,15 @@ public class ScrollReportTable extends JScrollPane {
   private void init(){
     reportTable = new JTable(new ReportsTableModel());
 
+    reportTable.setRowHeight(35);
+
     TableColumnModel columnModel = reportTable.getColumnModel();
     columnModel.getColumn(0).setMaxWidth(30);
+    columnModel.getColumn(1).setMinWidth(110);
     columnModel.getColumn(2).setMaxWidth(70);
     columnModel.getColumn(6).setMaxWidth(70);
+
+    columnModel.getColumn(7).setCellRenderer(new ReportButtonsRender());
 
     DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
     centerRenderer.setHorizontalAlignment(SwingConstants.CENTER);
@@ -39,10 +47,6 @@ public class ScrollReportTable extends JScrollPane {
   public void setReportsData(List<ReportsDTO> list){
     var model = (ReportsTableModel) reportTable.getModel();
     model.setReportsData(list);
-  }
-
-  public JTable getReportTable(){
-    return reportTable;
   }
 
   private JTable reportTable;

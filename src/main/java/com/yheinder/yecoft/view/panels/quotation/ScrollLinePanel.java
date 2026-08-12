@@ -4,9 +4,9 @@ import com.yheinder.yecoft.dto.DeleteLineRowDTO;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.RefreshDTO;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.view.components.table.editors.ButtonCellEditor;
+import com.yheinder.yecoft.view.components.table.editors.DeleteButtonEditor;
 import com.yheinder.yecoft.view.components.table.models.LineTableModel;
-import com.yheinder.yecoft.view.components.table.renders.ButtonCellRenderer;
+import com.yheinder.yecoft.view.components.table.renders.DeleteButtonRender;
 
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -50,8 +50,8 @@ public class ScrollLinePanel extends JScrollPane {
     lineTable.setDefaultRenderer(String.class,centerRenderer);
     lineTable.setDefaultRenderer(BigDecimal.class,centerRenderer);
 
-    lineTable.getColumnModel().getColumn(5).setCellRenderer(new ButtonCellRenderer());
-    lineTable.getColumnModel().getColumn(5).setCellEditor(new ButtonCellEditor());
+    lineTable.getColumnModel().getColumn(5).setCellRenderer(new DeleteButtonRender());
+    lineTable.getColumnModel().getColumn(5).setCellEditor(new DeleteButtonEditor());
 
   }
 
