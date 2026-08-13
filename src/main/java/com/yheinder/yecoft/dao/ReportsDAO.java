@@ -1,5 +1,6 @@
 package com.yheinder.yecoft.dao;
 
+import com.yheinder.yecoft.dto.PDF_DTO;
 import com.yheinder.yecoft.dto.ReportsDTO;
 import org.hibernate.Session;
 
@@ -19,5 +20,11 @@ public class ReportsDAO {
       "LEFT JOIN q.sale s";
 
     return session.createQuery(hql, ReportsDTO.class).getResultList();
+  }
+
+  public String getReportName(Session session, PDF_DTO id){
+    return session.createQuery("SELECT new String(q.quotationName) FROM Quotation q WHERE q.idQuotation = :id", String.class)
+      .setParameter("id", id.quoteId())
+      .getSingleResultOrNull();
   }
 }

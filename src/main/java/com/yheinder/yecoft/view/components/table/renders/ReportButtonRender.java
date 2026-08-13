@@ -2,6 +2,7 @@ package com.yheinder.yecoft.view.components.table.renders;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import lombok.Getter;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
@@ -11,10 +12,11 @@ import javax.swing.table.TableCellRenderer;
 import java.awt.Color;
 import java.awt.Component;
 
-public class ReportButtonsRender extends JPanel implements TableCellRenderer {
+@Getter
+public class ReportButtonRender extends JPanel implements TableCellRenderer {
   private final JButton openPDF,review, convert;
 
-  public ReportButtonsRender(){
+  public ReportButtonRender(){
     setLayout(new MigLayout("fill, insets 5 n 5 n"));
 
     openPDF = new JButton();

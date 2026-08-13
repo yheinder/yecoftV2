@@ -5,9 +5,11 @@ import com.formdev.flatlaf.FlatLaf;
 import com.yheinder.yecoft.app.MainFrame;
 import com.yheinder.yecoft.util.ui.FontLoader;
 
+import java.awt.Color;
 import java.awt.ComponentOrientation;
 import java.awt.Font;
 import javax.swing.SwingUtilities;
+import javax.swing.UIDefaults;
 import javax.swing.UIManager;
 
 
@@ -15,6 +17,14 @@ public class Yecoft {
   public static void main(String[] args){
     FontLoader.loadMonserrat();
     UIManager.put("defaultFont", new Font("Monserrat",Font.PLAIN,13));
+
+    UIDefaults.ActiveValue alternateRowColor = table -> {
+      Color background = UIManager.getColor("Table.background");
+      return background != null ? background.brighter() : null;
+    };
+
+    UIManager.put("Table.alternateRowColor", alternateRowColor);
+
     FlatLaf.registerCustomDefaultsSource("themes");
     FlatDarculaLaf.setup();
 
