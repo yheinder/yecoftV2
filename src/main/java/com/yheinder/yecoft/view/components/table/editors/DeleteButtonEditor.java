@@ -1,6 +1,6 @@
 package com.yheinder.yecoft.view.components.table.editors;
 
-import com.yheinder.yecoft.dto.DeleteLineRowDTO;
+import com.yheinder.yecoft.event.events.LineRowDeletedEvent;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.table.renders.DeleteButtonRender;
 
@@ -28,7 +28,7 @@ public class DeleteButtonEditor extends AbstractCellEditor implements TableCellE
   }
 
   private void eliminarFila(int filaModelo) {
-    EventBus.publish(new DeleteLineRowDTO(filaModelo));
+    EventBus.publish(new LineRowDeletedEvent(filaModelo));
   }
 
   @Override

@@ -1,11 +1,10 @@
 package com.yheinder.yecoft.util.ui;
 
 import com.yheinder.yecoft.app.MainFrame;
+import com.yheinder.yecoft.view.components.common.CustomDialog;
 
-import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import javax.swing.WindowConstants;
 import java.awt.Component;
 import java.awt.Window;
 import java.awt.event.WindowAdapter;
@@ -21,13 +20,7 @@ public class ModalManager {
       mainFrame.showShadow();
 
       // 2. create and initiate the necessary JDialog
-      JDialog dialog = new JDialog(mainFrame, title, true);
-      dialog.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-      dialog.setContentPane(contentPanel);
-      dialog.pack();
-      dialog.setLocationRelativeTo(mainFrame);
-      dialog.setResizable(false);
-
+      CustomDialog dialog = new CustomDialog(mainFrame, title, contentPanel);
 
       // 3. When closing the modal, turn off the same shadow.
       dialog.addWindowListener(new WindowAdapter() {
@@ -43,7 +36,7 @@ public class ModalManager {
 
   public static void hideModal(Component componente) {
     Window window = SwingUtilities.getWindowAncestor(componente);
-    if (window instanceof JDialog dialog) {
+    if (window instanceof CustomDialog dialog) {
       dialog.dispose();
     }
   }

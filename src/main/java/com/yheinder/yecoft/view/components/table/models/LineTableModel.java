@@ -1,9 +1,9 @@
 package com.yheinder.yecoft.view.components.table.models;
 
-import com.yheinder.yecoft.dto.DeleteLineDTO;
-import com.yheinder.yecoft.dto.DeleteLineRowDTO;
+import com.yheinder.yecoft.event.events.LineDeletedEvent;
+import com.yheinder.yecoft.event.events.LineRowDeletedEvent;
 import com.yheinder.yecoft.dto.LineProductDTO;
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.event.EventBus;
 import lombok.Getter;
 import raven.toast.Notifications;
@@ -94,13 +94,13 @@ public class LineTableModel extends AbstractTableModel {
     fireTableRowsInserted(lastIndex, lastIndex);
   }
 
-  public void deleteRow(DeleteLineRowDTO line){
+  public void deleteRow(LineRowDeletedEvent line){
     int index = line.row();
     LineProductDTO lineToDelete = lines.get(index);
     int quantityToSubtract = lineToDelete.getQuantity();
     BigDecimal priceToSubtract = lineToDelete.getPrice().multiply(BigDecimal.valueOf(lineToDelete.getQuantity()));
 
-    DeleteLineDTO deleteLine = new DeleteLineDTO(
+    LineDeletedEvent deleteLine = new LineDeletedEvent(
       quantityToSubtract,
       priceToSubtract
     );
@@ -109,7 +109,7 @@ public class LineTableModel extends AbstractTableModel {
     lines.remove(index);
     fireTableRowsDeleted(index,index);
 
-    EventBus.publish(new NotificationDTO("Producto Eliminado de la Cotización",Notifications.Type.WARNING));
+    EventBus.publish(new NotificationSentEvent("Producto Eliminado de la Cotización",Notifications.Type.WARNING));
   }
 
   public void refreshData(){

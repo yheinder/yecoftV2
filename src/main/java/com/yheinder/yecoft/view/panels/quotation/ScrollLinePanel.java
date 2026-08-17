@@ -1,8 +1,8 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
-import com.yheinder.yecoft.dto.DeleteLineRowDTO;
+import com.yheinder.yecoft.event.events.LineRowDeletedEvent;
 import com.yheinder.yecoft.dto.LineProductDTO;
-import com.yheinder.yecoft.dto.RefreshDTO;
+import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.table.editors.DeleteButtonEditor;
 import com.yheinder.yecoft.view.components.table.models.LineTableModel;
@@ -21,8 +21,8 @@ public class ScrollLinePanel extends JScrollPane {
     setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     init();
     EventBus.subscribe(LineProductDTO.class, this::addRow);
-    EventBus.subscribe(DeleteLineRowDTO.class, this::deleteRow);
-    EventBus.subscribe(RefreshDTO.class, this::refreshTable);
+    EventBus.subscribe(LineRowDeletedEvent.class, this::deleteRow);
+    EventBus.subscribe(RefreshEvent.class, this::refreshTable);
     setViewportView(lineTable);
   }
 
@@ -59,7 +59,7 @@ public class ScrollLinePanel extends JScrollPane {
     model.addRow(product);
   }
 
-  public void deleteRow(DeleteLineRowDTO line){
+  public void deleteRow(LineRowDeletedEvent line){
     model.deleteRow(line);
   }
 
@@ -67,7 +67,7 @@ public class ScrollLinePanel extends JScrollPane {
     return model.getLines();
   }
 
-  public void  refreshTable(RefreshDTO f){
+  public void  refreshTable(RefreshEvent f){
     model.refreshData();
   }
 

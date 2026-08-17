@@ -1,8 +1,8 @@
-package com.yheinder.yecoft.dto;
+package com.yheinder.yecoft.event.events;
 
 import java.math.BigDecimal;
 
-public record DeleteLineDTO(
+public record LineDeletedEvent(
   int quantityToSubtract,
   BigDecimal priceToSubtract
 ) {}

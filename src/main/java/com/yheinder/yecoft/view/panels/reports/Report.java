@@ -4,6 +4,7 @@ import com.yheinder.yecoft.dto.ReportsDTO;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import java.util.List;
 
 public class Report extends JPanel {
@@ -23,6 +24,10 @@ public class Report extends JPanel {
 
   public void setReportsData(List<ReportsDTO> list){
     scrollReport.setReportsData(list);
+  }
+
+  public JTable getTable(){
+    return scrollReport.getReportTable();
   }
 
   private FilterPanel filterPane;

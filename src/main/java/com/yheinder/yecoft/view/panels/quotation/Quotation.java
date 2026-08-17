@@ -2,7 +2,7 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.yheinder.yecoft.controller.QuoteController;
 import com.yheinder.yecoft.dto.CounterDTO;
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
@@ -50,7 +50,7 @@ public class Quotation extends JPanel {
       if (data.data() != null && data.lines() != null) {
         quoteController.generateQuote(data);
       }else{
-        EventBus.publish(new NotificationDTO("No es posible generar la cotización, existen campos vacíos", Notifications.Type.WARNING));
+        EventBus.publish(new NotificationSentEvent("No es posible generar la cotización, existen campos vacíos", Notifications.Type.WARNING));
       }
 
     });

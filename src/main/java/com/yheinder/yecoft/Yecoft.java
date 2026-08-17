@@ -8,6 +8,8 @@ import com.yheinder.yecoft.util.ui.FontLoader;
 import java.awt.Color;
 import java.awt.ComponentOrientation;
 import java.awt.Font;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.SwingUtilities;
 import javax.swing.UIDefaults;
 import javax.swing.UIManager;
@@ -27,6 +29,8 @@ public class Yecoft {
 
     FlatLaf.registerCustomDefaultsSource("themes");
     FlatDarculaLaf.setup();
+
+    Logger.getLogger("org.hibernate").setLevel(Level.SEVERE);
 
     SwingUtilities.invokeLater(()->{
       MainFrame a = new MainFrame();

@@ -10,7 +10,7 @@ import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import com.formdev.flatlaf.extras.components.FlatTriStateCheckBox;
 import com.yheinder.yecoft.dto.LineProductDTO;
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.util.ui.ModalManager;
@@ -115,7 +115,7 @@ public class ProductTablePanel extends JScrollPane {
           if (sp[0] != null && (((Number) sp[0]).intValue() != 0)) {
             LineProductDTO line = getLine(row, sp);
             EventBus.publish(line);
-            EventBus.publish(new NotificationDTO("Producto agregado a la cotización", Notifications.Type.INFO));
+            EventBus.publish(new NotificationSentEvent("Producto agregado a la cotización", Notifications.Type.INFO));
             model.setValueAt(false, row, 0);
           } else {
             model.setValueAt(false, row, 0);

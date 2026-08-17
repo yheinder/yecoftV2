@@ -1,9 +1,9 @@
 package com.yheinder.yecoft.controller;
 
 import com.yheinder.yecoft.dto.LineProductDTO;
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
-import com.yheinder.yecoft.dto.RefreshDTO;
+import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.service.QuoteService;
 import com.yheinder.yecoft.service.ProductService;
@@ -50,8 +50,8 @@ public class QuoteController {
     List<LineProductDTO> copyLines = new ArrayList<>(quote.lines());
     QuoteDataAndLinesDTO quoteForPDF = new QuoteDataAndLinesDTO(copyLines, quote.data());
 
-    EventBus.publish(new NotificationDTO("Cotización generada exitosamente", Notifications.Type.SUCCESS));
-    EventBus.publish(new RefreshDTO(true));
+    EventBus.publish(new NotificationSentEvent("Cotización generada exitosamente", Notifications.Type.SUCCESS));
+    EventBus.publish(new RefreshEvent());
     updateData();
 
     SwingWorker<Void, Void> pdfWorker = new SwingWorker<>() {
@@ -68,9 +68,9 @@ public class QuoteController {
       protected void done() {
         try{
           get();
-          EventBus.publish(new NotificationDTO("PDF Creado Exitosamente", Notifications.Type.SUCCESS));
+          EventBus.publish(new NotificationSentEvent("PDF Creado Exitosamente", Notifications.Type.SUCCESS));
         }catch (Exception e){
-          EventBus.publish(new NotificationDTO("Error al generar el PDF: " + e.getMessage(), Notifications.Type.ERROR));
+          EventBus.publish(new NotificationSentEvent("Error al generar el PDF: " + e.getMessage(), Notifications.Type.ERROR));
           System.out.println(e.getMessage());
         }
       }

@@ -1,7 +1,8 @@
 package com.yheinder.yecoft.view.components.table.editors;
 
-import com.yheinder.yecoft.dto.PDF_DTO;
+import com.yheinder.yecoft.event.events.QuotePDFEvent;
 import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.event.events.QuoteReviewEvent;
 import com.yheinder.yecoft.view.components.table.renders.ReportButtonRender;
 
 
@@ -40,11 +41,12 @@ public class ReportButtonEditor extends AbstractCellEditor implements TableCellE
 
   public void openPDF(int currentRow){
     System.out.println("openPDF seleccionado en la fila " + currentRow + " con el id de quote: " + quoteId);
-    EventBus.publish(new PDF_DTO(quoteId));
+    EventBus.publish(new QuotePDFEvent(quoteId));
   }
 
   public void review(int currentRow){
     System.out.println("review seleccionado en la fila " + currentRow);
+    EventBus.publish(new QuoteReviewEvent(quoteId));
   }
 
   public void convert(int currentRow){

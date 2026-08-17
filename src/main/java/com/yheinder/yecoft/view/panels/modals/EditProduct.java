@@ -2,6 +2,7 @@ package com.yheinder.yecoft.view.panels.modals;
 
 import com.yheinder.yecoft.util.ui.FieldFormatter;
 import com.yheinder.yecoft.util.ui.ModalManager;
+import lombok.Getter;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
@@ -11,7 +12,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import java.math.BigDecimal;
 
-
+@Getter
 public class EditProduct extends JPanel {
   public EditProduct() {
     setLayout(new MigLayout("fill","[]","[95%][fill]"));

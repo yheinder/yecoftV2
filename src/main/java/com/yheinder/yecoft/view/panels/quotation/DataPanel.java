@@ -2,10 +2,10 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.formdev.flatlaf.extras.components.FlatComboBox;
 import com.yheinder.yecoft.dto.CounterDTO;
-import com.yheinder.yecoft.dto.DeleteLineDTO;
+import com.yheinder.yecoft.event.events.LineDeletedEvent;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataDTO;
-import com.yheinder.yecoft.dto.RefreshDTO;
+import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
 import net.miginfocom.swing.MigLayout;
@@ -65,8 +65,8 @@ public class DataPanel extends JPanel {
     add(tfTotalPrice,"growx");
 
     EventBus.subscribe(LineProductDTO.class, this::addProduct);
-    EventBus.subscribe(DeleteLineDTO.class, this::deleteLine);
-    EventBus.subscribe(RefreshDTO.class, this::refreshData);
+    EventBus.subscribe(LineDeletedEvent.class, this::deleteLine);
+    EventBus.subscribe(RefreshEvent.class, this::refreshData);
   }
 
   private void initVariables(){
@@ -163,7 +163,7 @@ public class DataPanel extends JPanel {
     tfTotalPrice.setText(newTotalPrice.toString());
   }
 
-  public void deleteLine(DeleteLineDTO line){
+  public void deleteLine(LineDeletedEvent line){
     int newTotalItems = Integer.parseInt(getTfProductQuantityText()) - line.quantityToSubtract();
     tfProductQuantity.setText(String.valueOf(newTotalItems));
 
@@ -185,7 +185,7 @@ public class DataPanel extends JPanel {
     }
   }
 
-  public void refreshData(RefreshDTO f){
+  public void refreshData(RefreshEvent f){
     tfClient.setText("");
     rbFemale.setSelected(true);
     rbNotSold.setSelected(true);

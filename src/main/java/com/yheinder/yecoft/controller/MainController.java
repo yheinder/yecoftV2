@@ -1,7 +1,7 @@
 package com.yheinder.yecoft.controller;
 
 import com.yheinder.yecoft.app.MainForm;
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.event.EventBus;
 import raven.toast.Notifications;
 
@@ -11,7 +11,7 @@ import javax.swing.JPanel;
 public class MainController{
   public MainController() {
     this.mainForm = new MainForm(this);
-    EventBus.subscribe(NotificationDTO.class, this::onEvent);
+    EventBus.subscribe(NotificationSentEvent.class, this::onEvent);
     EventBus.subscribe(Integer.class,this::handleMenuNavigation);
   }
 
@@ -30,7 +30,7 @@ public class MainController{
     Notifications.getInstance().setJFrame(frame);
   }
 
-  public void onEvent(NotificationDTO notification){
+  public void onEvent(NotificationSentEvent notification){
     Notifications.getInstance().show(notification.type(), notification.Message());
   }
 
@@ -75,7 +75,7 @@ public class MainController{
   public void onInventoryChange(){
     if(productController != null) productController.updateData();
     if (quoteController != null) quoteController.updateData();
-    onEvent(new NotificationDTO("Actualización de inventario realizada exitosamente",Notifications.Type.SUCCESS));
+    onEvent(new NotificationSentEvent("Actualización de inventario realizada exitosamente",Notifications.Type.SUCCESS));
   }
 
   //--VARIABLES--//

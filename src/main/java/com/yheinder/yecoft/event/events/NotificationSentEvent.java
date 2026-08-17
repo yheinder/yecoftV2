@@ -1,8 +1,8 @@
-package com.yheinder.yecoft.dto;
+package com.yheinder.yecoft.event.events;
 
 import raven.toast.Notifications;
 
-public record NotificationDTO(
+public record NotificationSentEvent(
   String Message,
   Notifications.Type type
 ){}

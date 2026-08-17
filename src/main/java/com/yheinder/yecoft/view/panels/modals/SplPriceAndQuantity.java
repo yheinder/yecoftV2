@@ -1,6 +1,6 @@
 package com.yheinder.yecoft.view.panels.modals;
 
-import com.yheinder.yecoft.dto.NotificationDTO;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.util.ui.FieldFormatter;
 import com.yheinder.yecoft.util.ui.ModalManager;
@@ -49,10 +49,10 @@ public class SplPriceAndQuantity extends JPanel {
           fields[1] = ftfSpecialPrice.getValue();
           ModalManager.hideModal(this);
         }else{
-          EventBus.publish(new NotificationDTO("Cantidad ingresada no valida, supera la cantidad de reserva y stock", Notifications.Type.ERROR));
+          EventBus.publish(new NotificationSentEvent("Cantidad ingresada no valida, supera la cantidad de reserva y stock", Notifications.Type.ERROR));
         }
       }else{
-        EventBus.publish(new NotificationDTO("Por favor ingrese cantidad de productos", Notifications.Type.ERROR));
+        EventBus.publish(new NotificationSentEvent("Por favor ingrese cantidad de productos", Notifications.Type.ERROR));
       }
     });
     btnCancel = new JButton("Cancelar");
