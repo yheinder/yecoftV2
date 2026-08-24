@@ -29,7 +29,11 @@ public class ProductDAO {
       .getSingleResultOrNull();
   }
 
-  public void saveOrUpdate(Session session, Product product) {
-    session.merge(product); // O session.persist(product) dependiendo de tu flujo
+  public void UpdateProduct(Session session, Product product) {
+    session.merge(product);
+  }
+
+  public void saveProduct(Session session, Product product){
+    session.persist(product);
   }
 }

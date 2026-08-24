@@ -10,9 +10,24 @@ public class QuoteDAO {
     session.persist(qd);
   }
 
-  public Quotation getQuote(Session session, String name){
+  public void updateQuote(Session session, Quotation qd){
+    session.merge(qd);
+  }
+
+  public Quotation getQuoteByName(Session session, String name){
     return session.createQuery("SELECT q.idQuotation FROM Quotation q WHERE q.quotationName = :name", Quotation.class)
       .setParameter("name",name)
+      .getSingleResultOrNull();
+  }
+
+  public Quotation getQuoteById(Session session, int id) {
+    String hql = "SELECT q FROM Quotation q " +
+      "LEFT JOIN FETCH q.quoteProducts qp " +
+      "LEFT JOIN FETCH qp.product " +
+      "WHERE q.idQuotation = :id";
+
+    return session.createQuery(hql, Quotation.class)
+      .setParameter("id",id)
       .getSingleResultOrNull();
   }
 
