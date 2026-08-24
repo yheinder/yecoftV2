@@ -65,6 +65,9 @@ public class ReportsTableModel extends AbstractTableModel {
   }
 
   public void setReportsData(List<ReportsDTO> list){
+    reports.clear();
     reports.addAll(list);
+
+    fireTableDataChanged();
   }
 }
