@@ -17,6 +17,7 @@ import com.yheinder.yecoft.util.ui.ModalManager;
 import com.yheinder.yecoft.view.components.table.models.ProductTableModel;
 import com.yheinder.yecoft.view.components.table.renders.CustomHeaderRenderer;
 import com.yheinder.yecoft.view.panels.modals.SplPriceAndQuantity;
+import lombok.Getter;
 import raven.toast.Notifications;
 
 import java.math.BigDecimal;
@@ -26,13 +27,14 @@ import java.util.List;
 /**
  *
  */
+@Getter
 public class ProductTablePanel extends JScrollPane {
   private final boolean isSender;
   private final JTable productTable;
   private final ProductTableModel model; // Mantiene compatibilidad con métodos específicos
 
   public ProductTablePanel(boolean sender) {
-    this(sender, new ProductTableModel()); // Constructor por defecto usa el modelo estándar
+    this(sender, new ProductTableModel());// Constructor por defecto usa el modelo estándar
   }
 
   public ProductTablePanel(boolean sender, ProductTableModel customModel) {
@@ -148,16 +150,8 @@ public class ProductTablePanel extends JScrollPane {
     return s.getFields();
   }
 
-  public ProductTableModel getModel() {
-    return model;
-  }
-
   public void setData(List<ProductDTO> list) {
     model.setDatos(list);
-  }
-
-  public JTable getProductTable() {
-    return productTable;
   }
 
   public void setModel(ProductTableModel newModel) {

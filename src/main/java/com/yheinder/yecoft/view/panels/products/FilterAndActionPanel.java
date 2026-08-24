@@ -1,13 +1,19 @@
 package com.yheinder.yecoft.view.panels.products;
 
-import com.yheinder.yecoft.util.ui.ModalManager;
-import com.yheinder.yecoft.view.panels.modals.EditProduct;
+import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.event.events.CreateProductRequestedEvent;
+import com.yheinder.yecoft.event.events.EditProductRequestedEvent;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
+import com.yheinder.yecoft.view.components.table.models.ProductTableModel;
 import net.miginfocom.swing.MigLayout;
 import com.yheinder.yecoft.view.components.common.TxtFieldSearch;
+import raven.toast.Notifications;
 
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import javax.swing.JTable;
+import java.util.List;
 
 
 public class FilterAndActionPanel extends JPanel {
@@ -22,12 +28,38 @@ public class FilterAndActionPanel extends JPanel {
     tf_filter = new TxtFieldSearch(table);
 
     addProduct = new JButton("Nuevo");
+    addProduct.addActionListener(_ -> EventBus.publish(new CreateProductRequestedEvent()));
+
     editProduct = new JButton("Editar");
-    editProduct.addActionListener(_-> ModalManager.showModal(this, "Editar Producto",new EditProduct()));
+    editProduct.addActionListener(_-> editClicked());
 
     add(tf_filter);
     add(addProduct,"pushx, align right");
     add(editProduct);
+  }
+
+  private void editClicked(){
+    ProductTableModel model = (ProductTableModel) table.getModel();
+    List<ProductDTO> datos = model.getDatos();
+    List<Boolean> seleccionados = model.getSeleccionado();
+    ProductDTO selectedProduct = null;
+
+    for (int i = 0; i < seleccionados.size(); i++) {
+      if (Boolean.TRUE.equals(seleccionados.get(i))) {
+        selectedProduct = datos.get(i);
+        break;
+      }
+    }
+
+    if (selectedProduct != null){
+      EventBus.publish(new EditProductRequestedEvent(selectedProduct));
+    }else{
+      EventBus.publish(new NotificationSentEvent(
+        "Por favor, seleccione un producto marcando el casilla de la primera columna.",
+        Notifications.Type.WARNING
+      ));
+    }
+
   }
 
 

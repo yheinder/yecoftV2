@@ -1,6 +1,7 @@
 package com.yheinder.yecoft.view.components.table.models;
 
 import com.yheinder.yecoft.dto.ProductDTO;
+import lombok.Getter;
 
 import javax.swing.table.AbstractTableModel;
 import java.math.BigDecimal;
@@ -8,6 +9,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+@Getter
 public class ProductTableModel extends AbstractTableModel {
   protected final String[] columnas={"Select","ID","Nombre", "Marca", "Medida",
     "Precio","Reserva", "Stock" };

@@ -1,9 +1,16 @@
 package com.yheinder.yecoft.view.panels.modals;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.yheinder.yecoft.dto.ProductDTO;
+import com.yheinder.yecoft.dto.UpdateProductDTO;
+import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.event.events.NotificationSentEvent;
+import com.yheinder.yecoft.event.events.ProductUpdatedEvent;
 import com.yheinder.yecoft.util.ui.FieldFormatter;
 import com.yheinder.yecoft.util.ui.ModalManager;
 import lombok.Getter;
 import net.miginfocom.swing.MigLayout;
+import raven.toast.Notifications;
 
 import javax.swing.JButton;
 import javax.swing.JFormattedTextField;
@@ -14,20 +21,16 @@ import java.math.BigDecimal;
 
 @Getter
 public class EditProduct extends JPanel {
-  public EditProduct() {
+  public EditProduct(ProductDTO product) {
     setLayout(new MigLayout("fill","[]","[95%][fill]"));
+    this.product = product;
 
-    dataPanel = new JPanel(new MigLayout("fillx, insets 10 10 5 n", "[]10[grow]"));
-    initData();
-    buttonPanel = new JPanel(new MigLayout("fillx,align right"));
-    initButton();
-
-    add(dataPanel,"growx, wrap");
-    add(buttonPanel, "growx");
-
+    initUI();
+    initBtnPanel();
+    populateData();
   }
 
-  private void initData(){
+  private void initUI(){
     lbIdProduct = new JLabel("ID Producto");
     lbProductName = new JLabel("Nombre Producto");
     lbBrandName = new JLabel("Marca Producto");
@@ -38,23 +41,20 @@ public class EditProduct extends JPanel {
     lbStock = new JLabel("Stock Producto");
 
     tfIdProduct = new JTextField(12);
-    tfIdProduct.setEnabled(false);
     tfProductName = new JTextField();
     tfBrandName = new JTextField();
     tfProductMeasurement = new JTextField();
 
     ftfCost = FieldFormatter.decimalFormat();
-    //ftfCost.setColumns();
     ftfPrice = FieldFormatter.decimalFormat();
-    //ftfPrice.setColumns(10);
     ftfReserve = FieldFormatter.naturalFormat();
-    //ftfReserve.setColumns(10);
     ftfStock = FieldFormatter.naturalFormat();
-    //ftfStock.setColumns(10);
+
+    dataPanel = new JPanel(new MigLayout("fillx, insets 10 10 5 n", "[]10[grow]"));
 
     dataPanel.add(lbIdProduct,"trailing");
     dataPanel.add(tfIdProduct, "growx,wrap");
-   dataPanel.add(lbProductName, "align trailing");
+    dataPanel.add(lbProductName, "align trailing");
     dataPanel.add(tfProductName,"growx, pushx, wrap");
     dataPanel.add(lbBrandName,"trailing");
     dataPanel.add(tfBrandName,"growx, pushx, wrap");
@@ -68,48 +68,77 @@ public class EditProduct extends JPanel {
     dataPanel.add(ftfReserve,"growx, pushx, wrap");
     dataPanel.add(lbStock,"trailing");
     dataPanel.add(ftfStock,"growx,pushx,wrap");
+
+    applyTextFieldStyle(tfIdProduct, tfProductName, tfBrandName, tfProductMeasurement,ftfCost, ftfPrice, ftfReserve, ftfStock);
+    enableFalse(tfIdProduct, tfProductName, tfBrandName, tfProductMeasurement);
+
+    add(dataPanel,"growx, wrap");
   }
 
-  private void initButton(){
+  private void initBtnPanel(){
+    buttonPanel = new JPanel(new MigLayout("fillx,align right"));
+
     btSave = new JButton("Guardar");
-    btSave.addActionListener(_-> System.out.println("producto actualizado exitosamente"));
+    btSave.addActionListener(_-> saveClicked());
     btCancel = new JButton("Cancelar");
-    btCancel.addActionListener(e-> ModalManager.hideModal(this));
+    btCancel.addActionListener(_-> ModalManager.hideModal(this));
 
     buttonPanel.add(btSave, "pushx, align right");
     buttonPanel.add(btCancel);
+
+    add(buttonPanel, "growx");
   }
 
-  public int getFtfStock() {
-    return (Integer) ftfStock.getValue();
+  private void enableFalse(JTextField... texts){
+    for (JTextField tf : texts){
+      tf.setEditable(false);
+    }
   }
 
-  public int getFtfReserve() {
-    return (Integer) ftfReserve.getValue();
+  private void applyTextFieldStyle(JTextField... textFields) {
+    for (JTextField tf : textFields) {
+      tf.putClientProperty(FlatClientProperties.STYLE,
+        "margin: 3,7,3,7;"
+          + "borderWidth: 0;"
+          + "focusWidth: 0;"
+          + "innerFocusWidth: 0;"
+          + "font: -1;"
+          + "inactiveBackground: lighten($Panel.background, 5%);"
+      );
+    }
   }
 
-  public BigDecimal getFtfPrice() {
-    return BigDecimal.valueOf(((Number)ftfPrice.getValue()).doubleValue());
+  private void saveClicked(){
+    if (ftfCost.getValue() == null || ftfPrice.getValue() == null ||
+      ftfReserve.getValue() == null || ftfStock.getValue() == null) {
+      EventBus.publish(new NotificationSentEvent(
+        "Por favor complete todos los campos numéricos",
+        Notifications.Type.WARNING
+      ));
+      return;
+    }
+
+    UpdateProductDTO updateDTO = new UpdateProductDTO(
+      product.idProduct(),
+      new BigDecimal(ftfCost.getValue().toString()),
+      new BigDecimal(ftfPrice.getValue().toString()),
+      ((Number) ftfReserve.getValue()).intValue(),
+      ((Number) ftfStock.getValue()).intValue()
+    );
+
+    EventBus.publish(new ProductUpdatedEvent(updateDTO));
+    ModalManager.hideModal(this);
   }
 
-  public BigDecimal getFtfCost() {
-    return BigDecimal.valueOf(((Number)ftfCost.getValue()).doubleValue());
-  }
-
-  public String getTfProductMeasurement() {
-    return tfProductMeasurement.getText();
-  }
-
-  public String getTfBrandName() {
-    return tfBrandName.getText();
-  }
-
-  public String getTfProductName() {
-    return tfProductName.getText();
-  }
-
-  public Integer getTfIdProduct() {
-    return Integer.valueOf(tfIdProduct.getText());
+  private void populateData(){
+    tfIdProduct.setText(product.idProduct().toString());
+    tfProductName.setText(product.productName());
+    tfBrandName.setText(product.brandName());
+    tfProductMeasurement.setText(product.measurementUnit());
+    ftfCost.setValue(product.cost());
+    ftfPrice.setValue(product.price());
+    ftfReserve.setValue(product.reservedQuantity());
+    ftfStock.setValue(product.quantity());
   }
 
   //------//
@@ -117,5 +146,6 @@ public class EditProduct extends JPanel {
   private JTextField tfIdProduct, tfProductName, tfBrandName, tfProductMeasurement;
   private JFormattedTextField ftfCost, ftfPrice, ftfReserve, ftfStock;
   private JButton btSave, btCancel;
-  private final JPanel dataPanel, buttonPanel;
+  private JPanel dataPanel, buttonPanel;
+  private final ProductDTO product;
 }

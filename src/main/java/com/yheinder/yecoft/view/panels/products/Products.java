@@ -31,7 +31,6 @@ public class Products extends JPanel {
     productsTable.getModel().setDatos(list);
   }
 
-
   //--------//
   private final ProductController productController;
   private FilterAndActionPanel filterAndAction;
