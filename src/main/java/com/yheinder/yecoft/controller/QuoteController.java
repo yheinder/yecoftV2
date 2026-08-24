@@ -5,9 +5,9 @@ import com.yheinder.yecoft.event.events.NotificationSentEvent;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.event.EventBus;
-import com.yheinder.yecoft.service.QuoteService;
-import com.yheinder.yecoft.service.ProductService;
-import com.yheinder.yecoft.service.SellerService;
+import com.yheinder.yecoft.service.interfaces.IProductService;
+import com.yheinder.yecoft.service.interfaces.IQuoteService;
+import com.yheinder.yecoft.service.interfaces.ISellerService;
 import com.yheinder.yecoft.util.PDFCreator;
 import com.yheinder.yecoft.view.panels.quotation.Quotation;
 import raven.toast.Notifications;
@@ -16,9 +16,11 @@ import javax.swing.SwingWorker;
 import java.util.ArrayList;
 import java.util.List;
 
-public class QuoteController {
-  public QuoteController(MainController controller) {
-    this.mainController = controller;
+public class QuoteController{
+  public QuoteController(IQuoteService quoteService, ISellerService sellerService, IProductService productService) {
+    this.quoteService = quoteService;
+    this.sellerService = sellerService;
+    this.productService = productService;
   }
 
   public Quotation createQuotePanel(){
@@ -29,23 +31,15 @@ public class QuoteController {
   }
 
   public void updateData(){
-    productService = new ProductService();
     this.quotationPanel.setProductsData(productService.getProducts());
   }
 
   public void initDataPanelValues(){
-    var sellerService = new SellerService();
-    var quoteService = new QuoteService();
-    var sellers = sellerService.getSellersArray();
-    var count = quoteService.getQuoteCounts();
-
-    this.quotationPanel.setPanelData(sellers,count);
+    this.quotationPanel.setPanelData(sellerService.getSellersArray(),quoteService.getQuoteCounts());
   }
 
-  public void generateQuote(QuoteDataAndLinesDTO quote){
-    QuoteService qs = new QuoteService();
-
-    qs.createQuote(quote);
+  public void createQuote(QuoteDataAndLinesDTO quote){
+    quoteService.createQuote(quote);
 
     List<LineProductDTO> copyLines = new ArrayList<>(quote.lines());
     QuoteDataAndLinesDTO quoteForPDF = new QuoteDataAndLinesDTO(copyLines, quote.data());
@@ -79,7 +73,9 @@ public class QuoteController {
   }
 
   //--VARIABLES--//
-  private final MainController mainController;
-  private ProductService productService;
+  private final IProductService productService;
+  private final ISellerService sellerService;
+  private final IQuoteService quoteService;
+
   private Quotation quotationPanel;
 }

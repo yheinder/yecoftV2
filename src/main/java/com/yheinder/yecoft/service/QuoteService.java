@@ -13,13 +13,14 @@ import com.yheinder.yecoft.model.QuoteProduct;
 import com.yheinder.yecoft.model.QuoteProductId;
 import com.yheinder.yecoft.model.Sale;
 import com.yheinder.yecoft.model.Seller;
+import com.yheinder.yecoft.service.interfaces.IQuoteService;
 import com.yheinder.yecoft.util.HibernateConnection;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 
 import java.time.LocalDate;
 
-public class QuoteService {
+public class QuoteService implements IQuoteService {
 
   public CounterDTO getQuoteCounts(){
     CounterDTO counter;

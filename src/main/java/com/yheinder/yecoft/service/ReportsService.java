@@ -1,17 +1,29 @@
 package com.yheinder.yecoft.service;
 
+import com.yheinder.yecoft.dao.QuoteDAO;
 import com.yheinder.yecoft.dao.ReportsDAO;
+import com.yheinder.yecoft.dao.SaleDAO;
 import com.yheinder.yecoft.dto.QuoteProductDTO;
+import com.yheinder.yecoft.event.events.QuoteConvertedEvent;
 import com.yheinder.yecoft.event.events.QuotePDFEvent;
 import com.yheinder.yecoft.dto.QuoteReportDTO;
 import com.yheinder.yecoft.dto.ReportsDTO;
 import com.yheinder.yecoft.event.events.QuoteReviewEvent;
+import com.yheinder.yecoft.model.Product;
+import com.yheinder.yecoft.model.Quotation;
+import com.yheinder.yecoft.model.QuoteProduct;
+import com.yheinder.yecoft.model.Sale;
+import com.yheinder.yecoft.service.interfaces.IReportsService;
 import com.yheinder.yecoft.util.HibernateConnection;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
 
-public class ReportsService {
+public class ReportsService implements IReportsService {
 
   public List<ReportsDTO> getReports(){
     Session session = null;
@@ -84,5 +96,69 @@ public class ReportsService {
       if(session != null && session.isOpen()) session.close();
     }
 
+  }
+
+  public boolean convertQuotation(QuoteConvertedEvent sale){
+    Session session = null;
+    Transaction transaction = null;
+
+    try {
+      session = HibernateConnection.getSessionFactory().openSession();
+      transaction = session.beginTransaction();
+
+      QuoteDAO quoteDAO = new QuoteDAO();
+      SaleDAO saleDAO = new SaleDAO();
+
+
+      // 1. Obtener la cotización
+      Quotation quotation = quoteDAO.getQuoteById(session, sale.idQuote());
+      if (quotation == null) {
+        throw new IllegalArgumentException("La cotización ID " + sale.idQuote() + " no fue encontrada.");
+      }
+
+      // 2. Cambiar estado de la cotización y actualizar vía DAO
+      quotation.setSold(true);
+      System.out.println(quotation.getQuoteProducts());
+
+      // 3. Mapear y crear la Venta (Sale)
+      Sale newSale = new Sale();
+      newSale.setQuotation(quotation);
+      newSale.setPaymentMethod(sale.payMethod());
+      newSale.setReference(sale.Reference());
+      newSale.setDate(LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE));
+      quotation.setSale(newSale);
+
+      // 4. Actualizar Products
+      for (QuoteProduct qp : quotation.getQuoteProducts()){
+        Product product = qp.getProduct();
+
+        int newReserve = product.getReservedQuantity() - qp.getQuantity();
+        int newQuantity = product.getQuantity() - qp.getQuantity();
+
+        product.setReservedQuantity(newReserve);
+        product.setQuantity(newQuantity);
+      }
+
+
+      // 5. Persistir la venta vía DAO
+      quoteDAO.updateQuote(session, quotation);
+      saleDAO.saveSale(session, newSale);
+
+      // 6. Confirmar transacción
+      transaction.commit();
+      return true;
+
+    } catch (Exception e) {
+      if (transaction != null && transaction.isActive()) {
+        transaction.rollback();
+      }
+      System.err.println(e.getMessage());
+      throw new RuntimeException("Error al convertir la cotización a venta: " + e.getMessage(), e);
+
+    } finally {
+      if (session != null && session.isOpen()) {
+        session.close();
+      }
+    }
   }
 }

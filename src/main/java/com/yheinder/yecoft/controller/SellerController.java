@@ -1,12 +1,13 @@
 package com.yheinder.yecoft.controller;
 
+import com.yheinder.yecoft.service.interfaces.ISellerService;
 import com.yheinder.yecoft.view.panels.sellers.Seller;
 
 
 public class SellerController {
 
-  public SellerController(MainController mainController) {
-    this.mainController = mainController;
+  public SellerController(ISellerService sellerService) {
+    this.sellerService = sellerService;
   }
 
   public Seller createSellersPanel(){
@@ -15,6 +16,6 @@ public class SellerController {
   }
 
   //--VARIABLES--//
-  private final MainController mainController;
   private Seller sellersPanel;
+  private final ISellerService sellerService;
 }

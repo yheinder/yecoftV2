@@ -3,6 +3,7 @@ package com.yheinder.yecoft.service;
 import com.yheinder.yecoft.dao.SellerDAO;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.model.Seller;
+import com.yheinder.yecoft.service.interfaces.ISellerService;
 import com.yheinder.yecoft.util.HibernateConnection;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -10,7 +11,7 @@ import org.hibernate.Transaction;
 import java.util.ArrayList;
 import java.util.List;
 
-public class SellerService {
+public class SellerService implements ISellerService {
 
   public List<SellerDTO> getSellersArray(){
     List<SellerDTO> sellers = new ArrayList<>();

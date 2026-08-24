@@ -7,6 +7,7 @@ import com.yheinder.yecoft.dao.BrandDAO;
 import com.yheinder.yecoft.dao.ProductDAO;
 import com.yheinder.yecoft.model.Brand;
 import com.yheinder.yecoft.model.Product;
+import com.yheinder.yecoft.service.interfaces.ISettingsService;
 import com.yheinder.yecoft.util.HibernateConnection;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -16,11 +17,12 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
-public class SettingsService {
+public class SettingsService implements ISettingsService {
   private static final ProductDAO ProductDAO = new ProductDAO();
   private static final BrandDAO BrandDAO = new BrandDAO();
 
-  public static void importProductsFromCSV(String filePath, boolean overWrite) throws Exception {
+  @Override
+  public void importProductsFromCSV(String filePath, boolean overWrite) throws Exception {
     // 1. Open and read the CSV file with semicolon(;) separator, because it is in UTF-8 and data has comma
     try (CSVReader reader = new CSVReaderBuilder(new FileReader(filePath))
       .withCSVParser(new CSVParserBuilder()
@@ -57,11 +59,11 @@ public class SettingsService {
           Brand brand = brandCache.get(brandName);
 
           if (brand == null) {
-            brand = BrandDAO.findBrand(session, brandName);
+            brand = BrandDAO.findBrandByName(session, brandName);
             if (brand == null) {
               brand = new Brand();
               brand.setBrandName(brandName);
-              BrandDAO.saveOrUpdate(session,brand);
+              BrandDAO.saveBrand(session,brand);
               session.flush();
             }
             brandCache.put(brandName, brand);
@@ -82,7 +84,7 @@ public class SettingsService {
               existingProduct.setQuantity(currentQuantity + quantityFromCSV);
             }
 
-            ProductDAO.saveOrUpdate(session,existingProduct);
+            ProductDAO.UpdateProduct(session,existingProduct);
           } else {
             // CASE B: The product does NOT exist -> We create it from scratch.
             Product newProduct = new Product();
@@ -94,7 +96,7 @@ public class SettingsService {
             newProduct.setQuantity(quantityFromCSV);
             newProduct.setReservedQuantity(0);
 
-            ProductDAO.saveOrUpdate(session,newProduct);
+            ProductDAO.saveProduct(session,newProduct);
           }
         }
         // We confirm all the changes.

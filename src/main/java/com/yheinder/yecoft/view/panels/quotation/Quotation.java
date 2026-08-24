@@ -48,7 +48,7 @@ public class Quotation extends JPanel {
       QuoteDataAndLinesDTO data = productPanel.newQuote();
 
       if (data.data() != null && data.lines() != null) {
-        quoteController.generateQuote(data);
+        quoteController.createQuote(data);
       }else{
         EventBus.publish(new NotificationSentEvent("No es posible generar la cotización, existen campos vacíos", Notifications.Type.WARNING));
       }
