@@ -2,7 +2,6 @@ package com.yheinder.yecoft.view.components.raven.menu;
 
 import com.yheinder.yecoft.view.components.raven.menu.mode.LightDarkMode;
 import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.ui.FlatUIUtils;
 import com.formdev.flatlaf.util.UIScale;
 
 import java.awt.*;
@@ -17,12 +16,13 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollBar;
 import javax.swing.JScrollPane;
-import com.yheinder.yecoft.view.components.raven.menu.mode.ToolBarAccentColor;
+import lombok.Getter;
 
 /**
  *
  * @author Raven
  */
+@Getter
 public class Menu extends JPanel {
 
   private final String[][] menuItems = {
@@ -39,11 +39,7 @@ public class Menu extends JPanel {
   };
 
 
-    public boolean isMenuFull() {
-        return menuFull;
-    }
-
-    public void setMenuFull(boolean menuFull) {
+  public void setMenuFull(boolean menuFull) {
         this.menuFull = menuFull;
         if (menuFull) {
             header.setText(headerName);
@@ -58,7 +54,6 @@ public class Menu extends JPanel {
             }
         }
         lightDarkMode.setMenuFull(menuFull);
-        toolBarAccentColor.setMenuFull(menuFull);
     }
 
     private final List<MenuEvent> events = new ArrayList<>();
@@ -108,12 +103,9 @@ public class Menu extends JPanel {
                 + "thumb:$Menu.ScrollBar.thumb");
         createMenu();
         lightDarkMode = new LightDarkMode();
-        toolBarAccentColor = new ToolBarAccentColor(this);
-        toolBarAccentColor.setVisible(FlatUIUtils.getUIBoolean("AccentControl.show", false));
         add(header);
         add(scroll);
         add(lightDarkMode);
-        add(toolBarAccentColor);
     }
 
     private ImageIcon imagenRedimensionada(){
@@ -221,40 +213,11 @@ public class Menu extends JPanel {
         events.add(event);
     }
 
-    public void hideMenuItem() {
-        for (Component com : panelMenu.getComponents()) {
-            if (com instanceof MenuItem) {
-                ((MenuItem) com).hideMenuItem();
-            }
-        }
-        revalidate();
-    }
-
-    public boolean isHideMenuTitleOnMinimum() {
-        return hideMenuTitleOnMinimum;
-    }
-
-    public int getMenuTitleLeftInset() {
-        return menuTitleLeftInset;
-    }
-
-    public int getMenuTitleVgap() {
-        return menuTitleVgap;
-    }
-
-    public int getMenuMaxWidth() {
-        return menuMaxWidth;
-    }
-
-    public int getMenuMinWidth() {
-        return menuMinWidth;
-    }
 
     private JLabel header;
     private JScrollPane scroll;
     private JPanel panelMenu;
     private LightDarkMode lightDarkMode;
-    private ToolBarAccentColor toolBarAccentColor;
 
     private class MenuLayout implements LayoutManager {
 
@@ -293,9 +256,6 @@ public class Menu extends JPanel {
                 int iconHeight = header.getPreferredSize().height;
                 int hgap = menuFull ? sheaderFullHgap : 0;
                 int accentColorHeight = 0;
-                if (toolBarAccentColor.isVisible()) {
-                    accentColorHeight = toolBarAccentColor.getPreferredSize().height+gap;
-                }
 
                 header.setBounds(menux + (hgap*2), y, menuWidth - (hgap * 2), iconHeight);
                 int ldgap = UIScale.scale(10);
@@ -309,14 +269,6 @@ public class Menu extends JPanel {
                 scroll.setBounds(menux, menuy, menuWidth, menuHeight);
 
                 lightDarkMode.setBounds(ldx, ldy, ldWidth, ldHeight);
-
-                if (toolBarAccentColor.isVisible()) {
-                    int tbheight = toolBarAccentColor.getPreferredSize().height;
-                    int tbwidth = Math.min(toolBarAccentColor.getPreferredSize().width, ldWidth);
-                    int tby = y + height - tbheight - ldgap;
-                    int tbx = ldx + ((ldWidth - tbwidth) / 2);
-                    toolBarAccentColor.setBounds(tbx, tby, tbwidth, tbheight);
-                }
             }
         }
     }

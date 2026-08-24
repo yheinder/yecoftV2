@@ -49,7 +49,7 @@ public class CustomDialog extends JDialog {
     lbTitle = new JLabel();
     lbTitle.putClientProperty(FlatClientProperties.STYLE, "font: bold +2;");
 
-    JButton btnClose = new JButton("✕");
+    JButton btnClose = new JButton("x");
     btnClose.setFocusable(false);
     btnClose.putClientProperty(FlatClientProperties.BUTTON_TYPE, FlatClientProperties.BUTTON_TYPE_TOOLBAR_BUTTON);
     btnClose.putClientProperty(FlatClientProperties.STYLE,
@@ -58,7 +58,7 @@ public class CustomDialog extends JDialog {
       + "hoverBackground: #e53935;"
       + "hoverForeground: #ffffff;"
     );
-    btnClose.addActionListener(e -> dispose());
+    btnClose.addActionListener(_ -> this.dispose());
 
     header.add(lbTitle);
     header.add(btnClose);
@@ -73,7 +73,7 @@ public class CustomDialog extends JDialog {
     setContentPane(mainPanel);
   }
 
-  // Metodo para setear o reemplazar el panel interno dinámicamente
+  // Metodo para set o reemplazar el panel interno dinámicamente
   public void setContent(JPanel contentPanel) {
     bodyContainer.removeAll();
     if (contentPanel != null) {

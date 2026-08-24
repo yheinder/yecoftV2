@@ -3,6 +3,7 @@ package com.yheinder.yecoft.util.ui;
 import com.yheinder.yecoft.app.MainFrame;
 import com.yheinder.yecoft.view.components.common.CustomDialog;
 
+import javax.swing.JDialog;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import java.awt.Component;
@@ -27,7 +28,7 @@ public class ModalManager {
 
         @Override
         public void windowClosed(WindowEvent e) {
-          SwingUtilities.invokeLater(mainFrame::hideShadow);// Si llaman a dialog.dispose()
+          mainFrame.hideShadow();// Si llaman a dialog.dispose()
         }
       });
       dialog.setVisible(true);
@@ -36,7 +37,7 @@ public class ModalManager {
 
   public static void hideModal(Component componente) {
     Window window = SwingUtilities.getWindowAncestor(componente);
-    if (window instanceof CustomDialog dialog) {
+    if (window instanceof JDialog dialog) {
       dialog.dispose();
     }
   }
