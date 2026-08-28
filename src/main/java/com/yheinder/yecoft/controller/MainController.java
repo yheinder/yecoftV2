@@ -14,12 +14,14 @@ import com.yheinder.yecoft.service.interfaces.IQuoteService;
 import com.yheinder.yecoft.service.interfaces.IReportsService;
 import com.yheinder.yecoft.service.interfaces.ISellerService;
 import com.yheinder.yecoft.service.interfaces.ISettingsService;
+import com.yheinder.yecoft.util.ILifeCycle;
 import lombok.Getter;
 import raven.toast.Notifications;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+@Getter
 public class MainController{
   public MainController() {
     this.mainForm = new MainForm(this);
@@ -58,29 +60,33 @@ public class MainController{
   }
 
   private void navigateToQuotation() {
-    JPanel quotePanel = quoteController.createQuotePanel();
-    mainForm.showForm(quotePanel);
+    showPanel(quoteController.createQuotePanel());
   }
 
   private void navigateToReports(){
-    JPanel reportsPanel = reportsController.createReportPanel();
-    mainForm.showForm(reportsPanel);
+    showPanel(reportsController.createReportPanel());
   }
 
   private void navigateToProducts() {
-    JPanel productPanel = productController.createProductsPanel();
-    mainForm.showForm(productPanel);
+    showPanel(productController.createProductsPanel());
   }
 
   private void navigateToSeller(){
-    JPanel sellersPanel = sellerController.createSellersPanel();
-    mainForm.showForm(sellersPanel);
+    showPanel(sellerController.createSellersPanel());
   }
 
   private void navigateToSettings() {
-    JPanel settingsPanel = settingsController.createSettingsPanel();
-    mainForm.showForm(settingsPanel);
+    showPanel(settingsController.createSettingsPanel());
   }
+
+  private void showPanel(JPanel panel) {
+    if (currentPanel instanceof ILifeCycle) {
+      ((ILifeCycle) currentPanel).cleanup();
+    }
+    currentPanel = panel;
+    mainForm.showForm(currentPanel);
+  }
+
 
   public void onInventoryChange(InventoryChangeEvent ice){
     if(productController != null) productController.updateData();
@@ -99,6 +105,6 @@ public class MainController{
   private final QuoteController quoteController;
   private final ReportsController reportsController;
   private final SellerController sellerController;
-  @Getter
   private final MainForm mainForm;
+  private JPanel currentPanel;
 }
