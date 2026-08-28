@@ -1,9 +1,11 @@
 package com.yheinder.yecoft.view.panels.quotation;
 
+import com.yheinder.yecoft.event.EventListener;
 import com.yheinder.yecoft.event.events.LineRowDeletedEvent;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.util.ILifeCycle;
 import com.yheinder.yecoft.view.components.table.editors.DeleteButtonEditor;
 import com.yheinder.yecoft.view.components.table.models.LineTableModel;
 import com.yheinder.yecoft.view.components.table.renders.DeleteButtonRender;
@@ -16,13 +18,13 @@ import javax.swing.table.TableColumnModel;
 import java.math.BigDecimal;
 import java.util.List;
 
-public class ScrollLinePanel extends JScrollPane {
+public class ScrollLinePanel extends JScrollPane implements ILifeCycle {
   public ScrollLinePanel(){
     setVerticalScrollBarPolicy(JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED);
     init();
-    EventBus.subscribe(LineProductDTO.class, this::addRow);
-    EventBus.subscribe(LineRowDeletedEvent.class, this::deleteRow);
-    EventBus.subscribe(RefreshEvent.class, this::refreshTable);
+    EventBus.subscribe(LineProductDTO.class, addRowListener);
+    EventBus.subscribe(LineRowDeletedEvent.class, deleteRowListener);
+    EventBus.subscribe(RefreshEvent.class, refreshTableListener);
     setViewportView(lineTable);
   }
 
@@ -71,7 +73,18 @@ public class ScrollLinePanel extends JScrollPane {
     model.refreshData();
   }
 
+  @Override
+  public void cleanup(){
+    EventBus.unsubscribe(LineProductDTO.class, addRowListener);
+    EventBus.unsubscribe(LineRowDeletedEvent.class, deleteRowListener);
+    EventBus.unsubscribe(RefreshEvent.class, refreshTableListener);
+  }
+
   //------//
   private LineTableModel model;
   private JTable lineTable;
+
+  private final EventListener<LineProductDTO> addRowListener = this::addRow;
+  private final EventListener<LineRowDeletedEvent> deleteRowListener = this::deleteRow;
+  private final EventListener<RefreshEvent> refreshTableListener = this::refreshTable;
 }

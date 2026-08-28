@@ -7,6 +7,7 @@ import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.util.ILifeCycle;
 import net.miginfocom.swing.MigLayout;
 import raven.toast.Notifications;
 
@@ -16,7 +17,7 @@ import java.util.List;
 
 
 
-public class Quotation extends JPanel {
+public class Quotation extends JPanel implements ILifeCycle {
   public Quotation(QuoteController controller){
     this.quoteController=controller;
 
@@ -56,6 +57,11 @@ public class Quotation extends JPanel {
     });
 
     panelBotones.add(generateButton);
+  }
+
+  @Override
+  public void cleanup(){
+    productPanel.cleanup();
   }
 
   private final QuoteController quoteController;

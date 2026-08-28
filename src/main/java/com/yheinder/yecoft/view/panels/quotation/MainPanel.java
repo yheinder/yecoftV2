@@ -4,12 +4,13 @@ import com.yheinder.yecoft.dto.CounterDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
+import com.yheinder.yecoft.util.ILifeCycle;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JPanel;
 import java.util.List;
 
-public class MainPanel extends JPanel {
+public class MainPanel extends JPanel implements ILifeCycle {
   public MainPanel(){
     setLayout(new MigLayout("fill","[70%]5[30%]"));
 
@@ -31,6 +32,10 @@ public class MainPanel extends JPanel {
 
   public QuoteDataDTO getQuoteData(){
     return dataPanel.getQuoteData();
+  }
+
+  public void cleanup(){
+    dataPanel.cleanup();
   }
 
   private final TableAndFilterPanel tableAndFilter;

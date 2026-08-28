@@ -4,11 +4,12 @@ import com.yheinder.yecoft.dto.CounterDTO;
 import com.yheinder.yecoft.dto.ProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataAndLinesDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
+import com.yheinder.yecoft.util.ILifeCycle;
 
 import javax.swing.JTabbedPane;
 import java.util.List;
 
-public class ProductPanel extends JTabbedPane {
+public class ProductPanel extends JTabbedPane implements ILifeCycle {
   public ProductPanel(){
     setTabPlacement(JTabbedPane.TOP);
     setTabLayoutPolicy(JTabbedPane.WRAP_TAB_LAYOUT);
@@ -38,6 +39,12 @@ public class ProductPanel extends JTabbedPane {
       lines,
       quoteData
     );
+  }
+
+  @Override
+  public void cleanup(){
+    mainPanel.cleanup();
+    productLinePanel.cleanup();
   }
 
   private final MainPanel mainPanel;

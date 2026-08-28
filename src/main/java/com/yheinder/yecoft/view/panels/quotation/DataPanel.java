@@ -2,12 +2,14 @@ package com.yheinder.yecoft.view.panels.quotation;
 
 import com.formdev.flatlaf.extras.components.FlatComboBox;
 import com.yheinder.yecoft.dto.CounterDTO;
+import com.yheinder.yecoft.event.EventListener;
 import com.yheinder.yecoft.event.events.LineDeletedEvent;
 import com.yheinder.yecoft.dto.LineProductDTO;
 import com.yheinder.yecoft.dto.QuoteDataDTO;
 import com.yheinder.yecoft.event.events.RefreshEvent;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.util.ILifeCycle;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.ButtonGroup;
@@ -23,7 +25,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Objects;
 
-public class DataPanel extends JPanel {
+public class DataPanel extends JPanel implements ILifeCycle {
   public DataPanel(){
     setLayout(new MigLayout("fillx,insets 20 10 n 10","[]5[grow]","[]10[]"));
     initVariables();
@@ -64,9 +66,9 @@ public class DataPanel extends JPanel {
     add(lbTotalPrice);
     add(tfTotalPrice,"growx");
 
-    EventBus.subscribe(LineProductDTO.class, this::addProduct);
-    EventBus.subscribe(LineDeletedEvent.class, this::deleteLine);
-    EventBus.subscribe(RefreshEvent.class, this::refreshData);
+    EventBus.subscribe(LineProductDTO.class, addProductListener);
+    EventBus.subscribe(LineDeletedEvent.class, deleteLineListener);
+    EventBus.subscribe(RefreshEvent.class, refreshListener);
   }
 
   private void initVariables(){
@@ -223,10 +225,21 @@ public class DataPanel extends JPanel {
     }
   }
 
+  @Override
+  public void cleanup(){
+    EventBus.unsubscribe(LineProductDTO.class, addProductListener);
+    EventBus.unsubscribe(LineDeletedEvent.class, deleteLineListener);
+    EventBus.unsubscribe(RefreshEvent.class, refreshListener);
+  }
+
   private JLabel lbDate, lbName, lbClient, lbGender, lbSold, lbSeller, lbPayMethod, lbReference, lbProductQuantity, lbTotalPrice;
   private JTextField tfDate,tfName,tfClient, tfReference, tfProductQuantity, tfTotalPrice;
   private JRadioButton rbFemale, rbMale;
   private ButtonGroup bgGender, bgSold;
   private JRadioButton rbSold, rbNotSold;
   private FlatComboBox<String> cbSeller, cbPayMethod;
+
+  private final EventListener<LineProductDTO> addProductListener = this::addProduct;
+  private final EventListener<LineDeletedEvent> deleteLineListener = this::deleteLine;
+  private final EventListener<RefreshEvent> refreshListener = this::refreshData;
 }
