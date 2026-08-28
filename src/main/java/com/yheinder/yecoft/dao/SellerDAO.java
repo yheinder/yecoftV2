@@ -16,4 +16,18 @@ public class SellerDAO {
       .setParameter("name",name)
       .getSingleResultOrNull();
   }
+
+  public List<Object[]> getSellersReportData(Session session) {
+    return session.createQuery(
+        "SELECT s.idSeller, s.sellerName, COUNT(q.idQuotation), MAX(q.date), SUM(q.totalPrice) " +
+        "FROM Seller s LEFT JOIN Quotation q ON q.seller.idSeller = s.idSeller AND q.sold = true " +
+        "GROUP BY s.idSeller, s.sellerName", Object[].class)
+        .getResultList();
+  }
+
+  public void saveSeller(Session session, String name) {
+    Seller seller = new Seller();
+    seller.setSellerName(name);
+    session.persist(seller);
+  }
 }
