@@ -17,16 +17,20 @@ import java.util.List;
 
 public class ProductService implements IProductService {
   public List<ProductDTO> getProducts(){
+    Session session = null;
     Transaction transaction = null;
     List<ProductDTO> productsList = new ArrayList<>();
     List<Product> products = new ArrayList<>();
-    try(Session session= HibernateConnection.getSessionFactory().openSession()){
+    try{
+      session= HibernateConnection.getSessionFactory().openSession();
       transaction = session.beginTransaction();
         products.addAll(productDAO.getAllProducts(session));
       transaction.commit();
     }catch (Exception ex){
-      if (transaction != null) transaction.rollback();
+      if (transaction != null && transaction.isActive()) transaction.rollback();
       throw ex;
+    }finally {
+      if (session != null && session.isOpen()) session.close();
     }
 
     for (Product product : products) {
