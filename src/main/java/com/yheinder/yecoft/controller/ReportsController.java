@@ -21,34 +21,28 @@ public class ReportsController {
 
   public Report createReportPanel(){
     reportsPanel = new Report();
-    updateData();
 
     EventBus.subscribe(QuotePDFEvent.class,this::openPDF);
     EventBus.subscribe(QuoteReviewEvent.class,this::reviewQuote);
     EventBus.subscribe(QuoteConvertedEvent.class, this::convertQuote);
     EventBus.subscribe(RefreshEvent.class,this::refresh);
     return reportsPanel;
-
   }
 
-  private void updateData(){
-    ReportsService rs = new ReportsService();
-    reportsPanel.setReportsData(rs.getReports());
+  public void updateData(){
+    reportsPanel.setReportsData(reportsService.getReports());
   }
-
 
   private void refresh(RefreshEvent r){
     updateData();
   }
 
   private void openPDF(QuotePDFEvent id){
-    ReportsService rs = new ReportsService();
-    OpenPDF.openPDF(rs.getReportName(id));
+    OpenPDF.openPDF(reportsService.getReportName(id));
   }
 
   private void reviewQuote(QuoteReviewEvent id) {
-    ReportsService rs = new ReportsService();
-    var s = rs.getReportView(id);
+    var s = reportsService.getReportView(id);
 
     s.ifPresent(dto -> {
       ReportModal modal = new ReportModal(dto);

@@ -25,6 +25,22 @@ public class ReportsDAO {
     return session.createQuery(hql, ReportsDTO.class).getResultList();
   }
 
+  public List<ReportsDTO> getLastFiveQuotations(Session session) {
+    String hql = "SELECT NEW com.yheinder.yecoft.dto.ReportsDTO(" +
+      "q.idQuotation, " +
+      "q.client, " +
+      "q.totalPrice, " +
+      "q.date, " +
+      "COALESCE(s.date, 'SIN VENDER'), " +
+      "q.seller.sellerName, " +
+      "q.sold) " +
+      "FROM Quotation q " +
+      "LEFT JOIN q.sale s " +
+      "ORDER BY q.idQuotation DESC";
+
+    return session.createQuery(hql, ReportsDTO.class).setMaxResults(10).getResultList();
+  }
+
   public Optional<QuoteReportDTO> getReportHeader(Session session, int id) {
     String hql =
       """
