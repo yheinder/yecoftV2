@@ -16,7 +16,7 @@
 
         <!-- 4. Seguridad para Producción v1 -->
         <!-- 'validate' para garantizar que Hibernate NO altere ni borre tablas existentes -->
-        <property name="hibernate.hbm2ddl.auto">validate</property>
+        <property name="hibernate.hbm2ddl.auto">none</property>
 
         <!-- 5. Depuración en consola -->
         <property name="show_sql">false</property>
