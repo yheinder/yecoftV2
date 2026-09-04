@@ -2,14 +2,12 @@ package com.yheinder.yecoft.view.panels.sellers;
 
 import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.yheinder.yecoft.event.EventBus;
+import com.yheinder.yecoft.event.events.CreateSellerRequestEvent;
 import com.yheinder.yecoft.view.components.table.filters.TableFilters;
 import net.miginfocom.swing.MigLayout;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.UIManager;
+import javax.swing.*;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -25,7 +23,7 @@ public class SellerFilterPanel extends JPanel {
 
   private void init() {
     tfSearch = new JTextField(20);
-    tfSearch.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("icons/search.svg", 0.25f)
+    tfSearch.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("/icons/search.svg", 0.25f)
         .setColorFilter(new FlatSVGIcon.ColorFilter(_ -> UIManager.getColor("Component.accentColor").brighter())));
     tfSearch.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT, "Buscar vendedor...");
     
@@ -37,11 +35,10 @@ public class SellerFilterPanel extends JPanel {
     });
 
     btnCreate = new JButton("Nuevo Vendedor");
-    btnCreate.addActionListener(_ -> {
-        // Aquí se dispararía el evento para crear el vendedor
-    });
+    btnCreate.addActionListener(_ ->
+      EventBus.publish(new CreateSellerRequestEvent())
+    );
   }
-
 
   private JTextField tfSearch;
   private JButton btnCreate;

@@ -25,9 +25,7 @@ public class SellerDAO {
         .getResultList();
   }
 
-  public void saveSeller(Session session, String name) {
-    Seller seller = new Seller();
-    seller.setSellerName(name);
+  public void saveSeller(Session session, Seller seller) {
     session.persist(seller);
   }
 }

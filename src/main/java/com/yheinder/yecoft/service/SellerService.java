@@ -1,6 +1,7 @@
 package com.yheinder.yecoft.service;
 
 import com.yheinder.yecoft.dao.SellerDAO;
+import com.yheinder.yecoft.dto.NewSellerDTO;
 import com.yheinder.yecoft.dto.SellerDTO;
 import com.yheinder.yecoft.dto.SellerReportDTO;
 import com.yheinder.yecoft.model.Seller;
@@ -72,6 +73,26 @@ public class SellerService implements ISellerService {
 
   public Seller getSeller(Session session,String name){
     return sellerDAO.getSeller(session,name);
+  }
+
+  public void saveNewSeller(NewSellerDTO ns) {
+    Transaction transaction = null;
+    Session session = null;
+    try {
+      session = HibernateConnection.getSessionFactory().openSession();
+      transaction = session.beginTransaction();
+
+      Seller newSeller = new Seller();
+      newSeller.setSellerName(ns.Name());
+      sellerDAO.saveSeller(session, newSeller);
+
+      transaction.commit();
+    } catch (Exception e) {
+      if (transaction != null) transaction.rollback();
+      System.err.println(e.getMessage());
+    }finally {
+      if (session != null && session.isOpen()) session.close();
+    }
   }
 
   //------//
