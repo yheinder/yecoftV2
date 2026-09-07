@@ -3,8 +3,8 @@ package com.yheinder.yecoft.service;
 import com.yheinder.yecoft.dao.QuoteDAO;
 import com.yheinder.yecoft.dao.ReportsDAO;
 import com.yheinder.yecoft.dao.SaleDAO;
+import com.yheinder.yecoft.dto.NewSaleDTO;
 import com.yheinder.yecoft.dto.QuoteProductDTO;
-import com.yheinder.yecoft.event.events.QuoteConvertedEvent;
 import com.yheinder.yecoft.event.events.QuotePDFEvent;
 import com.yheinder.yecoft.dto.QuoteReportDTO;
 import com.yheinder.yecoft.dto.ReportsDTO;
@@ -98,7 +98,7 @@ public class ReportsService implements IReportsService {
 
   }
 
-  public boolean convertQuotation(QuoteConvertedEvent sale){
+  public boolean convertQuotation(NewSaleDTO NewSale){
     Session session = null;
     Transaction transaction = null;
 
@@ -111,9 +111,9 @@ public class ReportsService implements IReportsService {
 
 
       // 1. Obtener la cotización
-      Quotation quotation = quoteDAO.getQuoteById(session, sale.idQuote());
+      Quotation quotation = quoteDAO.getQuoteById(session, NewSale.idQuote());
       if (quotation == null) {
-        throw new IllegalArgumentException("La cotización ID " + sale.idQuote() + " no fue encontrada.");
+        throw new IllegalArgumentException("La cotización ID " + NewSale.idQuote() + " no fue encontrada.");
       }
 
       // 2. Cambiar estado de la cotización y actualizar vía DAO
@@ -123,8 +123,8 @@ public class ReportsService implements IReportsService {
       // 3. Mapear y crear la Venta (Sale)
       Sale newSale = new Sale();
       newSale.setQuotation(quotation);
-      newSale.setPaymentMethod(sale.payMethod());
-      newSale.setReference(sale.Reference());
+      newSale.setPaymentMethod(NewSale.payMethod());
+      newSale.setReference(NewSale.reference());
       newSale.setDate(LocalDate.now().format(DateTimeFormatter.ISO_LOCAL_DATE));
       quotation.setSale(newSale);
 
@@ -160,5 +160,19 @@ public class ReportsService implements IReportsService {
         session.close();
       }
     }
+  }
+
+  public boolean isReportSold(int id) {
+    Session session = null;
+    try{
+      session = HibernateConnection.getSessionFactory().openSession();
+      QuoteDAO qDAO= new QuoteDAO();
+      return qDAO.isQuoteSold(session, id);
+    }catch (Exception e){
+      System.err.println("problema al encontrar quote" + e.getMessage());
+    }finally {
+      if (session != null && session.isOpen()) session.close();
+    }
+    return false;
   }
 }

@@ -5,11 +5,8 @@ import com.yheinder.yecoft.event.events.QuotePDFEvent;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.event.events.QuoteReviewEvent;
 import com.yheinder.yecoft.view.components.table.renders.ReportButtonRender;
-import com.yheinder.yecoft.view.panels.modals.ConvertConfirmation;
-
 
 import javax.swing.AbstractCellEditor;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
@@ -54,36 +51,7 @@ public class ReportButtonEditor extends AbstractCellEditor implements TableCellE
 
   public void convert(int currentRow){
     System.out.println("convert seleccionado en la fila " + currentRow);
-    ConvertConfirmation cc = new ConvertConfirmation();
-
-    int confirm = JOptionPane.showConfirmDialog(
-      null,
-      cc,
-      "¿Desea convertir esta cotización en una venta?",
-      JOptionPane.OK_CANCEL_OPTION,
-      JOptionPane.PLAIN_MESSAGE
-    );
-
-    if (confirm != JOptionPane.OK_OPTION) {
-      return;
-    }
-
-    // Validar datos ingresados en el panel
-    if (!cc.isReferenceValid()) {
-      JOptionPane.showMessageDialog(
-        null,
-        "Para pagos en Bolívares, la referencia debe ser un número con exactamente dos decimales (ej. 125.00 o 45.50).",
-        "Referencia Inválida",
-        JOptionPane.ERROR_MESSAGE
-      );
-      return;
-    }
-
-    EventBus.publish(new QuoteConvertedEvent(
-      quoteId,
-      cc.getPaymentMethod(),
-      cc.getReference()
-    ));
+    EventBus.publish(new QuoteConvertedEvent(quoteId));
   }
 
   @Override
