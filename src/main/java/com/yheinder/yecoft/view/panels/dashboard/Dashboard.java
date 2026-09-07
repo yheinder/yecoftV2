@@ -2,6 +2,7 @@ package com.yheinder.yecoft.view.panels.dashboard;
 
 import com.yheinder.yecoft.controller.DashboardController;
 import com.yheinder.yecoft.dto.DashboardDTO;
+import com.yheinder.yecoft.util.ILifeCycle;
 import com.yheinder.yecoft.util.ui.JavaFXChartFactory;
 import com.yheinder.yecoft.view.panels.reports.Report;
 import javafx.application.Platform;
@@ -12,7 +13,7 @@ import net.miginfocom.swing.MigLayout;
 
 import javax.swing.*;
 
-public class Dashboard extends JPanel {
+public class Dashboard extends JPanel implements ILifeCycle {
   private final DashboardController controller;
   private final JPanel pnlBarSales;
   private final JPanel pnlBarTopProducts;
@@ -91,5 +92,10 @@ public class Dashboard extends JPanel {
   public void setReportsPanel(Report rp){
     this.reportsPanel = rp;
     add(reportsPanel,"growx,span 3");
+  }
+
+  @Override
+  public void cleanup(){
+    reportsPanel.cleanup();
   }
 }
