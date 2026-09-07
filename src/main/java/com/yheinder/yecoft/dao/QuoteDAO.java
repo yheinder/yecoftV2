@@ -34,4 +34,14 @@ public class QuoteDAO {
   public void saveSale(Session session, Sale sale){
     session.persist(sale);
   }
+
+  public boolean isQuoteSold(Session session, int idQuote) {
+    return session.createQuery(
+        "SELECT CASE WHEN EXISTS (" +
+          "  SELECT 1 FROM Quotation q WHERE q.idQuotation = :idQuote AND q.sold = true" +
+          ") THEN true ELSE false END FROM Quotation", Boolean.class)
+      .setParameter("idQuote", idQuote)
+      .setMaxResults(1)
+      .getSingleResult();
+  }
 }
