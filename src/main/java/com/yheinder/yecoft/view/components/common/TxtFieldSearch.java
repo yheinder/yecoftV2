@@ -9,20 +9,29 @@ import javax.swing.JTextField;
 import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import java.time.LocalDate;
 
 public class TxtFieldSearch extends JTextField {
   public TxtFieldSearch(JTable table) {
+    this.table = table;
     setColumns(12);
-
-    init(table);
+    init();
   }
 
-  private void init(JTable table){
+  private void init(){
     putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT,"Buscar");
 
-    putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("icons/search.svg",0.25f)
+    ClassLoader cl = getClass().getClassLoader();
+
+    putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("icons/search.svg",0.25f,cl)
       .setColorFilter(new FlatSVGIcon.ColorFilter(_-> UIManager.getColor("Component.accentColor").brighter())));
 
+    putClientProperty(FlatClientProperties.STYLE, "showClearButton: true");
+
+
+  }
+
+  public void setFiltro(int a, int b){
     this.getDocument().addDocumentListener(new DocumentListener() {
       @Override
       public void insertUpdate(DocumentEvent e) { agregarFiltro(); }
@@ -31,9 +40,35 @@ public class TxtFieldSearch extends JTextField {
       @Override
       public void changedUpdate(DocumentEvent e) { agregarFiltro(); }
       private void agregarFiltro(){
-        TableFilters.filterTwoColumns(table,getText(),2,3);
+        TableFilters.filterTwoColumns(table,getText(),a,b);
       }
 
     });
   }
+
+  public void setFiltro2(LocalDate[] date, int col){
+    this.getDocument().addDocumentListener(new DocumentListener() {
+      @Override
+      public void insertUpdate(DocumentEvent e) {
+        agregarFiltroReporte();
+      }
+
+      @Override
+      public void removeUpdate(DocumentEvent e) {
+        agregarFiltroReporte();
+      }
+
+      @Override
+      public void changedUpdate(DocumentEvent e) {
+        agregarFiltroReporte();
+      }
+
+      private void agregarFiltroReporte() {
+        TableFilters.filterStringTwoDate(table, getText(), col, date);
+      }
+    });
+  }
+
+  //------//
+  private final JTable table;
 }

@@ -25,7 +25,7 @@ public class DeleteButtonRender extends JPanel implements TableCellRenderer {
     // 1. Cargar el ícono desde la carpeta icons en resources
     // Nota: Asegúrate de cambiar "delete.png" (o .svg) por el nombre real de tu archivo
     try {
-      boton.setIcon(new FlatSVGIcon("icons/trash.svg",0.02f)
+      boton.setIcon(new FlatSVGIcon("/icons/trash.svg",0.02f)
            .setColorFilter(new FlatSVGIcon.ColorFilter(_ -> new Color(201, 42, 42).brighter())));
     } catch (Exception e) {
       System.err.println("No se pudo cargar el ícono: " + e.getMessage());

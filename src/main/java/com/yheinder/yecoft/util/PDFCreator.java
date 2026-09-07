@@ -22,8 +22,8 @@ public class PDFCreator {
     var q = ql.data();
     var l = ql.lines();
 
-    try(InputStream is = getClass().getResourceAsStream("/PDF_template/quoteFormat.jasper");
-        InputStream isLogo = getClass().getResourceAsStream("/png/CompleteLogo.png")){
+    try(InputStream is = PDFCreator.class.getResourceAsStream("/PDF_template/quoteFormat.jasper");
+        InputStream isLogo = PDFCreator.class.getResourceAsStream("/png/CompleteLogo.png")){
 
       if (is == null) {
         throw new RuntimeException("No se pudo encontrar la plantilla de JasperReports en los recursos.");

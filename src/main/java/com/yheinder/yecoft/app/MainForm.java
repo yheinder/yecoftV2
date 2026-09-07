@@ -9,6 +9,8 @@ import com.yheinder.yecoft.controller.MainController;
 import com.yheinder.yecoft.event.EventBus;
 import com.yheinder.yecoft.view.components.raven.menu.Menu;
 import com.yheinder.yecoft.view.components.raven.menu.MenuAction;
+import lombok.Setter;
+
 import javax.swing.JButton;
 import javax.swing.JLayeredPane;
 import javax.swing.JPanel;
@@ -31,6 +33,7 @@ public class MainForm extends JLayeredPane {
 
   public MainForm(MainController controller) {
     this.controller = controller;
+    initIcons();
     init();
     initMenuAnimation();
   }
@@ -84,8 +87,8 @@ public class MainForm extends JLayeredPane {
     if (menuButton == null) {
       menuButton = new JButton();
     }
-    String icon = (getComponentOrientation().isLeftToRight()) ? "menu_left.svg" : "menu_right.svg";
-    menuButton.setIcon(new FlatSVGIcon("icons/" + icon, 0.8f));
+    FlatSVGIcon icon = (getComponentOrientation().isLeftToRight()) ? iconMenuLeft : iconMenuRight;
+    menuButton.setIcon(icon);
   }
 
   //-----------METODO PARA CAMBIAR VENTANA EN EL PANELBODY----
@@ -102,13 +105,10 @@ public class MainForm extends JLayeredPane {
 
 
   private void setMenuFull(boolean full) {
-    String icon;
-    if (getComponentOrientation().isLeftToRight()) {
-      icon = (full) ? "menu_left.svg" : "menu_right.svg";
-    } else {
-      icon = (full) ? "menu_right.svg" : "menu_left.svg";
-    }
-    menuButton.setIcon(new FlatSVGIcon("icons/" + icon, 0.8f));
+    boolean isLtr = getComponentOrientation().isLeftToRight();
+    boolean useLeftIcon = (isLtr && full) || (!isLtr && !full);
+
+    menuButton.setIcon(useLeftIcon ? iconMenuLeft : iconMenuRight);
     menu.setMenuFull(full);
     revalidate();
   }
@@ -155,6 +155,15 @@ public class MainForm extends JLayeredPane {
     menuAnimator.setInterpolator(CubicBezierEasing.EASE_IN);
   }
 
+  private void initIcons() {
+    if (iconMenuLeft == null) {
+      ClassLoader cl = getClass().getClassLoader();
+      // Carga los recursos solo una vez en memoria
+      iconMenuLeft = new FlatSVGIcon("icons/menu_left.svg", 0.8f, cl);
+      iconMenuRight = new FlatSVGIcon("icons/menu_right.svg", 0.8f, cl);
+    }
+  }
+
   //---------- VARIABLES DE ANIMACIÓN CORREGIDAS -----------//
   private Animator menuAnimator;
   private boolean forward = false;       // Dirección del hilo de animación
@@ -162,16 +171,17 @@ public class MainForm extends JLayeredPane {
   private MainFormLayout miLayout;
   //-------------------------------------------------------//
 
+  //------//
+  private FlatSVGIcon iconMenuLeft;
+  private FlatSVGIcon iconMenuRight;
+
   private Menu menu;
   private JPanel panelBody;
   private JButton menuButton;
 
+  @Setter
   private class MainFormLayout implements LayoutManager {
     private float animatedProgress = 1.0f; // 0.0f = Contraído, 1.0f = Expandido
-
-    public void setAnimatedProgress(float progress) {
-      this.animatedProgress = progress;
-    }
 
     @Override
     public void addLayoutComponent(String name, Component comp) {}

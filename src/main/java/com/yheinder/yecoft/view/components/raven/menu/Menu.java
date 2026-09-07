@@ -112,7 +112,8 @@ public class Menu extends JPanel {
       int maxWidth = 42;
       int maxHeight = 30;
       try{
-        URL rutaI = Thread.currentThread().getContextClassLoader().getResource("png/logoY.png");
+        URL rutaI = Menu.class.getResource("/png/logoY.png");
+
         if (rutaI == null) {
           System.err.println("No se encontró la imagen en la ruta: " + "png/logoY.png");
           return null;

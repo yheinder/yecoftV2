@@ -23,15 +23,19 @@ public class ReportButtonRender extends JPanel implements TableCellRenderer {
     review = new JButton();
     convert = new JButton();
 
-    try{
-      openPDF.setIcon(new FlatSVGIcon("icons/pdf.svg",0.02f)
-        .setColorFilter(new FlatSVGIcon.ColorFilter(_->new Color(223, 13, 13).brighter())));
+    try {
+      // Obtenemos el ClassLoader de tu propia clase
+      ClassLoader cl = getClass().getClassLoader();
 
-      review.setIcon(new FlatSVGIcon("icons/review.svg",0.02f)
-        .setColorFilter(new FlatSVGIcon.ColorFilter(_->new Color(1, 118, 223).brighter())));
+      openPDF.setIcon(new FlatSVGIcon("icons/pdf.svg", 0.02f, cl)
+        .setColorFilter(new FlatSVGIcon.ColorFilter(_ -> new Color(223, 13, 13).brighter())));
 
-      convert.setIcon(new FlatSVGIcon("icons/sale_tag.svg",0.03f)
-        .setColorFilter(new FlatSVGIcon.ColorFilter(_->new Color(55, 197, 46).brighter())));
+      review.setIcon(new FlatSVGIcon("icons/review.svg", 0.02f, cl)
+        .setColorFilter(new FlatSVGIcon.ColorFilter(_ -> new Color(1, 118, 223).brighter())));
+
+      convert.setIcon(new FlatSVGIcon("icons/sale_tag.svg", 0.03f, cl)
+        .setColorFilter(new FlatSVGIcon.ColorFilter(_ -> new Color(55, 197, 46).brighter())));
+
     } catch (Exception e) {
       throw new RuntimeException(e);
     }
