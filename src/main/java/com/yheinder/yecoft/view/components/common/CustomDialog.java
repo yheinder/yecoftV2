@@ -1,6 +1,7 @@
 package com.yheinder.yecoft.view.components.common;
 
 import com.formdev.flatlaf.FlatClientProperties;
+import com.yheinder.yecoft.util.ui.ModalManager;
 import net.miginfocom.swing.MigLayout;
 
 import javax.swing.JButton;
@@ -58,7 +59,7 @@ public class CustomDialog extends JDialog {
       + "hoverBackground: #e53935;"
       + "hoverForeground: #ffffff;"
     );
-    btnClose.addActionListener(_ -> this.dispose());
+    btnClose.addActionListener(_ -> ModalManager.hideModal(btnClose));
 
     header.add(lbTitle);
     header.add(btnClose);

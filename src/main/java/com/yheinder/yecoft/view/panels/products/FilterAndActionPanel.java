@@ -25,7 +25,9 @@ public class FilterAndActionPanel extends JPanel {
   private void init(){
     setLayout(new MigLayout("fill"));
 
-    tf_filter = new TxtFieldSearch(table);
+    tfFilter = new TxtFieldSearch(table);
+    tfFilter.setFiltro(2,3);
+
 
     addProduct = new JButton("Nuevo");
     addProduct.addActionListener(_ -> EventBus.publish(new CreateProductRequestedEvent()));
@@ -33,7 +35,7 @@ public class FilterAndActionPanel extends JPanel {
     editProduct = new JButton("Editar");
     editProduct.addActionListener(_-> editClicked());
 
-    add(tf_filter);
+    add(tfFilter);
     add(addProduct,"pushx, align right");
     add(editProduct);
   }
@@ -65,6 +67,6 @@ public class FilterAndActionPanel extends JPanel {
 
   //---------//
   private final JTable table;
-  private TxtFieldSearch tf_filter;
+  private TxtFieldSearch tfFilter;
   private JButton addProduct, editProduct;
 }

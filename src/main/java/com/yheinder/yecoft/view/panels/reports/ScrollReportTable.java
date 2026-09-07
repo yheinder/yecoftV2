@@ -45,7 +45,6 @@ public class ScrollReportTable extends JScrollPane {
     setViewportView(reportTable);
   }
 
-
   public void setReportsData(List<ReportsDTO> list){
     var model = (ReportsTableModel) reportTable.getModel();
     model.setReportsData(list);

@@ -39,8 +39,13 @@ public class DeleteButtonEditor extends AbstractCellEditor implements TableCellE
     if (table.isRowSelected(row)) {
       deleteButtonPanel.setBackground(table.getSelectionBackground());
     } else {
-      deleteButtonPanel.setBackground(table.getBackground());
+      if (row % 2 == 0) {
+        deleteButtonPanel.setBackground(table.getBackground());
+      } else {
+        deleteButtonPanel.setBackground(table.getBackground().brighter());
+      }
     }
+
 
     return deleteButtonPanel;
   }

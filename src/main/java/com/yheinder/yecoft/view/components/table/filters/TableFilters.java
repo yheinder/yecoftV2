@@ -41,7 +41,7 @@ public class TableFilters {
     }
   }
 
-  public static void filterStringTwoDate(JTable table, String text, LocalDate[] dates){
+  public static void filterStringTwoDate(JTable table, String text,int col, LocalDate[] dates){
     TableModel model = table.getModel();
     TableRowSorter<TableModel> sorter = new TableRowSorter<>(model);
     table.setRowSorter(sorter);
@@ -52,7 +52,8 @@ public class TableFilters {
     }
 
     if (text != null && !text.trim().isEmpty()){
-      Filtros.add(RowFilter.regexFilter("(?i)^" + text, 1));
+      RowFilter<TableModel, Object> filtro1 = RowFilter.regexFilter("(?i)^" + text, col);
+      Filtros.add(filtro1);
     }
 
     if(dates != null && dates.length >= 2 && dates[0] != null && dates[1]!= null){

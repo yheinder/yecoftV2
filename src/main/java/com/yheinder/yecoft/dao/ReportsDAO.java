@@ -20,7 +20,8 @@ public class ReportsDAO {
       "q.seller.sellerName, " +
       "q.sold) " +
       "FROM Quotation q " +
-      "LEFT JOIN q.sale s";
+      "LEFT JOIN q.sale s " +
+      "ORDER BY q.idQuotation DESC";
 
     return session.createQuery(hql, ReportsDTO.class).getResultList();
   }

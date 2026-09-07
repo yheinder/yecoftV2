@@ -1,7 +1,6 @@
 package com.yheinder.yecoft.view.panels.reports;
 
-import com.formdev.flatlaf.FlatClientProperties;
-import com.formdev.flatlaf.extras.FlatSVGIcon;
+import com.yheinder.yecoft.view.components.common.TxtFieldSearch;
 import net.miginfocom.swing.MigLayout;
 import raven.datetime.DatePicker;
 import com.yheinder.yecoft.view.components.table.filters.TableFilters;
@@ -10,8 +9,6 @@ import javax.swing.JFormattedTextField;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.UIManager;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 
@@ -27,10 +24,8 @@ public class FilterPanel extends JPanel {
   }
 
   private void init(){
-    tfFilter= new JTextField(10);
-    tfFilter.putClientProperty(FlatClientProperties.TEXT_FIELD_LEADING_ICON, new FlatSVGIcon("icons/search.svg", 0.25f)
-      .setColorFilter(new FlatSVGIcon.ColorFilter(_-> UIManager.getColor("Component.accentColor").brighter())));
-    tfFilter.putClientProperty(FlatClientProperties.PLACEHOLDER_TEXT,"Buscar...");
+    tfFilter = new TxtFieldSearch(table);
+
 
     lbFilterDate = new JLabel("Filtrar por Fecha");
     ftfDateFilter = new JFormattedTextField();
@@ -41,9 +36,8 @@ public class FilterPanel extends JPanel {
     date.setSeparator(" a ");
     date.setEditor(ftfDateFilter);
 
-    tfFilter.getDocument().addDocumentListener(rowFilter);
+    tfFilter.setFiltro2(date.getSelectedDateRange(),1);
     ftfDateFilter.getDocument().addDocumentListener(rowFilter);
-
   }
 
   private final DocumentListener rowFilter = new DocumentListener() {
@@ -56,12 +50,12 @@ public class FilterPanel extends JPanel {
     @Override
     public void changedUpdate(DocumentEvent e) { agregarFiltroReporte(); }
 
-    private void agregarFiltroReporte(){ TableFilters.filterStringTwoDate(table,tfFilter.getText(), date.getSelectedDateRange()); }
+    private void agregarFiltroReporte(){ TableFilters.filterStringTwoDate(table,tfFilter.getText(),1, date.getSelectedDateRange()); }
   };
 
   private final JTable table;
   private DatePicker date;
-  private JTextField tfFilter;
+  private TxtFieldSearch tfFilter;
   private JLabel lbFilterDate;
   private JFormattedTextField ftfDateFilter;
 }

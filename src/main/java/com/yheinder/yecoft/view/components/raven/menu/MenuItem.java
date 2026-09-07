@@ -4,6 +4,8 @@ import com.formdev.flatlaf.FlatClientProperties;
 import com.formdev.flatlaf.extras.FlatSVGIcon;
 import com.formdev.flatlaf.ui.FlatUIUtils;
 import com.formdev.flatlaf.util.UIScale;
+import lombok.Getter;
+
 import java.awt.BasicStroke;
 import java.awt.Color;
 import java.awt.Component;
@@ -25,33 +27,18 @@ import javax.swing.JPanel;
  *
  * @author Raven
  */
+@Getter
 public class MenuItem extends JPanel {
 
-    public boolean isMenuShow() {
-        return menuShow;
-    }
-
-    public void setMenuShow(boolean menuShow) {
+  public void setMenuShow(boolean menuShow) {
         this.menuShow = menuShow;
     }
 
-    public float getAnimate() {
-        return animate;
-    }
-
-    public void setAnimate(float animate) {
+  public void setAnimate(float animate) {
         this.animate = animate;
     }
 
-    public String[] getMenus() {
-        return menus;
-    }
-
-    public int getMenuIndex() {
-        return menuIndex;
-    }
-
-    private final List<MenuEvent> events;
+  private final List<MenuEvent> events;
     private final Menu menu;
     private final String[] menus;
     private final int menuIndex;
